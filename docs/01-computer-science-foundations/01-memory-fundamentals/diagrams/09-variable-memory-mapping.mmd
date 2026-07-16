@@ -1,0 +1,15 @@
+%% Variable to Memory Mapping
+%% Filename: 09-variable-memory-mapping.mmd
+%% Concept: Programmer-friendly name maps to address and value
+
+flowchart TB
+    Code["Source Code<br/>val age = 25"] --> Var["Variable name<br/>age"]
+    Var --> Addr["Memory address<br/>1000"]
+    Addr --> Val["Stored value<br/>25"]
+
+    Runtime["Runtime / Compiler<br/>manages address translation"]
+    Runtime -.-> Var
+    Runtime -.-> Addr
+
+    Note["Developers use names · hardware uses addresses"]
+    Val -.-> Note

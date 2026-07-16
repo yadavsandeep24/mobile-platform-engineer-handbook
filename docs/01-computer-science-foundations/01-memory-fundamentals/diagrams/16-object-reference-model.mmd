@@ -1,0 +1,18 @@
+%% Object Reference Model
+%% Filename: 16-object-reference-model.mmd
+%% Concept: Variable holds reference; object lives on managed heap
+
+flowchart TB
+    subgraph Stack["Stack / Local Frame"]
+        Ref["Variable: student<br/>holds reference"]
+    end
+
+    subgraph Heap["Managed Heap — JVM / Dart VM"]
+        Obj["Student object<br/>id: 101<br/>name: Rahul<br/>attendance: 92.5"]
+    end
+
+    Ref -->|"points to"| Obj
+    GC["GC / ARC"] -.->|"reclaims when unreachable"| Obj
+
+    Note["Kotlin · Dart · Swift all use references to heap objects"]
+    Heap -.-> Note

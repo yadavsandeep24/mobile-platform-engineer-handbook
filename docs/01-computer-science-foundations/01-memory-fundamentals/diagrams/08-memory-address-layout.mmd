@@ -1,0 +1,18 @@
+%% Memory Address Layout
+%% Filename: 08-memory-address-layout.mmd
+%% Concept: Sequential addressable storage locations
+
+flowchart LR
+    subgraph Memory["Linear Memory Layout"]
+        direction LR
+        A1000["Address 1000<br/>Value: 25"]
+        A1004["Address 1004<br/>Value: 72"]
+        A1008["Address 1008<br/>Value: 91"]
+        A1012["Address 1012<br/>Value: 48"]
+    end
+
+    CPU["CPU"] -->|"direct lookup<br/>address 1008"| A1008
+    A1008 -->|"returns 91"| CPU
+
+    Legend["Each location = unique address + stored value"]
+    Memory -.-> Legend

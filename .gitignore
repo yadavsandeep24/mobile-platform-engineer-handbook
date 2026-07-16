@@ -1,0 +1,23 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Build artifacts (if sample apps are added later)
+build/
+.gradle/
+DerivedData/
+.dart_tool/
+.pub-cache/
+
+# Secrets
+.env
+*.pem
+*.p12
+credentials.json

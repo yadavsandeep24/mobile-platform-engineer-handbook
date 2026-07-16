@@ -1,0 +1,19 @@
+%% Random Access Memory
+%% Filename: 03-random-access.mmd
+%% Concept: Direct access to any memory location by address
+
+flowchart TB
+    CPU["CPU"] -->|"request address 1008"| MemBlock
+
+    subgraph MemBlock["RAM — Addressable Locations"]
+        direction LR
+        M1000["1000 → 25"]
+        M1004["1004 → 72"]
+        M1008["1008 → 91"]
+        M1012["1012 → 48"]
+    end
+
+    M1008 -->|"return value 91"| CPU
+
+    Note["Random Access: any address reachable in ~same time<br/>No need to scan 1000 → 1008 sequentially"]
+    MemBlock -.-> Note

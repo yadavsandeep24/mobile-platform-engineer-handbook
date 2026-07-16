@@ -1,0 +1,26 @@
+%% RAM vs Persistent Storage
+%% Filename: 01-ram-vs-storage.mmd
+%% Concept: Temporary working memory vs long-term persistence
+
+flowchart LR
+    subgraph RAM["RAM — Temporary Working Memory"]
+        direction TB
+        R1["Active app state"]
+        R2["UI data & objects"]
+        R3["Session cache"]
+        R4["Lost on power-off"]
+    end
+
+    subgraph Storage["Storage — Persistent Memory"]
+        direction TB
+        S1["Database files"]
+        S2["App binaries"]
+        S3["User documents"]
+        S4["Survives power-off"]
+    end
+
+    App["Running Application"] -->|"reads / writes while executing"| RAM
+    App -->|"loads on startup · saves on demand"| Storage
+
+    RAM -.->|"must load into RAM before CPU can process"| CPU["CPU"]
+    Storage -.->|"too slow for direct execution"| CPU

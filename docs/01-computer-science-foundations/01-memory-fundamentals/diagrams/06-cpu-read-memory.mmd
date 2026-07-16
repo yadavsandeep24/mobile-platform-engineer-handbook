@@ -1,0 +1,18 @@
+%% CPU Reading from Memory
+%% Filename: 06-cpu-read-memory.mmd
+%% Concept: Address-based read request and response
+
+sequenceDiagram
+    participant CPU as CPU
+    participant OS as Operating System
+    participant RAM as RAM
+
+    Note over CPU,RAM: Student profile already loaded in RAM
+
+    CPU->>OS: Request value at address X
+    OS->>RAM: Translate virtual address
+    RAM-->>OS: Return stored value
+    OS-->>CPU: Deliver value to register
+    CPU->>CPU: Continue instruction execution
+
+    Note over CPU,RAM: Billions of read cycles per second

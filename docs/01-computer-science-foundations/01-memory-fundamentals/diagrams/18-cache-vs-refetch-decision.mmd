@@ -1,0 +1,24 @@
+%% Cache vs Refetch Design Decision
+%% Filename: 18-cache-vs-refetch-decision.mmd
+%% Concept: Design Decision Lab — Option A vs Option B
+
+flowchart TB
+    Login["Student logs into EduVerse"] --> Decision{"Screen opened"}
+
+    subgraph OptionA["Option A — Refetch every screen"]
+        A1["API call per screen"] --> A2["Higher latency"]
+        A2 --> A3["More battery use"]
+        A3 --> A4["Poor UX"]
+    end
+
+    subgraph OptionB["Option B — Keep in RAM for session"]
+        B1["Reuse in-memory data"] --> B2["Fewer API calls"]
+        B2 --> B3["Faster navigation"]
+        B3 --> B4["Must manage expiry & memory limits"]
+    end
+
+    Decision -->|Option A| OptionA
+    Decision -->|Option B| OptionB
+
+    Winner["Production apps typically choose Option B<br/>with cache invalidation policy"]
+    OptionB -.-> Winner

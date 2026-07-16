@@ -1,0 +1,21 @@
+%% Space Complexity Comparison
+%% Filename: 14-space-complexity-comparison.mmd
+%% Concept: In-place operation vs creating a full copy
+
+flowchart TB
+    subgraph Approach1["Approach 1 — Process in place"]
+        direction TB
+        L1["Existing list in memory"]
+        L1 --> S1["Find max without copying"]
+        S1 --> R1["No second list allocated<br/>Extra space: O(1)"]
+    end
+
+    subgraph Approach2["Approach 2 — Copy then process"]
+        direction TB
+        L2["Original list in memory"]
+        L2 --> C2["students.toMutableList()"]
+        C2 --> R2["Second full copy allocated<br/>Extra space: O(n)"]
+    end
+
+    Mobile["Mobile devices: limited RAM<br/>prefer O(1) extra space when possible"]
+    Approach1 -.-> Mobile

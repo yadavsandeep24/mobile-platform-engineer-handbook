@@ -1,0 +1,17 @@
+%% Memory Organization and Data Structures
+%% Filename: 19-memory-organization-data-structures.mmd
+%% Concept: How memory layout drives data structure choice
+
+flowchart TB
+    Problem["Engineering problem<br/>Store & retrieve data efficiently"] --> Org{"How is data organized in memory?"}
+
+    Org -->|"contiguous blocks"| Array["Array · O(1) index"]
+    Org -->|"key → address map"| HashMap["HashMap · O(1) average lookup"]
+    Org -->|"linked nodes"| LinkedList["Linked List · O(1) insert"]
+    Org -->|"hierarchical layout"| Tree["Tree · O(log n) search"]
+    Org -->|"unordered collection"| Linear["Linear scan · O(n) search"]
+
+    Linear -->|"does not scale"| Org
+
+    Insight["Memory organization determines<br/>time complexity and performance"]
+    Tree -.-> Insight

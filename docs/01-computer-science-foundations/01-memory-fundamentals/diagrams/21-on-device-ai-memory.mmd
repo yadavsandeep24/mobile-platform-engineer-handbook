@@ -1,0 +1,14 @@
+%% On-Device AI Model in Memory
+%% Filename: 21-on-device-ai-memory.mmd
+%% Concept: Load model once; process prompts in RAM
+
+flowchart LR
+    Storage["Storage"] -->|"load once at feature start"| Model["AI model in RAM"]
+    User["User prompt"] --> Buffer["Prompt buffer in RAM"]
+    Buffer --> Model
+    Model --> Work["Intermediate tensors in RAM"]
+    Work --> Response["Generated response"]
+    Response --> UI["Display in UI"]
+
+    Benefit["Faster than reloading model from storage per request"]
+    Model -.-> Benefit

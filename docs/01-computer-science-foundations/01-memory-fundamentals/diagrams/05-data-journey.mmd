@@ -1,0 +1,14 @@
+%% Journey of Data
+%% Filename: 05-data-journey.mmd
+%% Concept: From user action to UI render via RAM
+
+flowchart TD
+    A["User opens EduVerse"] --> B["Application starts"]
+    B --> C["Read student data<br/>from Storage / Network"]
+    C --> D["Load data into RAM"]
+    D --> E["CPU processes data"]
+    E --> F["Render user interface"]
+
+    C -.->|"CPU never processes<br/>directly from storage"| X["Storage / Network"]
+    D -.->|"active workspace"| RAM["RAM"]
+    E -.->|"computations"| CPU["CPU"]

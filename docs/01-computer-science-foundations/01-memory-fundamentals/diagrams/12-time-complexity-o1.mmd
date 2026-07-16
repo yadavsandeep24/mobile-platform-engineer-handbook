@@ -1,0 +1,14 @@
+%% O(1) Direct Memory Access
+%% Filename: 12-time-complexity-o1.mmd
+%% Concept: Known address — constant-time read regardless of RAM size
+
+flowchart LR
+    CPU["CPU"] -->|"1. Request address 2008"| RAM["RAM<br/>10M locations"]
+    RAM -->|"2. Return value"| CPU
+    CPU -->|"3. Continue execution"| Done["Done"]
+
+    Scale["10 values or 10 million values<br/>~same number of steps"]
+    RAM -.-> Scale
+
+    Badge["Time Complexity: O(1)"]
+    Done -.-> Badge

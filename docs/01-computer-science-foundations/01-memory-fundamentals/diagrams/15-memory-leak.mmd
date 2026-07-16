@@ -1,0 +1,13 @@
+%% Memory Leak
+%% Filename: 15-memory-leak.mmd
+%% Concept: Objects retained beyond useful lifetime block reclamation
+
+flowchart TB
+    App["Application"] -->|"creates"| Obj["Object in RAM"]
+    App -->|"should release"| GC["Garbage Collector / ARC"]
+    Ref["Stale reference<br/>listener · static cache · retain cycle"] -->|"keeps alive"| Obj
+    GC -.->|"cannot reclaim"| Obj
+    Obj --> Leak["Memory leak<br/>RAM usage grows over time"]
+
+    Symptoms["Symptoms: slower app · more GC pauses · OS may kill process"]
+    Leak -.-> Symptoms

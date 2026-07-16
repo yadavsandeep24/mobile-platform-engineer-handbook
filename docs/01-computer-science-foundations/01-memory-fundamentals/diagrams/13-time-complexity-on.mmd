@@ -1,0 +1,16 @@
+%% O(n) Sequential Search
+%% Filename: 13-time-complexity-on.mmd
+%% Concept: Unknown location — linear scan until match found
+
+flowchart TD
+    Start["Find student Rahul<br/>location unknown"] --> R1["Check record 1 · Amit"]
+    R1 -->|not match| R2["Check record 2 · Priya"]
+    R2 -->|not match| R3["Check record 3 · Neha"]
+    R3 -->|not match| R4["Check record 4 · Rahul ✓"]
+    R4 --> Found["Return result"]
+
+    Worst["Worst case: inspect all n records"]
+    Start -.-> Worst
+
+    Badge["Time Complexity: O(n)"]
+    Found -.-> Badge

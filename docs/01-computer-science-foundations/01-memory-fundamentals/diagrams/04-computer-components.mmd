@@ -1,0 +1,20 @@
+%% Computer Memory Components
+%% Filename: 04-computer-components.mmd
+%% Concept: CPU, RAM, Storage, and System Bus roles
+
+flowchart TB
+    subgraph Hardware["Computer Hardware — Memory Subsystem"]
+        CPU["CPU<br/>Executes instructions"]
+        RAM["RAM<br/>Temporary working desk"]
+        Storage["Storage SSD/HDD<br/>Permanent filing cabinet"]
+        Bus["System Bus<br/>Data transfer highway"]
+    end
+
+    CPU <-->|"read / write active data"| RAM
+    RAM <-->|"load apps & files"| Storage
+    CPU <-->|"address + data signals"| Bus
+    RAM <-->|"address + data signals"| Bus
+    Storage <-->|"block transfers"| Bus
+
+    Analogy["Analogy: CPU = worker · RAM = desk · Storage = archive · Bus = hallway"]
+    CPU -.-> Analogy
