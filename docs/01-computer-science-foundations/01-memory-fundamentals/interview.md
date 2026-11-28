@@ -106,7 +106,7 @@ Contiguous memory means data elements are stored in adjacent address locations w
 
 **Answer**
 
-The CPU issues a read request with a virtual memory address. The operating system translates it through the MMU to a physical RAM location. The value is returned to a CPU register. This happens billions of times per second. In practice, data may be served from CPU cache before reaching RAM.
+The CPU issues a load with a virtual address. The MMU — a hardware unit — translates it to a physical address, usually via the TLB (a cache of recent translations). The CPU cache is checked first; on a hit the value arrives in a few cycles, and on a miss a 64-byte cache line is fetched from RAM (~100 ns). The value lands in a register. The operating system is not involved on this path — it only steps in on a page fault, when the page isn't mapped or resident.
 
 ---
 
@@ -124,7 +124,7 @@ Mobile devices have limited RAM compared to desktops. Excessive memory causes sl
 
 **Answer**
 
-Reuse objects where safe (object pools for buffers), prefer in-place operations over copying collections, use pagination instead of loading entire datasets, avoid retaining large bitmaps off-screen, profile with Android Studio Memory Profiler or Xcode Instruments, and fix leak sources such as static references and retain cycles.
+Reuse objects where safe (object pools for buffers), prefer in-place operations over copying collections, use pagination instead of loading entire datasets, avoid retaining large bitmaps off-screen, profile with Android Studio Memory Profiler, Xcode Instruments, or Hermes heap snapshots for React Native, and fix leak sources such as static references and retain cycles.
 
 ---
 
@@ -148,7 +148,7 @@ Define cache tiers: hot data (current screen) in RAM, warm data (recent sessions
 
 **Answer**
 
-Users experience slow app launch, stuttering scroll, frozen UI during GC pauses, unexpected crashes (OOM), and battery drain. Memory leaks cause gradual degradation — the app feels fine initially but becomes unusable after extended use. On iOS, watchdog kills; on Android, the system evicts background processes.
+Users experience slow app launch, stuttering scroll, dropped frames during heavy GC, unexpected crashes (`OutOfMemoryError`), and battery drain. Memory leaks cause gradual degradation — the app feels fine initially but becomes unusable after extended use. Under device-wide pressure the OS kills processes — Android's low-memory killer (`lmkd`), iOS's jetsam — so users return to an app that has lost its state, or that was killed in the foreground. (iOS's *watchdog* is different: it kills apps that hang the main thread or launch too slowly.)
 
 ---
 
@@ -182,4 +182,10 @@ Establish per-feature memory budgets (e.g., checkout SDK ≤ 20 MB, feed cache �
 
 **Answer**
 
-Track heap allocated vs heap free (Android `Debug.getNativeHeapAllocatedSize`, iOS `mach_task_basic_info`), GC pause duration and frequency, OOM crash rate, app startup time P50/P99, memory warning callback count (`onTrimMemory`, `didReceiveMemoryWarning`), process kill rate by OS, retained object growth over session duration, and per-screen memory delta. Alert when heap exceeds baseline by 2× or GC pauses exceed 50 ms P99.
+**Footprint:** on Android, total PSS from `ActivityManager.getProcessMemoryInfo()` plus Java heap use (`Runtime.totalMemory() - freeMemory()`) against `getMemoryClass()`; native heap via `Debug.getNativeHeapAllocatedSize()` (bitmaps live here on Android 8+). On iOS, `phys_footprint` from `task_vm_info` (the number jetsam uses) and `os_proc_available_memory()` for headroom.
+
+**Kills and crashes:** `OutOfMemoryError` crash rate; low-memory kills from `ApplicationExitInfo` (`REASON_LOW_MEMORY`, Android 11+); jetsam terminations via MetricKit (`MXAppExitMetric`) on iOS.
+
+**Pressure and behavior:** count of `onTrimMemory` / memory warnings, GC frequency and pause time, footprint growth over session length (a leak signal), per-screen memory delta, and startup time P50/P99.
+
+Segment everything by device RAM tier — a 2 GB phone and a 12 GB phone behave very differently. Alert on regressions against a per-release baseline, e.g. P90 footprint up 20% or low-memory kill rate doubled.

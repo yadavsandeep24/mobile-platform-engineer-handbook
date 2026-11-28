@@ -1,0 +1,13 @@
+%% Object Allocation Lifecycle
+%% Filename: 11-object-allocation-lifecycle.mmd
+%% Concept: Step-by-step life of one Kotlin object, from allocation to garbage collection
+
+flowchart TD
+    S1["Step 1 · Call Student(101, Rahul, 92.5)"] --> S2["Step 2 · Runtime reserves bytes<br/>on the managed heap"]
+    S2 --> S3["Step 3 · Header + fields written<br/>at heap address 0x7A10"]
+    S3 --> S4["Step 4 · Local variable student<br/>stores the reference 0x7A10"]
+    S4 --> S5["Step 5 · Reads follow the reference<br/>student.name → load at 0x7A10 + offset"]
+    S5 --> S6["Step 6 · Function returns<br/>no references remain"]
+    S6 --> S7["Step 7 · GC finds object unreachable<br/>and reclaims its bytes"]
+
+    S3 -.-> Mem["Heap 0x7A10 → header · id · name ref · attendance"]

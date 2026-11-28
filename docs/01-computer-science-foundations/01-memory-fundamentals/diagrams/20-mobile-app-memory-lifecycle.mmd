@@ -1,18 +1,14 @@
 %% Mobile App Memory Lifecycle
 %% Filename: 20-mobile-app-memory-lifecycle.mmd
-%% Concept: Android / Flutter / iOS object lifecycle in RAM
+%% Concept: Objects are created, used while referenced, then reclaimed — or lost all at once on process death
 
 flowchart TD
-    Launch["App launch"] --> Alloc["Allocate memory for runtime"]
-    Alloc --> Create["Create objects<br/>API responses · ViewModels · UI models"]
+    Launch["App launch"] --> Create["Create objects<br/>API responses · ViewModels · UI models"]
     Create --> Active["Objects live in RAM<br/>screens read from memory"]
-    Active --> Release{"Object still referenced?"}
+    Active --> Release{"Still referenced?"}
     Release -->|Yes| Active
     Release -->|No| Reclaim["GC / ARC reclaims memory"]
-    Reclaim --> Active
+    Active -->|"OS kills process"| Death["Process death<br/>all objects lost at once"]
 
-    Risk["Risk: retain cycles & leaks keep objects in Active loop"]
-    Active -.-> Risk
-
-    Platforms["Android · Flutter · iOS — same principle, different runtimes"]
-    Launch -.-> Platforms
+    Risk["Leaks keep objects referenced forever"]
+    Release -.- Risk

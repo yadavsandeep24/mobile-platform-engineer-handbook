@@ -1,14 +1,19 @@
 %% On-Device AI Model in Memory
 %% Filename: 21-on-device-ai-memory.mmd
-%% Concept: Load model once; process prompts in RAM
+%% Concept: Weights are memory-mapped once; the KV cache grows with every token of context
 
-flowchart LR
-    Storage["Storage"] -->|"load once at feature start"| Model["AI model in RAM"]
-    User["User prompt"] --> Buffer["Prompt buffer in RAM"]
-    Buffer --> Model
-    Model --> Work["Intermediate tensors in RAM"]
-    Work --> Response["Generated response"]
-    Response --> UI["Display in UI"]
+flowchart TB
+    Storage["Model file on flash<br/>1B params · 4-bit ≈ 0.5 GB"] -->|"mmap once"| Weights
 
-    Benefit["Faster than reloading model from storage per request"]
-    Model -.-> Benefit
+    subgraph RAMBox["RAM while the AI tutor runs"]
+        direction TB
+        Weights["Weights<br/>clean file-backed pages<br/>OS can drop and re-read"]
+        KV["KV cache<br/>grows with context length<br/>dirty — counts fully"]
+        Act["Activations<br/>reused per token"]
+    end
+
+    Prompt["User prompt"] --> Weights
+    Weights --> KV
+    Weights --> Act
+    KV --> Response["Generated response"]
+    Act --> Response

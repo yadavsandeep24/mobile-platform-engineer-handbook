@@ -1,16 +1,11 @@
-%% CPU Writing to Memory
+%% Writing Data to Memory
 %% Filename: 07-cpu-write-memory.mmd
-%% Concept: Update flow when data changes in a running app
+%% Concept: New data lands in RAM first; persisting it is a separate, optional step
 
 flowchart TD
     A["Receive new data<br/>e.g. profile image"] --> B["Store bytes in RAM"]
     B --> C["Update in-memory objects"]
     C --> D["Refresh user interface"]
-    D --> E{"Persist required?"}
-    E -->|Yes| F["Write to Storage / API"]
-    E -->|No| G["Keep in RAM only"]
-    F --> H["Session complete"]
-    G --> H
-
-    B -.->|"temporary workspace"| RAM["RAM"]
-    F -.->|"permanent copy"| Storage["Storage"]
+    D --> E{"Persist?"}
+    E -->|Yes| F["Write to storage / API<br/>permanent copy"]
+    E -->|No| G["Keep in RAM only<br/>lost when app ends"]

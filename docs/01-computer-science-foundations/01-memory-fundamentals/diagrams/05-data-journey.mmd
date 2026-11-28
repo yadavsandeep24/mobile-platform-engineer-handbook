@@ -1,14 +1,13 @@
-%% Journey of Data
+%% Data Journey
 %% Filename: 05-data-journey.mmd
-%% Concept: From user action to UI render via RAM
+%% Concept: Data always passes through RAM before the CPU can use it
 
 flowchart TD
     A["User opens EduVerse"] --> B["Application starts"]
-    B --> C["Read student data<br/>from Storage / Network"]
+    B --> C["Fetch student data<br/>from storage or network"]
     C --> D["Load data into RAM"]
-    D --> E["CPU processes data"]
+    D --> E["CPU processes data<br/>from RAM"]
     E --> F["Render user interface"]
 
-    C -.->|"CPU never processes<br/>directly from storage"| X["Storage / Network"]
-    D -.->|"active workspace"| RAM["RAM"]
-    E -.->|"computations"| CPU["CPU"]
+    Note["The CPU never works directly<br/>on storage or network data"]
+    C -.- Note

@@ -26,7 +26,3 @@ TODO: formula if applicable
 - [ ] TODO: mobile consideration
 - [ ] TODO: memory consideration
 - [ ] TODO: profiling / monitoring step
-
-## Diagrams
-
-All chapter diagrams live in [`diagrams/`](./diagrams/).

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mobile Platform Engineer Handbook</title>
+  <meta name="description" content="Computer Science from the perspective of a Mobile Platform Engineer.">
+  <link rel="stylesheet" media="(prefers-color-scheme: light)" href="https://cdn.jsdelivr.net/npm/docsify-themeable@0.9.0/dist/css/theme-simple.css">
+  <link rel="stylesheet" media="(prefers-color-scheme: dark)" href="https://cdn.jsdelivr.net/npm/docsify-themeable@0.9.0/dist/css/theme-simple-dark.css">
+  <style>
+    :root {
+      --theme-hue: 212;
+      --base-font-size: 16px;
+      --content-max-width: 52em;
+      --sidebar-width: 19rem;
+      --cover-max-width: 46em;
+    }
+    /* Unwritten chapters in the sidebar */
+    .sidebar-nav .soon { opacity: .45; font-size: .9em; }
+    /* Companion pages (Interview, Homework …) sit a little quieter under each chapter */
+    .sidebar-nav ul ul ul a { font-size: .92em; }
+    .markdown-section .mermaid { display: flex; justify-content: center; margin: 1.5em 0; overflow-x: auto; }
+    .markdown-section .mermaid-error { border: 2px solid #cf222e; background: #ffebe9; color: #cf222e; padding: 8px; white-space: pre-wrap; font-size: .85em; }
+    .markdown-section table { display: block; overflow-x: auto; }
+    .chapter-meta { font-size: .85em; opacity: .7; margin-bottom: 1.5em; }
+    @media print {
+      .sidebar, .sidebar-toggle, .pagination-item, .docsify-pagination-container, .github-corner { display: none !important; }
+      .content { left: 0 !important; padding-top: 0 !important; }
+      .markdown-section { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">Loading the handbook…</div>
+
+  <script>
+    // Escape text for safe insertion into HTML.
+    const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    // Estimated reading time + "chapter N of M" line under each chapter title.
+    function chapterMeta(html, vm) {
+      if (!/\/README\.md$/.test(vm.route.file) || !/^\/?docs\//.test(vm.route.file) || html.includes('Coming soon.')) return html;
+      const words = html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+      const minutes = Math.max(1, Math.round(words / 220));
+      return html.replace(/(<\/h1>)/, `$1<p class="chapter-meta">≈ ${minutes} min read</p>`);
+    }
+
+    window.$docsify = {
+      name: 'Mobile Platform Engineer Handbook',
+      repo: 'https://github.com/yadavsandeep24/mobile-platform-engineer-handbook',
+      loadSidebar: true,
+      alias: { '/.*/_sidebar.md': '/_sidebar.md' },   // one book-wide table of contents
+      coverpage: true,
+      onlyCover: false,
+      relativePath: true,                             // chapter links like ../02-cpu-cache/README.md just work
+      subMaxLevel: 2,                                 // section headings appear under the open chapter
+      maxLevel: 3,
+      auto2top: true,
+      notFoundPage: true,
+      search: {
+        placeholder: 'Search the handbook',
+        noData: 'No results',
+        depth: 3,
+        paths: 'auto',
+      },
+      pagination: {
+        previousText: 'Previous',
+        nextText: 'Next',
+        crossChapter: true,
+        crossChapterText: true,
+      },
+      markdown: {
+        renderer: {
+          code(code, lang) {
+            if (lang === 'mermaid') return `<div class="mermaid">${esc(code)}</div>`;
+            return this.origin.code.apply(this, arguments);
+          },
+        },
+      },
+      plugins: [
+        function (hook, vm) {
+          // Unwritten chapters (README is still "TODO") get a friendly placeholder page.
+          const WORDS = { Cpu: 'CPU', Ai: 'AI', Sdk: 'SDK', Upi: 'UPI', Lms: 'LMS', Erp: 'ERP', Llm: 'LLM', Rag: 'RAG',
+            Dfs: 'DFS', Bfs: 'BFS', Ios: 'iOS', Db: 'DB', Vs: 'vs', Fintech: 'FinTech', Edtech: 'EdTech',
+            Hashmap: 'HashMap', Hashset: 'HashSet', Treemap: 'TreeMap', Treeset: 'TreeSet' };
+          hook.beforeEach(content => {
+            const m = content.trim().match(/^#\s*(.+)\n+TODO$/);
+            if (!m) return content;
+            const title = m[1].replace(/^\d+\s+/, '').split(' ').map(w => WORDS[w] || w).join(' ');
+            return `# ${title}\n\n> **Coming soon.** This chapter is being written.\n\n` +
+              `Meanwhile, start with [Chapter 1 – Memory Fundamentals](/docs/01-computer-science-foundations/01-memory-fundamentals/README.md) ` +
+              `or browse the full curriculum in the sidebar.`;
+          });
+          // Book-wide authoring notes never reach readers.
+          hook.beforeEach(content => content.replace(/^> \*\*Author note:\*\*.*$/gm, ''));
+          // GitHub anchors for headings like "7. Time Complexity" are #7-time-complexity;
+          // Docsify prefixes ids that start with a digit with "_", so rewrite links to match.
+          hook.afterEach((html, next) => next(chapterMeta(html.replace(/(\?id=)(\d)/g, '$1_$2'), vm)));
+          // Render Mermaid after each page; record failures for automated checks.
+          hook.doneEach(async () => {
+            const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'default', securityLevel: 'strict' });
+            const blocks = [...document.querySelectorAll('.markdown-section .mermaid:not([data-done])')];
+            window.__mermaidErrors = [];
+            for (const [i, el] of blocks.entries()) {
+              el.dataset.done = '1';
+              const code = el.textContent;
+              try {
+                const { svg } = await mermaid.render(`mmd-${Date.now()}-${i}`, code);
+                el.innerHTML = svg;
+                // On narrow screens, never shrink a diagram below 75% — scroll sideways instead.
+                const s = el.querySelector('svg');
+                const w = s?.viewBox?.baseVal?.width;
+                if (w) s.style.minWidth = `${Math.round(w * 0.75)}px`;
+              } catch (e) {
+                window.__mermaidErrors.push({ index: i, message: String(e.message || e) });
+                el.className = 'mermaid-error';
+                el.textContent = `Mermaid error in diagram ${i + 1}: ${e.message || e}\n\n${code}`;
+              }
+            }
+            window.__mermaidCount = blocks.length;
+          });
+        },
+      ],
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/docsify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/plugins/search.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-pagination@2.10.1/dist/docsify-pagination.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-copy-code@3.0.0/dist/docsify-copy-code.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-kotlin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-dart.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-swift.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-themeable@0.9.0/dist/js/docsify-themeable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+</body>
+</html>

@@ -1,13 +1,10 @@
 %% Memory Leak
 %% Filename: 15-memory-leak.mmd
-%% Concept: Objects retained beyond useful lifetime block reclamation
+%% Concept: A forgotten reference keeps an object alive after the app is done with it
 
 flowchart TB
-    App["Application"] -->|"creates"| Obj["Object in RAM"]
-    App -->|"should release"| GC["Garbage Collector / ARC"]
-    Ref["Stale reference<br/>listener · static cache · retain cycle"] -->|"keeps alive"| Obj
-    GC -.->|"cannot reclaim"| Obj
+    App["Screen closes<br/>drops its reference"] -.->|"no longer uses"| Obj["Object in RAM"]
+    Ref["Forgotten reference<br/>listener · static cache · retain cycle"] -->|"still points to"| Obj
+    GC["GC / ARC"] -.->|"sees it as reachable<br/>cannot reclaim"| Obj
     Obj --> Leak["Memory leak<br/>RAM usage grows over time"]
-
-    Symptoms["Symptoms: slower app · more GC pauses · OS may kill process"]
-    Leak -.-> Symptoms
+    Leak --> Symptoms["Slower app · more GC work<br/>OS may kill the process"]

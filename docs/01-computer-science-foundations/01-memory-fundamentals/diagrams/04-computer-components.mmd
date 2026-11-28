@@ -1,20 +1,19 @@
 %% Computer Memory Components
 %% Filename: 04-computer-components.mmd
-%% Concept: CPU, RAM, Storage, and System Bus roles
+%% Concept: CPU, RAM, Storage, and the interconnect that moves data between them
 
 flowchart TB
-    subgraph Hardware["Computer Hardware — Memory Subsystem"]
-        CPU["CPU<br/>Executes instructions"]
-        RAM["RAM<br/>Temporary working desk"]
-        Storage["Storage SSD/HDD<br/>Permanent filing cabinet"]
-        Bus["System Bus<br/>Data transfer highway"]
+    subgraph SoC["Phone System-on-Chip — simplified"]
+        direction TB
+        CPU["CPU cores + caches<br/>execute instructions"]
+        Bus["Interconnect / bus<br/>moves addresses + data"]
+        MC["Memory controller"]
+        CPU <--> Bus
+        Bus <--> MC
     end
 
-    CPU <-->|"read / write active data"| RAM
-    RAM <-->|"load apps & files"| Storage
-    CPU <-->|"address + data signals"| Bus
-    RAM <-->|"address + data signals"| Bus
-    Storage <-->|"block transfers"| Bus
+    RAM["RAM — LPDDR<br/>the worker's desk"]
+    Storage["Flash — UFS / NVMe<br/>the filing cabinet"]
 
-    Analogy["Analogy: CPU = worker · RAM = desk · Storage = archive · Bus = hallway"]
-    CPU -.-> Analogy
+    MC <-->|"read / write"| RAM
+    Storage <-->|"DMA block transfers"| Bus

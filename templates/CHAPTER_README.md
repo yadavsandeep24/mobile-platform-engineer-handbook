@@ -8,15 +8,6 @@
 
 ---
 
-## Diagram Index
-
-| Diagram | File | Section |
-| ------- | ---- | ------- |
-| {{Diagram Name}} | [`01-{{diagram-slug}}.mmd`](./diagrams/01-{{diagram-slug}}.mmd) | §1 |
-| {{Diagram Name}} | [`02-{{diagram-slug}}.mmd`](./diagrams/02-{{diagram-slug}}.mmd) | §4 |
-
----
-
 ## 1. Introduction
 
 Open with a concrete **EduVerse** or **PayFlow** scenario.
@@ -294,7 +285,17 @@ Explain ARC, retain cycles, or relevant iOS behavior.
 
 ---
 
-## 15. FinTech Example
+## 15. React Native Example
+
+```tsx
+// TODO: TypeScript function component with hooks — show useEffect cleanup, FlatList, or JSI where relevant
+```
+
+Explain the JS heap (Hermes) vs native heap split and any bridge / JSI implications.
+
+---
+
+## 16. FinTech Example
 
 Explain how **PayFlow** uses this concept.
 
@@ -305,19 +306,19 @@ flowchart TB
 
 ---
 
-## 16. EdTech Example
+## 17. EdTech Example
 
 Explain how **EduVerse** uses this concept.
 
 ---
 
-## 17. AI Example
+## 18. AI Example
 
 Explain how on-device AI or LLM features use this concept.
 
 ---
 
-## 18. Company Lens
+## 19. Company Lens
 
 Educational scenarios only. Do **not** claim proprietary implementations.
 
@@ -330,7 +331,7 @@ Educational scenarios only. Do **not** claim proprietary implementations.
 
 ---
 
-## 19. Architecture Insight
+## 20. Architecture Insight
 
 How does a Staff Engineer think about **{{CHAPTER_TITLE}}**?
 
@@ -344,7 +345,7 @@ Discuss trade-offs:
 
 ---
 
-## 20. Design Decision Lab
+## 21. Design Decision Lab
 
 **Scenario:** TODO — realistic engineering problem on EduVerse or PayFlow.
 

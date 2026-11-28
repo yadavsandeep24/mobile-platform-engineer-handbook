@@ -1,0 +1,19 @@
+%% React Native Memory Model
+%% Filename: 26-react-native-memory.mmd
+%% Concept: One app process, two heaps — the JS heap (Hermes) and the native heap — sharing one memory limit
+
+flowchart TB
+    subgraph Process["One app process · one OS memory limit"]
+        direction TB
+        subgraph JS["JS heap — Hermes GC"]
+            State["React state · props<br/>API responses · closures"]
+        end
+        subgraph Native["Native heap — ART / ARC + C++"]
+            direction LR
+            Views["Native views"]
+            Images["Decoded images"]
+            Modules["Native modules"]
+        end
+        State <-->|"JSI: direct references<br/>old bridge: JSON copies"| Modules
+        State -->|"render via Fabric"| Views
+    end

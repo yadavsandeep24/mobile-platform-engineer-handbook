@@ -7,12 +7,12 @@ flowchart TB
         Ref["Variable: student<br/>holds reference"]
     end
 
-    subgraph Heap["Managed Heap — JVM / Dart VM"]
+    subgraph Heap["Managed Heap — JVM / ART"]
         Obj["Student object<br/>id: 101<br/>name: Rahul<br/>attendance: 92.5"]
     end
 
     Ref -->|"points to"| Obj
-    GC["GC / ARC"] -.->|"reclaims when unreachable"| Obj
+    GC["Garbage Collector"] -.->|"reclaims when unreachable"| Obj
 
-    Note["Kotlin · Dart · Swift all use references to heap objects"]
+    Note["Dart and Hermes also use tracing GC<br/>Swift uses ARC reference counting"]
     Heap -.-> Note

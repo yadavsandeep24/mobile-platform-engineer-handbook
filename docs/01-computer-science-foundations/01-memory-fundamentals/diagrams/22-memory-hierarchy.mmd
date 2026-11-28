@@ -1,0 +1,14 @@
+%% Memory Hierarchy
+%% Filename: 22-memory-hierarchy.mmd
+%% Concept: Each level trades capacity for speed — RAM exists to bridge the CPU–storage gap
+
+flowchart TB
+    R["Registers<br/>bytes · ~0.3 ns"] --> L1["L1 / L2 cache<br/>KB–MB · ~1–10 ns"]
+    L1 --> RAM["RAM<br/>4–16 GB on phones · ~100 ns"]
+    RAM --> Flash["Flash storage<br/>64 GB–1 TB · ~50–100 µs"]
+    Flash --> Net["Network<br/>unbounded · ~20–500 ms"]
+
+    Fast["Faster · smaller · costlier per byte"]
+    Slow["Slower · larger · cheaper per byte"]
+    Fast -.-> R
+    Slow -.-> Net

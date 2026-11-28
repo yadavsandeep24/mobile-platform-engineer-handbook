@@ -1,18 +1,21 @@
 %% CPU Reading from Memory
 %% Filename: 06-cpu-read-memory.mmd
-%% Concept: Address-based read request and response
+%% Concept: Hardware path of a load — TLB/MMU translation, cache lookup, then RAM
 
 sequenceDiagram
-    participant CPU as CPU
-    participant OS as Operating System
+    participant CPU as CPU core
+    participant MMU as MMU + TLB
+    participant Cache as Cache
     participant RAM as RAM
+    participant OS as OS
 
-    Note over CPU,RAM: Student profile already loaded in RAM
-
-    CPU->>OS: Request value at address X
-    OS->>RAM: Translate virtual address
-    RAM-->>OS: Return stored value
-    OS-->>CPU: Deliver value to register
-    CPU->>CPU: Continue instruction execution
-
-    Note over CPU,RAM: Billions of read cycles per second
+    CPU->>MMU: load virtual addr X
+    MMU->>Cache: physical addr
+    alt cache hit
+        Cache-->>CPU: value (~1 ns)
+    else cache miss
+        Cache->>RAM: fetch 64-byte line
+        RAM-->>Cache: line
+        Cache-->>CPU: value (~100 ns)
+    end
+    Note over MMU,OS: OS runs only on a page fault

@@ -1,21 +1,19 @@
-%% Why Memory Addresses Matter
+%% Why Memory Addresses
 %% Filename: 02-why-memory-addresses.mmd
-%% Concept: Sequential search vs direct address lookup
+%% Concept: Without addresses you must search; with addresses you go straight to the data
 
-flowchart TB
-    subgraph Without["Without Memory Addresses"]
+flowchart LR
+    subgraph Without["Without addresses"]
         direction TB
         W1["Search every location"] --> W2["Inspect each value"]
         W2 --> W3["Find required data"]
-        W3 --> W4["Return result"]
-        W4 --> WNote["Time grows with memory size"]
+        W3 --> WNote["Time grows with memory size"]
     end
 
-    subgraph With["With Memory Addresses"]
+    subgraph With["With addresses"]
         direction TB
         A1["Know target address"] --> A2["Read data at address"]
-        A2 --> A3["Return result"]
-        A3 --> ANote["Approximately constant access time"]
+        A2 --> ANote["Same time, whatever the memory size"]
     end
 
-    Without -.->|"slow · unpredictable"| With
+    Without -.->|"addresses fix this"| With

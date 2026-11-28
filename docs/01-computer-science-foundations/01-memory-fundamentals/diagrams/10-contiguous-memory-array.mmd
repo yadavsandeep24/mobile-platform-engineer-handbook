@@ -1,20 +1,16 @@
-%% Contiguous Memory and Array Indexing
+%% Contiguous Memory Array
 %% Filename: 10-contiguous-memory-array.mmd
-%% Concept: Adjacent elements enable O(1) index address calculation
+%% Concept: Fixed-size elements stored side by side, so any index's address can be computed
 
 flowchart TB
-    subgraph Array["Contiguous Integer Array — base address 2000"]
+    CPU["CPU requests index 2"] --> Formula["Address = Base + Index × Size<br/>2000 + 2 × 4 = 2008"]
+
+    subgraph Array["Int array · base 2000 · 4 bytes each"]
         direction LR
-        I0["Index 0 · Addr 2000 · 10"]
-        I1["Index 1 · Addr 2004 · 20"]
-        I2["Index 2 · Addr 2008 · 30"]
-        I3["Index 3 · Addr 2012 · 40"]
+        I0["[0]<br/>2000<br/>10"]
+        I1["[1]<br/>2004<br/>20"]
+        I2["[2]<br/>2008<br/>30"]
+        I3["[3]<br/>2012<br/>40"]
     end
 
-    Formula["Address = Base + Index × ElementSize<br/>2000 + 2 × 4 = 2008"]
-    CPU["CPU requests index 2"] --> Formula
-    Formula --> I2
-    I2 -->|"O(1) direct access"| CPU
-
-    Note["Each int = 4 bytes · elements stored adjacently"]
-    Array -.-> Note
+    Formula -->|"O(1) — no scanning"| I2

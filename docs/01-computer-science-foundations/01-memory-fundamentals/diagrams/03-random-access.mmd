@@ -1,19 +1,20 @@
-%% Random Access Memory
+%% Random Access
 %% Filename: 03-random-access.mmd
-%% Concept: Direct access to any memory location by address
+%% Concept: The CPU goes straight to the address it needs — no scanning of earlier locations
 
 flowchart TB
-    CPU["CPU"] -->|"request address 1008"| MemBlock
+    CPU["CPU needs address 1008"]
 
-    subgraph MemBlock["RAM — Addressable Locations"]
+    subgraph MemBlock["RAM — addressable locations"]
         direction LR
-        M1000["1000 → 25"]
-        M1004["1004 → 72"]
-        M1008["1008 → 91"]
-        M1012["1012 → 48"]
+        M1000["1000<br/>25"]
+        M1004["1004<br/>72"]
+        M1008["1008<br/>91"]
+        M1012["1012<br/>48"]
     end
 
-    M1008 -->|"return value 91"| CPU
+    CPU -->|"read 1008"| M1008
+    M1008 -.->|"returns 91"| CPU
 
-    Note["Random Access: any address reachable in ~same time<br/>No need to scan 1000 → 1008 sequentially"]
-    MemBlock -.-> Note
+    Note["1000 and 1004 are never visited<br/>any address takes about the same time"]
+    MemBlock -.- Note

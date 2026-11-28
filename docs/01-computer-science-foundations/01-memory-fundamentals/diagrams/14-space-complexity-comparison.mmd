@@ -1,20 +1,20 @@
 %% Space Complexity Comparison
 %% Filename: 14-space-complexity-comparison.mmd
-%% Concept: In-place operation vs creating a full copy
+%% Concept: Same answer, different extra memory — single pass vs sort a copy
 
 flowchart TB
-    subgraph Approach1["Approach 1 — Process in place"]
+    subgraph Approach1["Approach 1 — Single pass"]
         direction TB
         L1["Existing list in memory"]
-        L1 --> S1["Find max without copying"]
-        S1 --> R1["No second list allocated<br/>Extra space: O(1)"]
+        L1 --> S1["maxByOrNull: track best so far"]
+        S1 --> R1["No second list allocated<br/>Extra space: O(1) · Time: O(n)"]
     end
 
-    subgraph Approach2["Approach 2 — Copy then process"]
+    subgraph Approach2["Approach 2 — Sort a copy"]
         direction TB
         L2["Original list in memory"]
-        L2 --> C2["students.toMutableList()"]
-        C2 --> R2["Second full copy allocated<br/>Extra space: O(n)"]
+        L2 --> C2["sortedByDescending: allocates a new sorted list"]
+        C2 --> R2["Second full list allocated<br/>Extra space: O(n) · Time: O(n log n)"]
     end
 
     Mobile["Mobile devices: limited RAM<br/>prefer O(1) extra space when possible"]

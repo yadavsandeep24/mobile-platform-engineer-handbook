@@ -1,0 +1,15 @@
+%% Mobile Memory Pressure
+%% Filename: 23-mobile-memory-pressure.mmd
+%% Concept: How Android and iOS react as free RAM runs out — warnings, then process kills
+
+flowchart TD
+    Normal["Plenty of free RAM"] --> Pressure["Free RAM drops<br/>other apps · camera · large images"]
+    Pressure --> Warn["OS warns the app<br/>Android onTrimMemory · iOS didReceiveMemoryWarning"]
+    Warn --> Release{"App releases caches?"}
+    Release -->|Yes| Normal
+    Release -->|No| Kill["OS kills a process<br/>Android lmkd · iOS jetsam"]
+    Kill --> Death["Process death<br/>all in-memory state lost"]
+    Death --> Restore["Next launch must restore<br/>from SavedStateHandle · disk · server"]
+
+    Heap["Separate hard limit: per-app heap cap<br/>exceeding it → OutOfMemoryError"]
+    Pressure -.-> Heap

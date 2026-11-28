@@ -1,0 +1,12 @@
+%% Sensitive Data Lifetime in Memory
+%% Filename: 25-sensitive-data-lifetime.mmd
+%% Concept: Keep card data in RAM for the shortest possible time and wipe it explicitly
+
+flowchart TB
+    Input["Card number typed<br/>into secure field"] --> Buf["CharArray buffer in RAM"]
+    Buf --> Tok["Send over TLS<br/>to tokenization API"]
+    Tok --> Token["Receive token<br/>safe to cache"]
+    Tok --> Wipe["Overwrite buffer<br/>with zeros"]
+
+    Bad["Never: String copies · logs<br/>crash reports · long-lived caches"]
+    Buf -.- Bad

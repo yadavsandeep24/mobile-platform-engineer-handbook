@@ -140,6 +140,14 @@ Explain where iOS or Swift uses this concept.
 
 ------------------------------------------------
 
+# React Native Example
+
+Explain where React Native uses this concept.
+
+Use TypeScript, hooks, and the New Architecture (JSI, Fabric, Hermes).
+
+------------------------------------------------
+
 # FinTech Example
 
 Use payment systems, SDKs, merchant platforms, routing, caching, retries, fraud detection, etc.
