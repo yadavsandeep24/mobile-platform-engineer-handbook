@@ -1,0 +1,10 @@
+%% References — A Singleton Leaking an Activity
+%% Filename: 11-android-singleton-leak.mmd
+%% Concept: A long-lived object holding a short-lived one keeps it alive after it's destroyed
+
+flowchart TB
+    App["PaymentStatusBus · singleton<br/>lives as long as the process"]
+    App -->|"listeners list holds"| L["Listener lambda"]
+    L -->|"captures"| Act["CheckoutActivity<br/>already destroyed"]
+    Act --> Views["entire view tree · bitmaps"]
+    Views -.- Fix["Fix: unregister in onDestroy, or a<br/>lifecycle-aware listener"]

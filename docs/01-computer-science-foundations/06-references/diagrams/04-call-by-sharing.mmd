@@ -1,0 +1,9 @@
+%% References — Passing a Reference to a Function
+%% Filename: 04-call-by-sharing.mmd
+%% Concept: The function gets a copy of the reference; mutating the object is visible, reassigning the parameter is not
+
+flowchart TB
+    Caller["Caller: cart → Cart object"] --> Call["addFee(cart)"]
+    Call --> Param["Parameter: a copy of the reference<br/>→ same Cart object"]
+    Param --> Mut["cart.items.add(fee)<br/>caller sees the change"]
+    Param --> Reassign["cart = Cart()<br/>caller does not see it"]

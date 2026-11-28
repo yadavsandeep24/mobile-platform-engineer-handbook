@@ -1,0 +1,11 @@
+%% References — Read-Only View vs Immutable Object
+%% Filename: 09-read-only-vs-immutable.mmd
+%% Concept: A read-only type stops you from changing an object through that reference, not others
+
+flowchart TB
+    ML["MutableList object"]
+    W["holder A: MutableList<br/>can add and remove"] --> ML
+    R["holder B: List (read-only view)<br/>can only read"] --> ML
+    W -->|"adds an item"| ML
+    ML -.- N["B sees the change — the object was never immutable"]
+    ML -->|"toList()"| Snap["Separate snapshot<br/>later changes don't affect it"]

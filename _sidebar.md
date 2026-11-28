@@ -28,7 +28,11 @@
     - [Homework](/docs/01-computer-science-foundations/05-space-complexity/homework.md)
     - [Revision Sheet](/docs/01-computer-science-foundations/05-space-complexity/revision.md)
     - [Cheat Sheet](/docs/01-computer-science-foundations/05-space-complexity/cheatsheet.md)
-  - <span class="soon">6. References · coming soon</span>
+  - [6. References](/docs/01-computer-science-foundations/06-references/README.md)
+    - [Interview Questions](/docs/01-computer-science-foundations/06-references/interview.md)
+    - [Homework](/docs/01-computer-science-foundations/06-references/homework.md)
+    - [Revision Sheet](/docs/01-computer-science-foundations/06-references/revision.md)
+    - [Cheat Sheet](/docs/01-computer-science-foundations/06-references/cheatsheet.md)
   - <span class="soon">7. Concurrency Basics · coming soon</span>
 
 - **Volume 2 · Data Structures**

@@ -1,0 +1,9 @@
+%% References — From Raw Pointers to Managed References
+%% Filename: 02-pointers-to-references.mmd
+%% Concept: Managed references keep the benefits of pointers while removing their most dangerous operations
+
+flowchart TB
+    P["Raw pointers · assembly, C<br/>any address, arithmetic allowed"]
+    P --> Risk["Dangling pointers · buffer overruns<br/>use-after-free"]
+    Risk --> M["Managed references · Java, Kotlin, Dart, Swift<br/>opaque handles, no arithmetic"]
+    M --> Safe["Runtime guarantees the target exists<br/>while any reference to it remains"]

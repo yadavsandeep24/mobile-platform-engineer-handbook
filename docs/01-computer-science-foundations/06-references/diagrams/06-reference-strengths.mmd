@@ -1,0 +1,11 @@
+%% References — Reference Strengths
+%% Filename: 06-reference-strengths.mmd
+%% Concept: A strong reference keeps an object alive; a weak reference lets it be collected
+
+flowchart TB
+    Obj["Heap object"]
+    S["Strong reference<br/>keeps it alive"] --> Obj
+    W["Weak reference<br/>doesn't keep it alive"] -.-> Obj
+    Obj --> Q{"Any strong references left?"}
+    Q -->|"yes"| Alive["Object stays"]
+    Q -->|"no"| Gone["Object can be reclaimed<br/>weak references now read null / nil"]

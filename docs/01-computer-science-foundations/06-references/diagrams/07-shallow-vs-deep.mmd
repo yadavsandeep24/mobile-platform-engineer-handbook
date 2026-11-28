@@ -1,0 +1,15 @@
+%% References — Shallow vs Deep Copy
+%% Filename: 07-shallow-vs-deep.mmd
+%% Concept: A shallow copy duplicates the container but shares the elements; a deep copy duplicates both
+
+flowchart TB
+    Orig["Original list"] --> R1["Record A"]
+    Orig --> R2["Record B"]
+
+    Shallow["Shallow copy<br/>new list"] --> R1
+    Shallow --> R2
+
+    Deep["Deep copy<br/>new list"] --> D1["Copy of A"]
+    Deep --> D2["Copy of B"]
+
+    R1 -.- N["Editing Record A through the shallow copy<br/>also changes the original"]

@@ -1,0 +1,14 @@
+%% References — Assignment Creates an Alias
+%% Filename: 03-assignment-aliasing.mmd
+%% Concept: Assigning a reference copies the handle, not the object
+
+flowchart TB
+    subgraph Vars["Variables"]
+        direction LR
+        A["attendance"]
+        D["draft"]
+    end
+    Obj["MutableList @ 0x7A10<br/>true · true · false · true"]
+    A --> Obj
+    D --> Obj
+    Obj -.- Note["draft[3] = false changes what<br/>attendance sees too"]

@@ -1,0 +1,10 @@
+%% References — The Draft Bug, Step by Step
+%% Filename: 08-draft-bug-trace.mmd
+%% Concept: An alias makes an "independent" draft share state with the original
+
+flowchart TB
+    S1["1 · attendance = loaded list"] --> S2["2 · draft = attendance<br/>alias — same list"]
+    S2 --> S3["3 · teacher unticks a student in draft"]
+    S3 --> S4["4 · attendance changed too"]
+    S4 --> S5["5 · teacher taps Cancel<br/>nothing to revert to"]
+    S5 --> Fix["Fix: draft = attendance.toMutableList()<br/>a separate list"]

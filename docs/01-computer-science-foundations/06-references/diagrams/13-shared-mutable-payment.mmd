@@ -1,0 +1,18 @@
+%% References — Shared Mutable Payment State
+%% Filename: 13-shared-mutable-payment.mmd
+%% Concept: Two components mutating one object race; immutable state with explicit transitions doesn't
+
+flowchart TB
+    subgraph Shared["Shared mutable object"]
+        direction TB
+        UI["Checkout UI"] -->|"payment.status = CANCELLED"| P["Payment"]
+        Retry["Retry worker"] -->|"payment.status = SUCCESS"| P
+    end
+
+    subgraph Immutable["Immutable value + single owner"]
+        direction TB
+        Store["PaymentStore owns state"] --> S1["Pending"]
+        S1 -->|"copy(status = SUCCESS)"| S2["Success"]
+    end
+
+    Shared ~~~ Immutable

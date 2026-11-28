@@ -1,0 +1,10 @@
+%% References — Two Kinds of Reference Bugs
+%% Filename: 01-two-problems.mmd
+%% Concept: References cause sharing bugs (aliasing) and lifetime bugs (leaks)
+
+flowchart TB
+    R["A reference points to a heap object"]
+    R --> A["Sharing<br/>two references, one object"]
+    R --> L["Lifetime<br/>an object lives while referenced"]
+    A --> AB["Aliasing bug<br/>editing the 'draft' changes the original"]
+    L --> LB["Leak<br/>a forgotten reference keeps a screen alive"]

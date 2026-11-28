@@ -1,0 +1,9 @@
+%% References — Swift strong, weak, unowned
+%% Filename: 10-swift-weak-unowned.mmd
+%% Concept: ARC counts only strong references; weak becomes nil, unowned assumes the object outlives it
+
+flowchart TB
+    VC["CheckoutViewController"] -->|"strong"| VM["CheckoutViewModel"]
+    VM -->|"weak var delegate"| VC
+    VM -->|"closure with [weak self]"| VM2["no extra retain"]
+    U["unowned reference"] -.-> X["must not outlive its target<br/>access after dealloc crashes"]

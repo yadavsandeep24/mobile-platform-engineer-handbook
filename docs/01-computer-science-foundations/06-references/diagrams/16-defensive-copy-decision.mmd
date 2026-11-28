@@ -1,0 +1,10 @@
+%% References — Defensive Copy at an SDK Boundary
+%% Filename: 16-defensive-copy-decision.mmd
+%% Concept: Keeping a caller's mutable object lets the caller change your state later
+
+flowchart TB
+    In["startCheckout(cart: MutableList#lt;Item#gt;)"] --> D{"What does the SDK store?"}
+    D -->|"Option A"| A["The caller's list reference"]
+    D -->|"Option B"| B["An immutable snapshot<br/>cart.toList() + amount computed once"]
+    A --> AR["Merchant edits its cart mid-payment<br/>→ charged total ≠ displayed total"]
+    B --> BR["SDK state can't change underneath it"]

@@ -1,0 +1,10 @@
+%% References — Reused Output Buffers
+%% Filename: 15-tensor-buffer-aliasing.mmd
+%% Concept: Holding a reference to a reused buffer means your "result" changes on the next run
+
+flowchart TB
+    R1["Run 1 → output buffer"] --> Keep["App keeps a reference<br/>to the buffer as 'answer 1'"]
+    Keep --> R2["Run 2 overwrites the same buffer"]
+    R2 --> Bug["'answer 1' now shows run 2's values"]
+    R1 --> Copy["Copy results out after each run"]
+    Copy --> OK["Each answer stays correct"]

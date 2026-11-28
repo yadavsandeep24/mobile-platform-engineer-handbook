@@ -1,0 +1,18 @@
+%% References — Identity vs Equality
+%% Filename: 05-identity-vs-equality.mmd
+%% Concept: Identity asks "same object?"; equality asks "same value?"
+
+flowchart TB
+    subgraph Objects["Heap"]
+        direction LR
+        O1["Student(101, Rahul)<br/>@ 0x10"]
+        O2["Student(101, Rahul)<br/>@ 0x20"]
+    end
+
+    a["a"] --> O1
+    c["c = a"] --> O1
+    b["b"] --> O2
+
+    Objects --> R1["a === b → false · different objects"]
+    R1 --> R2["a == b → true · equal fields (data class)"]
+    R2 --> R3["a === c → true · same object"]

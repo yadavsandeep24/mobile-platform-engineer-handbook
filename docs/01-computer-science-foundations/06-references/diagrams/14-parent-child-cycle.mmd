@@ -1,0 +1,9 @@
+%% References — Parent–Child Cycles
+%% Filename: 14-parent-child-cycle.mmd
+%% Concept: A tracing GC collects unreachable cycles; ARC needs the back reference to be weak
+
+flowchart TB
+    Course["Course module"] -->|"children · strong"| Lesson["Lesson"]
+    Lesson -->|"parent"| Course
+    Lesson -.- GC["Kotlin, Dart, JS: tracing GC frees the<br/>whole cycle once it's unreachable"]
+    Lesson -.- ARC["Swift: make parent weak,<br/>or the pair never frees"]

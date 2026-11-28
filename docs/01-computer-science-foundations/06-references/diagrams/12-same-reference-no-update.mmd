@@ -1,0 +1,10 @@
+%% References — Mutating in Place Skips UI Updates
+%% Filename: 12-same-reference-no-update.mmd
+%% Concept: UI frameworks detect changes by comparing references; mutating the same object looks like "no change"
+
+flowchart TB
+    Old["state = list @ 0x10"]
+    Old --> Mut["list.add(item)<br/>state = same list @ 0x10"]
+    Old --> New["state = list + item<br/>new list @ 0x20"]
+    Mut --> MR["Framework sees the same reference<br/>skips the update"]
+    New --> NR["Framework sees a new reference<br/>updates the UI"]
