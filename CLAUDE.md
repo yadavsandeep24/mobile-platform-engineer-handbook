@@ -160,7 +160,8 @@ You may rename a heading to fit the topic (e.g. "Why Was Memory Invented?") but 
 
 ## Git
 
-- Branch per chapter: `chapter/NN-slug` (e.g. `chapter/02-cpu-cache`), cut from the latest chapter branch or the default branch.
+- `main` is the published branch: GitHub Pages serves the book from `main` / root.
+- Branch per chapter: `chapter/NN-slug` (e.g. `chapter/03-stack-vs-heap`), cut from `main`. When the chapter is approved, merge it into `main` to publish.
 - Commit message: `Add chapter NN: <Title>` (or `Revise chapter NN: …`).
 - Commit or push only when the user asks.
 
