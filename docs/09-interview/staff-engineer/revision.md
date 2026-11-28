@@ -4,6 +4,7 @@
 
 * Staff engineers create impact across teams: direction, unowned problems, alignment and growing others.
 * Common archetypes: Tech Lead, Architect, Solver, Right Hand.
+* Principal is usually the level above staff: wider scope (organization or company) and a longer horizon (years). Titles vary by company.
 * Staff loops add strategy and past project deep dive rounds; scope and judgement weigh most.
 * Strategy framework: context → diagnose → options → decide → plan → align → measure and sustain.
 * Diagnose before prescribing; root causes are often structural (no owner, no shared policy).
@@ -18,6 +19,7 @@
 | Term | Meaning |
 | ---- | ------- |
 | Staff engineer | IC level above senior, with cross-team scope |
+| Principal engineer | Usually the level above staff: organization-wide scope, multi-year direction |
 | Archetype | A common shape of the staff role (Tech Lead, Architect, Solver, Right Hand) |
 | RFC / design doc | Written proposal with context, options and a recommendation |
 | Pre-wiring | Discussing a proposal one-to-one before the group review |

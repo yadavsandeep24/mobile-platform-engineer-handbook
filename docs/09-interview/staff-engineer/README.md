@@ -71,6 +71,37 @@ A staff engineer influences many teams' decisions. A strong one makes dozens of 
 
 > **Clarification:** Titles vary. Some companies call this level "Principal", "Lead" or "Senior Staff", and responsibilities differ. Ask the recruiter what the level means at that company and which archetype the team needs.
 
+### Staff vs Principal
+
+At most companies that use both titles, **principal** is the level above staff on the individual-contributor track. The difference is mainly **scope** — how far your impact reaches — and **time horizon** — how far ahead you plan.
+
+<!-- diagram: diagrams/15-ic-ladder.mmd -->
+```mermaid
+flowchart TB
+    Se["Senior · a team's project<br/>months ahead"]
+    St["Staff · several teams or one large area<br/>about 6–18 months ahead"]
+    Ss["Senior staff · at some companies<br/>a large area across many teams"]
+    Pr["Principal · an organization or company<br/>multi-year direction"]
+    Di["Distinguished / Fellow · rare<br/>industry-level impact"]
+    Se --> St --> Ss --> Pr --> Di
+```
+
+| | Staff engineer | Principal engineer |
+| --- | --- | --- |
+| **Scope** | Several teams, or one large area such as mobile networking | An organization or the whole company, often several product lines |
+| **Time horizon** | Roughly 6–18 months | Multi-year direction |
+| **Typical problems** | Cross-team problems nobody owns: consolidating stacks, performance budgets, an SDK's API strategy | Company-level bets: platform and framework strategy, architecture across products, large build-vs-buy decisions |
+| **Works most with** | Tech leads, engineering managers, directors | Directors, VPs, the CTO, sometimes customers and partners |
+| **How impact happens** | Leading key initiatives, aligning teams, mentoring senior engineers | Setting technical vision, shaping which initiatives exist, growing staff engineers |
+| **Hands-on work** | Still writes meaningful code and reviews deeply | Codes less; goes deep on the most critical or risky problems |
+| **Rough management peer** | Senior manager or director | Director or senior director |
+
+A PayFlow example: a **staff** engineer consolidates the three apps' networking stacks and sets up SLOs for checkout. A **principal** engineer decides PayFlow's multi-year mobile platform strategy — native or cross-platform, how the apps and the SDK share a core, where to invest — and coaches the staff engineers who lead each piece.
+
+**In interviews**, a principal loop has the same shape as the staff loop in [§4](#4-how-the-loop-works), with a higher bar: strategy questions are company-wide, the past project deep dive must show organization-wide impact sustained over years, and there's more weight on technical vision and working with executives. Principal roles are few, so companies often look for an established track record at that scope, not only strong interviews.
+
+> **Clarification:** Levels aren't standard across companies. At some, "Principal" is the level directly above senior — roughly what others call staff. Others add "Senior Staff" between staff and principal, and "Distinguished" or "Fellow" above it. "Developer" versus "engineer" in the title makes no real difference. Compare roles by scope and expectations, not by title.
+
 ---
 
 ## 3. Problem Statement
