@@ -258,7 +258,7 @@ sequenceDiagram
 
 ### Two Directions
 
-Components usually **declare** what they depend on ("Network needs Crypto and Config"). Kahn's algorithm needs the reverse direction too: "when Crypto finishes, who should be told?". So build both:
+The graph is stored as adjacency lists ([Graph](../../02-data-structures/16-graph/README.md#5-graph-representation)). Components usually **declare** what they depend on ("Network needs Crypto and Config"). Kahn's algorithm needs the reverse direction too: "when Crypto finishes, who should be told?". So build both:
 
 | Structure | Contents | Built from |
 | --------- | -------- | ---------- |
@@ -938,4 +938,4 @@ Production teams choose **Option B**. The saving here is modest because the grap
 * Repeatedly rescanning for ready tasks was fine on a shallow graph but ~400× slower on a deep chain; Kahn's algorithm doesn't depend on shape.
 * Declare dependencies and derive order; check cycles at build time; break ties deterministically.
 
-**Next chapters:** [Backtracking](../10-backtracking/README.md) · [DFS](../07-dfs/README.md) · [BFS](../08-bfs/README.md)
+**Next chapters:** [Backtracking](../10-backtracking/README.md) · [DFS](../07-dfs/README.md) · [BFS](../08-bfs/README.md) · [Graph](../../02-data-structures/16-graph/README.md)

@@ -212,7 +212,7 @@ flowchart TB
     Q -->|"different costs"| D["Dijkstra with a heap<br/>O((V + E) log V)"]
 ```
 
-* **Dijkstra's algorithm** replaces the queue with a **priority queue** keyed by distance so far ([Priority Queue](../../02-data-structures/14-priority-queue/README.md)), and works for any non-negative costs: O((V + E) log V).
+* **Dijkstra's algorithm** replaces the queue with a **priority queue** keyed by distance so far ([Priority Queue](../../02-data-structures/14-priority-queue/README.md), usually a binary [Heap](../../02-data-structures/13-heap/README.md); the [Graph](../../02-data-structures/16-graph/README.md) chapter walks through it), and works for any non-negative costs: O((V + E) log V).
 * **0-1 BFS**: when every cost is 0 or 1, a deque gives Dijkstra's answer in O(V + E): push cost-0 neighbours to the front, cost-1 neighbours to the back.
 
 ### How BFS Proceeds
@@ -249,7 +249,7 @@ Measured in Node 24 on a 1,000 × 1,000 grid (1,000,000 cells): BFS with a typed
 
 ### Graph Representation
 
-As with DFS, adjacency lists suit sparse graphs, and grids are **implicit graphs**: neighbours are computed (up, down, left, right) rather than stored. For a grid, `dist` and `visited` can be flat arrays indexed by `row × columns + column`, which avoids hashing entirely.
+As with DFS, adjacency lists suit sparse graphs ([Graph](../../02-data-structures/16-graph/README.md#5-graph-representation) compares the representations), and grids are **implicit graphs**: neighbours are computed (up, down, left, right) rather than stored. For a grid, `dist` and `visited` can be flat arrays indexed by `row × columns + column`, which avoids hashing entirely.
 
 ### Frontier Memory
 
@@ -909,4 +909,4 @@ Production teams choose **Option A**. Precomputation earns its place when querie
 * O(V + E) time, O(V) space; the queue must be O(1) at both ends (`ArrayDeque`, `ListQueue`, a head index; not `shift()`).
 * Measured: ~27 µs per BFS on a 4,900-cell grid, so on-demand search beat a 46–92 MB precomputed table.
 
-**Next chapters:** [Topological Sort](../09-topological-sort/README.md) · [DFS](../07-dfs/README.md) · [Queue](../../02-data-structures/07-queue/README.md)
+**Next chapters:** [Topological Sort](../09-topological-sort/README.md) · [DFS](../07-dfs/README.md) · [Graph](../../02-data-structures/16-graph/README.md) · [Queue](../../02-data-structures/07-queue/README.md)
