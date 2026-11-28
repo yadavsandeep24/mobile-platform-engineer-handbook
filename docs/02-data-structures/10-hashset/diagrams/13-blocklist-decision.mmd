@@ -1,0 +1,14 @@
+%% HashSet — Blocklist Decision
+%% Filename: 13-blocklist-decision.mmd
+%% Concept: Comparing an exact on-device set with a Bloom filter for a large blocklist.
+flowchart TB
+    Start["2 million blocked<br/>card fingerprints on device"] --> A
+    Start --> B
+    subgraph A["Option A — exact set"]
+        A1["ship all hashes<br/>~64 MB"] --> A2["exact answers"]
+    end
+    subgraph B["Option B — Bloom filter"]
+        B1["~2.4 MB at 1%<br/>false positives"] --> B2["confirm positives<br/>with server"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

@@ -1,0 +1,9 @@
+%% HashSet — Expiring Dedupe Set
+%% Filename: 12-ttl-dedupe.mmd
+%% Concept: A dedupe set that forgets IDs after a retention window stays bounded.
+flowchart TB
+    In["event id + time"] --> C{"in seen set?"}
+    C -->|"yes"| Skip["skip"]
+    C -->|"no"| Add["process · add with expiry"]
+    Add --> Ex["evict IDs older<br/>than 72 h"]
+    Ex --> Bound["memory ∝ events<br/>in the window"]

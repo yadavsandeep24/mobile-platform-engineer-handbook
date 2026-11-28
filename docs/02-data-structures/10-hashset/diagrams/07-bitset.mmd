@@ -1,0 +1,8 @@
+%% HashSet — Bitset
+%% Filename: 07-bitset.mmd
+%% Concept: When elements are small integers, one bit per possible value is the most compact set.
+flowchart TB
+    U["seats 0–63 · one Long"] --> B["bits: 0 0 1 0 0 1 1 0 …"]
+    B --> O1["contains 2: bit 2 = 1 ✓"]
+    B --> O2["add 4: set bit 4"]
+    B --> O3["intersect: bitwise AND<br/>64 values per operation"]

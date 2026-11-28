@@ -1,0 +1,9 @@
+%% HashSet — Intersect from the Smaller Set
+%% Filename: 06-intersect-smaller.mmd
+%% Concept: Iterating the smaller set and probing the larger makes intersection O(min(n, m)).
+flowchart TB
+    Small["small set · 30 IDs"] --> L["for each id"]
+    L --> P{"large set · 50,000<br/>contains id?"}
+    P -->|"yes"| Keep["add to result"]
+    P -->|"no"| Next["next"]
+    Keep --> Cost["30 lookups, not 50,000"]

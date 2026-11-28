@@ -1,0 +1,13 @@
+%% HashSet — List versus Set Membership
+%% Filename: 02-list-vs-set.mmd
+%% Concept: Checking membership in a list scans it; a set hashes straight to the answer.
+flowchart TB
+    Q["Is order-1001 processed?"] --> A
+    Q --> B
+    subgraph A["List.contains"]
+        A1["compare with every<br/>processed ID"] --> A2["O(n)"]
+    end
+    subgraph B["Set.contains"]
+        B1["hash → bucket"] --> B2["O(1) average"]
+    end
+    A ~~~ B

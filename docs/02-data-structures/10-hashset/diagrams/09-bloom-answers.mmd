@@ -1,0 +1,9 @@
+%% HashSet — Bloom Filter Answers
+%% Filename: 09-bloom-answers.mmd
+%% Concept: A Bloom filter never gives false negatives, but can give false positives, which must be confirmed.
+flowchart TB
+    Q["Bloom.contains(x)"] -->|"any bit 0"| No["definitely not in set<br/>allow"]
+    Q -->|"all bits 1"| Maybe["maybe in set"]
+    Maybe --> Check["confirm with server<br/>exact lookup"]
+    Check --> Yes["true positive → block"]
+    Check --> FP["false positive ≈ 1%<br/>→ allow"]

@@ -1,0 +1,10 @@
+%% HashSet — HashSet Backed by HashMap
+%% Filename: 03-backed-by-map.mmd
+%% Concept: Java's HashSet stores each element as a key in a HashMap with a shared dummy value.
+flowchart TB
+    S["HashSet.add(x)"] --> M["map.put(x, PRESENT)"]
+    M --> R["returns true if the<br/>key was new"]
+    subgraph Map["Internal HashMap"]
+        e1["Asha → PRESENT"] ~~~ e2["Ravi → PRESENT"]
+    end
+    M --> Map

@@ -1,0 +1,11 @@
+%% HashSet — Bloom Filter
+%% Filename: 08-bloom-filter.mmd
+%% Concept: A Bloom filter sets k bit positions per element; a lookup checks those same positions.
+flowchart TB
+    X["add card fingerprint F"] --> H1["hash 1 → bit 3"]
+    X --> H2["hash 2 → bit 11"]
+    X --> H3["hash 3 → bit 27"]
+    H1 --> Bits["bit array · m bits"]
+    H2 --> Bits
+    H3 --> Bits
+    Bits --> Q["contains F?<br/>all 3 bits set → maybe<br/>any bit 0 → definitely not"]

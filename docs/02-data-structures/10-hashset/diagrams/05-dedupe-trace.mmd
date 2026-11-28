@@ -1,0 +1,9 @@
+%% HashSet — Dedupe Trace
+%% Filename: 05-dedupe-trace.mmd
+%% Concept: Processing a stream of event IDs with a seen set.
+flowchart TB
+    S1["e1 · new → process · seen e1"] --> S2["e2 · new → process · seen e1, e2"]
+    S2 --> S3["e1 · already seen → skip"]
+    S3 --> S4["e3 · new → process · seen e1, e2, e3"]
+    S4 --> S5["e2 · already seen → skip"]
+    S5 --> R["processed 3 of 5"]

@@ -1,0 +1,8 @@
+%% HashSet — Immutable Set Updates in UI State
+%% Filename: 10-immutable-update.mmd
+%% Concept: UI frameworks detect changes by reference, so selection sets are replaced, not mutated.
+flowchart TB
+    T["user taps item 7"] --> Bad["selected.add(7)<br/>same object"]
+    Bad --> B2["no re-render"]
+    T --> Good["new Set(selected).add(7)<br/>new object"]
+    Good --> G2["state changes → re-render"]

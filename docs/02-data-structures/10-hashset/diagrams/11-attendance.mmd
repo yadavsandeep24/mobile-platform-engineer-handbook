@@ -1,0 +1,10 @@
+%% HashSet — Attendance by Set Difference
+%% Filename: 11-attendance.mmd
+%% Concept: Absent students are the enrolled set minus the present set.
+flowchart TB
+    E["enrolled · 40 IDs"] --> D["enrolled − present"]
+    P["scanned present · 37 IDs"] --> D
+    D --> A["absent · 3 IDs"]
+    P --> X["present − enrolled"]
+    E --> X
+    X --> V["visitors or<br/>wrong class"]

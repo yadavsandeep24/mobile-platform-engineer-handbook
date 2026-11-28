@@ -1,0 +1,11 @@
+%% HashSet — Set Operations
+%% Filename: 04-set-algebra.mmd
+%% Concept: Union, intersection, and difference combine sets; each costs time proportional to the sets scanned.
+flowchart TB
+    A["A = enrolled<br/>Asha, Ravi, Meera"] --> U
+    B["B = present<br/>Ravi, Meera, Dev"] --> U
+    U["A ∪ B · union<br/>Asha, Ravi, Meera, Dev"]
+    A --> I["A ∩ B · intersection<br/>Ravi, Meera"]
+    B --> I
+    A --> D["A − B · difference<br/>Asha · absent"]
+    B --> D
