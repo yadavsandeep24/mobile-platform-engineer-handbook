@@ -72,9 +72,11 @@ The second one fails and is re-inserted at 10:00:02 + 4 s = 10:00:06. The heap n
 
 Under strict priority, a priority-0 download is always waiting: one arrives every 10 seconds, but each takes 12 seconds, so the backlog of urgent work never empties. The priority-2 download **never starts**.
 
-Aging key, computed once at insertion: `key = priority × 60 s + enqueueTime`, ordered ascending.
+Aging key, computed once at insertion: `key = priority × interval + enqueueTime`, ordered ascending (ties broken by sequence).
 
-The priority-2 download queued at t = 0 has key 2 × 60 + 0 = 120. A priority-0 download queued at t has key t. Any priority-0 download that arrives after t = 120 has a larger key, so the priority-2 download goes before it. At most about 120 seconds' worth of urgent work (each download takes 12 s, so roughly 11 downloads) can go ahead of it — it starts within about **2 minutes**, plus the time to finish the download in progress.
+Everything with a smaller key runs first. With interval = 60 s, the priority-2 download has key 120, so every priority-0 download that arrived before t = 120 (at t = 0, 10, …, 110: 12 downloads × 12 s = 144 s of work) goes ahead of it. It starts at about 144 s, which misses the target.
+
+With interval = **45 s**, its key is 90. Only the 9 urgent downloads that arrived at t = 0, 10, …, 80 have smaller keys: 9 × 12 s = 108 s of work. It starts at about **108 seconds**, within 2 minutes. In general, choose the interval from the expected rate of urgent work, and verify it by measuring the maximum wait per priority.
 
 ---
 
