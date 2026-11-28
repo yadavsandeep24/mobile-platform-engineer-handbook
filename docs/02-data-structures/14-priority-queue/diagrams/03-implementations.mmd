@@ -1,0 +1,8 @@
+%% Priority Queue — Implementations
+%% Filename: 03-implementations.mmd
+%% Concept: Different backing structures trade insert cost against poll cost.
+flowchart TB
+    PQ["Priority queue"] --> U["unsorted array<br/>insert O(1) · poll O(n)"]
+    PQ --> S["sorted array<br/>insert O(n) · poll O(1)"]
+    PQ --> H["binary heap<br/>insert O(log n) · poll O(log n)"]
+    PQ --> T["balanced tree<br/>all O(log n) · removal by key"]

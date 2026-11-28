@@ -1,0 +1,8 @@
+%% Priority Queue — Starvation
+%% Filename: 06-starvation.mmd
+%% Concept: Under strict priority, a steady stream of urgent work can keep low-priority work waiting forever.
+flowchart TB
+    H["high-priority jobs<br/>keep arriving"] --> Q["priority queue"]
+    L["low-priority job<br/>queued at 9:00"] --> Q
+    Q --> W["always serves high first"]
+    W --> S["low job still waiting<br/>at 17:00"]

@@ -1,0 +1,9 @@
+%% Priority Queue — Priority Inversion
+%% Filename: 12-priority-inversion.mmd
+%% Concept: A high-priority task waiting on a lock held by a low-priority task can be delayed by medium-priority work.
+flowchart TB
+    L["low · holds lock"] --> M["medium tasks preempt low"]
+    H["high · needs lock"] --> W["waits for low"]
+    M --> D["high delayed by medium"]
+    W --> D
+    D --> Fix["fix: priority inheritance<br/>or avoid shared locks"]

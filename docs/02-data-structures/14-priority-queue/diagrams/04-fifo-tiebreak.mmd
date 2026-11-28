@@ -1,0 +1,8 @@
+%% Priority Queue — FIFO Tie-Break
+%% Filename: 04-fifo-tiebreak.mmd
+%% Concept: Adding an increasing sequence number makes equal priorities come out in arrival order.
+flowchart TB
+    A["L2 · priority 1 · seq 2"] --> C["compare priority,<br/>then seq"]
+    B["L4 · priority 1 · seq 5"] --> C
+    C --> O["L2 before L4<br/>stable order"]
+    N["heap alone doesn't<br/>preserve arrival order"] ~~~ C

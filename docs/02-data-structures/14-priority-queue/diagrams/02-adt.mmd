@@ -1,0 +1,8 @@
+%% Priority Queue — Priority Queue Operations
+%% Filename: 02-adt.mmd
+%% Concept: A priority queue is defined by its operations: insert with a priority, peek, and poll the most urgent.
+flowchart TB
+    I["insert(item, priority)"] --> PQ["Priority queue"]
+    PQ --> Pk["peek → most urgent"]
+    PQ --> Po["poll → remove most urgent"]
+    PQ --> Impl["usually a binary heap<br/>O(log n) insert and poll"]

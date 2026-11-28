@@ -1,0 +1,13 @@
+%% Priority Queue — Download Priority
+%% Filename: 01-download-priority.mmd
+%% Concept: A FIFO queue serves downloads in request order; a priority queue serves the most urgent first.
+flowchart TB
+    R["requests in order:<br/>L5 later · L2 next · L3 watching now"] --> F
+    R --> P
+    subgraph F["FIFO queue"]
+        F1["L5 → L2 → L3"] --> F2["student waits<br/>for L3"]
+    end
+    subgraph P["Priority queue"]
+        P1["L3 → L2 → L5"] --> P2["current lesson<br/>starts first"]
+    end
+    F ~~~ P

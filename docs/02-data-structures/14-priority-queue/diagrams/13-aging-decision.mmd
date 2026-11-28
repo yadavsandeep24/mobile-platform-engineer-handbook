@@ -1,0 +1,14 @@
+%% Priority Queue — Aging Decision
+%% Filename: 13-aging-decision.mmd
+%% Concept: Comparing strict priority with priority plus aging for a download manager.
+flowchart TB
+    Start["Download manager<br/>constant stream of urgent items"] --> A
+    Start --> B
+    subgraph A["Option A — strict priority"]
+        A1["urgent always first"] --> A2["background items<br/>may never finish"]
+    end
+    subgraph B["Option B — priority + aging"]
+        B1["urgent usually first"] --> B2["every item finishes<br/>bounded wait"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

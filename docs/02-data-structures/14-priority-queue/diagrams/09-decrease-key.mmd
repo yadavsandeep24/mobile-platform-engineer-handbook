@@ -1,0 +1,8 @@
+%% Priority Queue — Indexed Priority Queue
+%% Filename: 09-decrease-key.mmd
+%% Concept: Tracking each item's heap index in a map allows changing its priority in O(log n).
+flowchart TB
+    Map["map: item → heap index"] --> F["find L5 at index 4 · O(1)"]
+    F --> U["set priority 2 → 0"]
+    U --> S["sift up from index 4<br/>update indexes on each swap"]
+    S --> C["O(log n)"]

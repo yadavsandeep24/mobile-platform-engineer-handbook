@@ -1,0 +1,10 @@
+%% Priority Queue — Timer Queue
+%% Filename: 10-timer-queue.mmd
+%% Concept: Pending retries ordered by due time need only one timer, for the earliest.
+flowchart TB
+    Q["min-heap by nextAttemptAt"] --> H["peek → due 10:00:04"]
+    H --> T["one timer for 10:00:04"]
+    T --> Fire["timer fires"]
+    Fire --> P["poll all due entries · retry"]
+    P --> Re["failures re-inserted<br/>with backoff"]
+    Re --> Q

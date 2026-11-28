@@ -1,0 +1,8 @@
+%% Priority Queue — Prioritized Executor
+%% Filename: 11-executor.mmd
+%% Concept: A thread pool backed by a priority queue runs the most urgent task first, but only if tasks are comparable.
+flowchart TB
+    T["PriorityTask · Comparable"] -->|"execute()"| Q["PriorityBlockingQueue"]
+    Q --> W["worker threads take<br/>most urgent first"]
+    T -->|"submit()"| X["wrapped in FutureTask<br/>not Comparable"]
+    X --> E["ClassCastException"]

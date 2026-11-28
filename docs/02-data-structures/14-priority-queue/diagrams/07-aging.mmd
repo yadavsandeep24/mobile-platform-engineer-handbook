@@ -1,0 +1,8 @@
+%% Priority Queue — Aging
+%% Filename: 07-aging.mmd
+%% Concept: Aging raises a job's effective priority the longer it waits, so every job is eventually served.
+flowchart TB
+    J["job enqueued at t₀<br/>base priority 2"] --> E["effective = base − waited / 60 s"]
+    E --> T1["after 1 min · 1"]
+    T1 --> T2["after 2 min · 0 → competes<br/>with urgent work"]
+    T2 --> Served["served"]

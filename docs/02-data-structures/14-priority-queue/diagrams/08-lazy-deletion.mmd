@@ -1,0 +1,10 @@
+%% Priority Queue — Lazy Deletion
+%% Filename: 08-lazy-deletion.mmd
+%% Concept: Instead of searching the heap, mark an entry stale and discard it when it reaches the top.
+flowchart TB
+    C["cancel L9"] --> M["mark L9 cancelled<br/>O(1)"]
+    M --> H["entry stays in heap"]
+    H --> P["poll returns L9"]
+    P --> S{"cancelled?"}
+    S -->|"yes"| D["discard · poll again"]
+    S -->|"no"| R["run it"]

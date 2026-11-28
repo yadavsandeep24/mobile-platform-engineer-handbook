@@ -1,0 +1,9 @@
+%% Priority Queue — Scheduler Trace
+%% Filename: 05-scheduler-trace.mmd
+%% Concept: Downloads polled by priority, with sequence numbers breaking ties.
+flowchart TB
+    In["enqueue L5 p2 · L2 p1 · L9 p2 · L3 p0 · L4 p1"] --> P1["poll → L3 · p0"]
+    P1 --> P2["poll → L2 · p1 seq 2"]
+    P2 --> P3["poll → L4 · p1 seq 5"]
+    P3 --> P4["poll → L5 · p2 seq 1"]
+    P4 --> P5["poll → L9 · p2 seq 3"]
