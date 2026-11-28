@@ -1,0 +1,11 @@
+%% Fast & Slow Pointer — Tortoise and Hare
+%% Filename: 03-tortoise-hare.mmd
+%% Concept: Slow moves one step and fast moves two; fast reaching null means no cycle
+
+flowchart TB
+    S["slow = head · fast = head"] --> M["slow = slow.next<br/>fast = fast.next.next"]
+    M --> Q{"fast or fast.next is null?"}
+    Q -->|"yes"| N["No cycle"]
+    Q -->|"no"| E{"slow === fast?"}
+    E -->|"yes"| C["Cycle found"]
+    E -->|"no"| M

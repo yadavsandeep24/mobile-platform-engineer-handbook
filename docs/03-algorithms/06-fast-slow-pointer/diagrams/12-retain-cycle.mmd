@@ -1,0 +1,10 @@
+%% Fast & Slow Pointer — A Cyclic List Under ARC
+%% Filename: 12-retain-cycle.mmd
+%% Concept: Strong next references around a loop keep every node alive
+
+flowchart TB
+    O["Owner releases head"] --> A["Node A"]
+    A -->|"strong next"| B["Node B"]
+    B -->|"strong next"| C["Node C"]
+    C -->|"strong next"| A
+    C --> L["Each node retains the next<br/>counts never reach 0 · leak"]

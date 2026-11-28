@@ -1,0 +1,9 @@
+%% Fast & Slow Pointer — The Rho Shape
+%% Filename: 02-rho-shape.mmd
+%% Concept: A chain with a cycle is a tail of length mu leading into a loop of length lambda
+
+flowchart TB
+    H["head"] --> T["tail · μ nodes"]
+    T --> E["cycle entrance"]
+    E --> L["loop · λ nodes"]
+    L -->|"back to the entrance"| E

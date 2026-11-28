@@ -1,0 +1,8 @@
+%% Fast & Slow Pointer — Validate Pointer Data at the Boundary
+%% Filename: 16-validate-at-boundary.mmd
+%% Concept: Check chains when they enter the system, not while the user is waiting
+
+flowchart TB
+    I["Remote config · content import"] --> V["Validate: every chain ends<br/>no cycles · targets exist"]
+    V -->|"valid"| U["Use it"]
+    V -->|"invalid"| K["Keep last known good · alert"]

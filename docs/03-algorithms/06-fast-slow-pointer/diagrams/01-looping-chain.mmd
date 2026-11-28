@@ -1,0 +1,10 @@
+%% Fast & Slow Pointer — A Chain That Loops
+%% Filename: 01-looping-chain.mmd
+%% Concept: Following next pointers in a chain with a cycle never reaches an end
+
+flowchart TB
+    A["Lesson 1"] --> B["Lesson 2"]
+    B --> C["Lesson 3"]
+    C --> D["Lesson 4"]
+    D --> E["Lesson 5"]
+    E -->|"bad content edit"| C

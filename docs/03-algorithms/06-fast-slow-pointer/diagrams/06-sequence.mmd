@@ -1,0 +1,19 @@
+%% Fast & Slow Pointer — Pointer Moves over Time
+%% Filename: 06-sequence.mmd
+%% Concept: A sequence view of slow and fast moving through the worked example
+
+sequenceDiagram
+    participant S as Slow
+    participant F as Fast
+    Note over S,F: both start at node 0
+    S->>S: 1
+    F->>F: 2
+    S->>S: 2
+    F->>F: 4
+    S->>S: 3
+    F->>F: 6
+    S->>S: 4
+    F->>F: 3
+    S->>S: 5
+    F->>F: 5
+    Note over S,F: met at node 5

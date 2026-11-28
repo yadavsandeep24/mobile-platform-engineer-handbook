@@ -1,0 +1,8 @@
+%% Fast & Slow Pointer — Kth from the End
+%% Filename: 09-gap-pointers.mmd
+%% Concept: A leading pointer k steps ahead finds the kth node from the end in one pass
+
+flowchart TB
+    A["lead moves k steps first"] --> B["Then lead and trail move together"]
+    B --> C["lead reaches the end"]
+    C --> D["trail is k nodes from the end"]

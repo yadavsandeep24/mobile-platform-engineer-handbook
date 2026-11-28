@@ -1,0 +1,8 @@
+%% Fast & Slow Pointer — Worked Trace
+%% Filename: 07-trace.mmd
+%% Concept: Detecting the cycle, its entrance and its length in an eight-node chain
+
+flowchart TB
+    P1["Phase 1 · meet after 5 steps at node 5"] --> P2["Phase 2 · head and meeting point<br/>meet at node 3 after 3 steps"]
+    P2 --> P3["Phase 3 · walk the loop once<br/>length 5"]
+    P3 --> R["μ = 3 · λ = 5"]

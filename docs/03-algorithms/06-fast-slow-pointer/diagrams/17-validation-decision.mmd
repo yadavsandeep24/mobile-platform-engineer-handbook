@@ -1,0 +1,10 @@
+%% Fast & Slow Pointer — Validation Decision
+%% Filename: 17-validation-decision.mmd
+%% Concept: Comparing per-chain Floyd with one coloring pass over all lessons
+
+flowchart TB
+    S["Validate next-lesson links<br/>for 50,000 lessons"] --> D{"Approach?"}
+    D -->|"Option A"| A["Floyd from every lesson"]
+    D -->|"Option B"| B["One pass with a state<br/>per lesson: new · active · done"]
+    A --> AR["O(1) memory per walk<br/>~1 s measured, shared tails re-walked"]
+    B --> BR["50,000 bytes of state<br/>~5 ms measured, each lesson once"]
