@@ -1,0 +1,12 @@
+%% Binary Search — Bisecting a Regression
+%% Filename: 16-bisect.mmd
+%% Concept: Binary search over commits or flags finds the first bad change in log2 n builds
+
+flowchart TB
+    G["Build 4.2.0 good<br/>build 4.3.0 bad · 512 commits apart"]
+    G --> T["Test the middle commit"]
+    T --> D{"Crash reproduces?"}
+    D -->|"yes"| L["Bad half: earlier commits"]
+    D -->|"no"| R["Bad half: later commits"]
+    L --> E["About 9 builds to find<br/>the first bad commit"]
+    R --> E

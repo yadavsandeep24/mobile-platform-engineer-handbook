@@ -1,0 +1,11 @@
+%% Binary Search — The Loop Invariant
+%% Filename: 03-invariant.mmd
+%% Concept: Everything left of lo is too small and everything from hi onwards is big enough
+
+flowchart TB
+    subgraph Arr["sorted array · half-open window lo until hi"]
+        direction LR
+        A["#lt; target<br/>indexes 0 until lo"] --- W["unknown<br/>lo until hi"] --- C["#gt;= target<br/>hi until n"]
+    end
+    Arr --> R["Each probe moves lo up or hi down<br/>the window shrinks, the invariant holds"]
+    R --> E["lo == hi → answer is lo"]

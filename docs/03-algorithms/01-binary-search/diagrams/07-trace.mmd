@@ -1,0 +1,9 @@
+%% Binary Search — Worked Trace
+%% Filename: 07-trace.mmd
+%% Concept: Searching for 37 in sixteen sorted values takes four probes
+
+flowchart TB
+    S1["Step 1 · lo 0, hi 15<br/>mid 7 → 34 #lt; 37 → lo = 8"]
+    S1 --> S2["Step 2 · lo 8, hi 15<br/>mid 11 → 52 #gt; 37 → hi = 10"]
+    S2 --> S3["Step 3 · lo 8, hi 10<br/>mid 9 → 41 #gt; 37 → hi = 8"]
+    S3 --> S4["Step 4 · lo 8, hi 8<br/>mid 8 → 37 found"]

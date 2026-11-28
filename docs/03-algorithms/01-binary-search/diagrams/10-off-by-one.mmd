@@ -1,0 +1,16 @@
+%% Binary Search — Classic Bugs
+%% Filename: 10-off-by-one.mmd
+%% Concept: Most binary search bugs are a mismatch between the interval style and the update rule
+
+flowchart TB
+    B["Common bugs"]
+    subgraph L["What goes wrong"]
+        direction TB
+        B1["hi = mid with while lo #lt;= hi<br/>→ infinite loop"]
+        B2["lo = mid instead of mid + 1<br/>→ stuck when hi = lo + 1"]
+        B3["(lo + hi) / 2 on 32-bit Int<br/>→ overflow"]
+        B4["Array not sorted by the same key<br/>→ silently wrong answer"]
+        B1 ~~~ B2 ~~~ B3 ~~~ B4
+    end
+    B --> L
+    L --> F["Fix: pick one template and keep it<br/>half-open lo until hi, lo = mid + 1, hi = mid"]

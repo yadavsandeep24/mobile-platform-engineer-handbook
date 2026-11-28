@@ -1,0 +1,16 @@
+%% Binary Search — Four Questions, One Algorithm
+%% Filename: 05-variants.mmd
+%% Concept: Exact match, lower bound, upper bound and predicate search are the same loop
+
+flowchart TB
+    BS["Binary search"]
+    subgraph V["What are you asking?"]
+        direction TB
+        E["Exact match<br/>is 37 present, and where?"]
+        LB["Lower bound<br/>first element #gt;= x"]
+        UB["Upper bound<br/>first element #gt; x"]
+        P["Predicate<br/>first index where test is true"]
+        E ~~~ LB ~~~ UB ~~~ P
+    end
+    BS --> V
+    V --> U["All are predicate search<br/>with a different test"]

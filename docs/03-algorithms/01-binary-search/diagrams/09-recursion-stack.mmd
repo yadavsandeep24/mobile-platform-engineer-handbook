@@ -1,0 +1,9 @@
+%% Binary Search — Iterative vs Recursive Space
+%% Filename: 09-recursion-stack.mmd
+%% Concept: Recursion keeps one stack frame per halving; the loop keeps two integers
+
+flowchart TB
+    R["Recursive search"] --> RS["One frame per probe<br/>about log2 n frames · O(log n)"]
+    I["Iterative search"] --> IS["lo, hi, mid only<br/>O(1)"]
+    RS --> N["Both are small, but the loop<br/>never risks the stack"]
+    IS --> N

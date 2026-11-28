@@ -1,0 +1,10 @@
+%% Binary Search — Computing mid Safely
+%% Filename: 06-mid-overflow.mmd
+%% Concept: lo + hi can overflow a 32-bit Int; lo + (hi - lo) / 2 cannot
+
+flowchart TB
+    In["lo = 1,500,000,000<br/>hi = 2,000,000,000"]
+    In --> Bad["(lo + hi) / 2"]
+    In --> Good["lo + (hi - lo) / 2"]
+    Bad --> BR["lo + hi = 3.5 billion #gt; Int.MAX<br/>wraps to −794,967,296<br/>mid is negative → crash"]
+    Good --> GR["hi − lo = 500,000,000<br/>mid = 1,750,000,000 ✓"]

@@ -1,0 +1,21 @@
+%% Binary Search — One Probe at a Time
+%% Filename: 04-probe-sequence.mmd
+%% Concept: A sequence view of how the search window narrows
+
+sequenceDiagram
+    participant C as Caller
+    participant S as Search
+    participant A as Sorted array
+    C->>S: find 37
+    S->>A: read a[7]
+    A-->>S: 34 is less
+    Note over S: lo = 8
+    S->>A: read a[11]
+    A-->>S: 52 is greater
+    Note over S: hi = 10
+    S->>A: read a[9]
+    A-->>S: 41 is greater
+    Note over S: hi = 8
+    S->>A: read a[8]
+    A-->>S: 37 matches
+    S-->>C: index 8

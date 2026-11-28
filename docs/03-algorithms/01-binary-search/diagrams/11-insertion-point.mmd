@@ -1,0 +1,9 @@
+%% Binary Search — Insertion Point Encoding
+%% Filename: 11-insertion-point.mmd
+%% Concept: Kotlin and Java return -(insertion point) - 1 when the key is missing
+
+flowchart TB
+    Q["binarySearch(40) on<br/>… 34, 37, 41, 46 …"]
+    Q --> M["40 is missing<br/>it belongs at index 9"]
+    M --> R["returns −(9) − 1 = −10"]
+    R --> D["Decode: insertion point = −result − 1<br/>negative always means not found"]
