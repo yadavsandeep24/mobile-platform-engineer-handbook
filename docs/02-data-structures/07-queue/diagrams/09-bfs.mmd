@@ -1,0 +1,12 @@
+%% Queue — Breadth-First Search
+%% Filename: 09-bfs.mmd
+%% Concept: BFS visits nodes level by level because a queue serves the oldest discovered node first.
+flowchart TB
+    subgraph Tree["Course tree"]
+        R["Course"] --> M1["Module 1"]
+        R --> M2["Module 2"]
+        M1 --> L1["Lesson 1.1"]
+        M1 --> L2["Lesson 1.2"]
+        M2 --> L3["Lesson 2.1"]
+    end
+    Tree --> O["BFS order: Course, Module 1, Module 2,<br/>Lesson 1.1, Lesson 1.2, Lesson 2.1"]

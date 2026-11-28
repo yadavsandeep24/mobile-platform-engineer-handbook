@@ -1,0 +1,14 @@
+%% Queue — Outbox Decision
+%% Filename: 12-outbox-decision.mmd
+%% Concept: Comparing an in-memory queue with a persisted outbox for offline payments.
+flowchart TB
+    Start["Offline payments<br/>must not be lost or doubled"] --> A
+    Start --> B
+    subgraph A["Option A — in-memory queue"]
+        A1["fast, simple"] --> A2["lost when the<br/>process is killed"]
+    end
+    subgraph B["Option B — persisted outbox"]
+        B1["Room table +<br/>idempotency key"] --> B2["survives restarts<br/>safe to retry"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

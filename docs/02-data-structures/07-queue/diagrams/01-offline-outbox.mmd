@@ -1,0 +1,11 @@
+%% Queue — Offline Payment Outbox
+%% Filename: 01-offline-outbox.mmd
+%% Concept: Payments made offline wait in a queue and are sent in the order they were made.
+flowchart TB
+    subgraph Phone["PayFlow app — offline"]
+        P1["Pay ₹120<br/>10:01"] --> Q
+        P2["Pay ₹45<br/>10:03"] --> Q
+        P3["Pay ₹300<br/>10:07"] --> Q
+        Q["Outbox queue<br/>front: ₹120 · back: ₹300"]
+    end
+    Q -->|"network returns<br/>send front first"| S["Payment server"]

@@ -1,0 +1,15 @@
+%% Queue — Event Loop Queues
+%% Filename: 10-event-loops.mmd
+%% Concept: UI frameworks run one task at a time from a queue on the main thread.
+flowchart TB
+    subgraph Android["Android"]
+        AQ["MessageQueue"] --> AL["Looper<br/>main thread"]
+    end
+    subgraph Flutter["Dart isolate"]
+        MQ["microtask queue<br/>runs first"] --> DL["event loop"]
+        EQ["event queue"] --> DL
+    end
+    subgraph iOS["iOS"]
+        IQ["DispatchQueue.main<br/>serial FIFO"] --> RL["main run loop"]
+    end
+    Android ~~~ Flutter ~~~ iOS

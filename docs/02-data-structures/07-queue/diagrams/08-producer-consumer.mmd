@@ -1,0 +1,10 @@
+%% Queue — Producer and Consumer
+%% Filename: 08-producer-consumer.mmd
+%% Concept: A queue decouples a fast producer from a slower consumer; a bound applies backpressure.
+flowchart TB
+    P["Producer<br/>camera frames · 30/s"] -->|"offer"| Q["Bounded queue<br/>capacity 8"]
+    Q -->|"poll"| C["Consumer<br/>ML model · 20/s"]
+    Q --> Full{"queue full?"}
+    Full -->|"block"| B1["producer waits"]
+    Full -->|"drop oldest"| B2["keep latest frames"]
+    Full -->|"reject"| B3["return error"]

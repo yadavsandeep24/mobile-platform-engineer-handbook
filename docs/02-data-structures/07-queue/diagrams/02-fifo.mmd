@@ -1,0 +1,10 @@
+%% Queue — FIFO
+%% Filename: 02-fifo.mmd
+%% Concept: Items join at the back and leave from the front, so the oldest item is served first.
+flowchart TB
+    In["enqueue D"] --> Back
+    subgraph Queue["Queue"]
+        direction LR
+        Front["A<br/>front"] ~~~ B["B"] ~~~ C["C"] ~~~ Back["back"]
+    end
+    Front --> Out["dequeue → A"]

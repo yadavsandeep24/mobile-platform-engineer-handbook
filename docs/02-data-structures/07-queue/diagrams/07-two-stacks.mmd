@@ -1,0 +1,8 @@
+%% Queue — Queue from Two Stacks
+%% Filename: 07-two-stacks.mmd
+%% Concept: An inbox stack takes enqueues; when the outbox is empty, it is refilled by reversing the inbox.
+flowchart TB
+    E["enqueue x"] --> In["inbox stack<br/>push"]
+    In -->|"only when outbox is empty:<br/>pop all, push to outbox"| Out["outbox stack<br/>reversed order"]
+    Out --> D["dequeue = outbox.pop"]
+    D --> A["each item moves at most twice<br/>→ amortized O(1)"]

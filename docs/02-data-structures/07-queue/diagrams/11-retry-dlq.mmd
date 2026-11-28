@@ -1,0 +1,9 @@
+%% Queue — Retry and Dead-Letter Queue
+%% Filename: 11-retry-dlq.mmd
+%% Concept: Failed items are retried with backoff and moved aside after too many failures so they don't block the queue.
+flowchart TB
+    Q["Outbox queue"] --> S{"send front"}
+    S -->|"200 OK"| Done["remove"]
+    S -->|"network error"| R["retry later<br/>backoff 1s, 2s, 4s…"]
+    R --> Q
+    S -->|"failed 5 times<br/>or 4xx"| DLQ["dead-letter queue<br/>needs attention"]

@@ -1,0 +1,7 @@
+%% Queue — Naive Array Queue
+%% Filename: 03-naive-array.mmd
+%% Concept: Removing from the front of a plain array shifts every remaining element, making dequeue O(n).
+flowchart TB
+    S1["[A, B, C, D, E]"] -->|"dequeue A"| S2["[_, B, C, D, E]"]
+    S2 -->|"shift B, C, D, E<br/>left by one"| S3["[B, C, D, E]"]
+    S3 --> N["n − 1 moves<br/>per dequeue → O(n)"]

@@ -1,0 +1,11 @@
+%% Queue — Ring Buffer
+%% Filename: 04-ring-buffer.mmd
+%% Concept: A circular array keeps a head index and a count; indexes wrap with modulo, so both ends are O(1).
+flowchart TB
+    subgraph Ring["capacity 8 · head = 6 · size = 4"]
+        direction LR
+        s0["0: G"] ~~~ s1["1: H"] ~~~ s2["2: ·"] ~~~ s3["3: ·"]
+        s4["4: ·"] ~~~ s5["5: ·"] ~~~ s6["6: E<br/>head"] ~~~ s7["7: F"]
+    end
+    Ring --> F1["front = items[head] = E"]
+    Ring --> F2["back slot = (head + size) % 8 = 2"]

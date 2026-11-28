@@ -1,0 +1,8 @@
+%% Queue — Linked Queue
+%% Filename: 06-linked-queue.mmd
+%% Concept: A linked queue keeps head and tail references: enqueue at the tail, dequeue at the head.
+flowchart TB
+    H["head"] --> A["A"] --> B["B"] --> C["C"] --> N["null"]
+    T["tail"] --> C
+    C -.->|"enqueue D:<br/>tail.next = D; tail = D"| D["D"]
+    H -.->|"dequeue:<br/>head = head.next"| B
