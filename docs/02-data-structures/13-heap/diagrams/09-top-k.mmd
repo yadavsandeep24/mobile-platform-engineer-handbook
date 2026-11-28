@@ -1,0 +1,9 @@
+%% Heap — Top k with a Min-Heap
+%% Filename: 09-top-k.mmd
+%% Concept: A min-heap of size k keeps the k largest values; its root is the smallest of them, the bar to beat.
+flowchart TB
+    X["next value x"] --> C{"size < k?"}
+    C -->|"yes"| Add["push x"]
+    C -->|"no"| D{"x > root?"}
+    D -->|"yes"| R["replace root with x<br/>sift down"]
+    D -->|"no"| Skip["discard x"]

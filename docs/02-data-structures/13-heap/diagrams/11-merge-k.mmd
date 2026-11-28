@@ -1,0 +1,9 @@
+%% Heap — Merge k Sorted Lists
+%% Filename: 11-merge-k.mmd
+%% Concept: A heap holding the head of each list repeatedly yields the smallest remaining item.
+flowchart TB
+    A["account A · sorted by time"] --> H["min-heap of<br/>current heads"]
+    B["account B · sorted by time"] --> H
+    C["account C · sorted by time"] --> H
+    H --> O["pop smallest → output<br/>push next from that list"]
+    O --> Cost["O(N log k)"]

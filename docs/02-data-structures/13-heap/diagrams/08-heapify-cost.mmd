@@ -1,0 +1,8 @@
+%% Heap — Why Heapify Is Linear
+%% Filename: 08-heapify-cost.mmd
+%% Concept: Half the nodes are leaves and do no work; only a few nodes near the top move far.
+flowchart TB
+    L0["n/2 leaves · 0 swaps"] --> L1["n/4 nodes · ≤ 1 swap"]
+    L1 --> L2["n/8 nodes · ≤ 2 swaps"]
+    L2 --> L3["… 1 root · ≤ log n swaps"]
+    L3 --> S["sum ≤ n · Σ h/2^h ≤ 2n<br/>O(n)"]

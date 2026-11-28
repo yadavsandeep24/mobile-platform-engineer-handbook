@@ -1,0 +1,14 @@
+%% Heap — Top-k Decision
+%% Filename: 13-topk-decision.mmd
+%% Concept: Comparing a full sort with a bounded heap for the top 10 payments.
+flowchart TB
+    Start["Top 10 of 1M payments<br/>updated as payments stream in"] --> A
+    Start --> B
+    subgraph A["Option A — sort all"]
+        A1["O(n log n) per refresh"] --> A2["holds all n in memory"]
+    end
+    subgraph B["Option B — min-heap of 10"]
+        B1["O(log 10) per payment"] --> B2["O(10) memory"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

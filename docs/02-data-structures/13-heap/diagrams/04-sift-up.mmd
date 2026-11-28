@@ -1,0 +1,7 @@
+%% Heap — Sift Up
+%% Filename: 04-sift-up.mmd
+%% Concept: Insert appends at the end and swaps upward while the new value is smaller than its parent.
+flowchart TB
+    S1["append 1 at index 3<br/>[3, 5, 8, 1]"] --> S2["parent index 1 holds 5 · swap<br/>[3, 1, 8, 5]"]
+    S2 --> S3["parent index 0 holds 3 · swap<br/>[1, 3, 8, 5]"]
+    S3 --> S4["at root · stop<br/>≤ log₂ n swaps"]

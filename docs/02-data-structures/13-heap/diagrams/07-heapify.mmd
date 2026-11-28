@@ -1,0 +1,8 @@
+%% Heap — Build Heap in O(n)
+%% Filename: 07-heapify.mmd
+%% Concept: Floyd's heapify sifts down every non-leaf from the last to the root; most nodes are near the bottom and move little.
+flowchart TB
+    A["[9, 4, 7, 1, 8, 2, 6]"] --> B["sift index 2 · 7 ↔ 2<br/>[9, 4, 2, 1, 8, 7, 6]"]
+    B --> C["sift index 1 · 4 ↔ 1<br/>[9, 1, 2, 4, 8, 7, 6]"]
+    C --> D["sift index 0 · 9 ↔ 1, 9 ↔ 4<br/>[1, 4, 2, 9, 8, 7, 6]"]
+    D --> E["total work O(n)"]

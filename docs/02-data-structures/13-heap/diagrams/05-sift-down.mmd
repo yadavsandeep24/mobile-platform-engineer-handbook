@@ -1,0 +1,6 @@
+%% Heap — Sift Down
+%% Filename: 05-sift-down.mmd
+%% Concept: Extract-min moves the last element to the root and swaps it down with its smaller child.
+flowchart TB
+    S1["remove root 1<br/>move last 8 to root<br/>[8, 3, 2, 5, 9]"] --> S2["children 3 and 2 · smaller is 2 · swap<br/>[2, 3, 8, 5, 9]"]
+    S2 --> S3["8 at index 2 has no children · stop"]

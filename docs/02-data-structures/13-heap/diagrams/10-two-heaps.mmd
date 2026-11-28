@@ -1,0 +1,13 @@
+%% Heap — Running Median
+%% Filename: 10-two-heaps.mmd
+%% Concept: A max-heap holds the lower half and a min-heap the upper half; the median sits at their tops.
+flowchart TB
+    subgraph Low["max-heap · lower half"]
+        l["… 40 · 55 · top 60"]
+    end
+    subgraph High["min-heap · upper half"]
+        h["top 70 · 85 · …"]
+    end
+    Low --> M["median = 60<br/>or average of 60 and 70"]
+    High --> M
+    R["keep sizes within 1"] ~~~ M

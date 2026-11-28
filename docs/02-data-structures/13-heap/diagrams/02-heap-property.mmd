@@ -1,0 +1,10 @@
+%% Heap — Heap Property
+%% Filename: 02-heap-property.mmd
+%% Concept: In a min-heap every parent is less than or equal to its children, so the minimum is at the root.
+flowchart TB
+    R["1"] --> A["3"]
+    R --> B["2"]
+    A --> C["5"]
+    A --> D["9"]
+    B --> E["8"]
+    N["parent ≤ children<br/>siblings unordered"] ~~~ R

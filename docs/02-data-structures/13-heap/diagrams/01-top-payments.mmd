@@ -1,0 +1,13 @@
+%% Heap — Top Payments
+%% Filename: 01-top-payments.mmd
+%% Concept: Keeping the top 10 of a million payments needs only a 10-element heap, not a full sort.
+flowchart TB
+    S["1,000,000 payments today"] --> A
+    S --> B
+    subgraph A["Sort everything"]
+        A1["O(n log n)<br/>~20M comparisons"] --> A2["take first 10"]
+    end
+    subgraph B["Min-heap of size 10"]
+        B1["compare each payment<br/>with the smallest kept"] --> B2["O(n log 10)"]
+    end
+    A ~~~ B

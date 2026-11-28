@@ -1,0 +1,8 @@
+%% Heap — Top-k Token Sampling
+%% Filename: 12-top-k-tokens.mmd
+%% Concept: Selecting the k most likely tokens from a large vocabulary with a heap avoids sorting every logit.
+flowchart TB
+    V["~100,000 logits"] --> H["min-heap of size k = 40"]
+    H --> T["40 most likely tokens"]
+    T --> S["softmax over 40<br/>sample one"]
+    V --> C["full sort would be<br/>O(V log V)"]
