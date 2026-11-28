@@ -1,0 +1,10 @@
+%% Sorting — Sort-Merge Reconciliation
+%% Filename: 14-reconciliation.mmd
+%% Concept: Sorting both lists by ID lets one linear pass match them
+
+flowchart TB
+    P["PayFlow ledger · n rows"] --> S1["Sort by txn ID"]
+    B["Bank file · n rows"] --> S2["Sort by txn ID"]
+    S1 --> M["Walk both lists together<br/>matched · missing · extra"]
+    S2 --> M
+    M --> C["O(n log n) instead of<br/>O(n²) nested loops"]

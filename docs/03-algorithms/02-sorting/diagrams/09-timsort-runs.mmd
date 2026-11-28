@@ -1,0 +1,13 @@
+%% Sorting — TimSort Finds Runs
+%% Filename: 09-timsort-runs.mmd
+%% Concept: Real data often contains already-sorted runs, which TimSort detects and merges
+
+flowchart TB
+    I["Input: 1 2 3 4 9 · 8 7 6 · 10 11 12"]
+    I --> R1["Run 1: ascending 1–9"]
+    I --> R2["Run 2: descending → reversed"]
+    I --> R3["Run 3: ascending 10–12"]
+    R1 --> M["Merge runs like merge sort"]
+    R2 --> M
+    R3 --> M
+    M --> O["Sorted input: about n comparisons"]

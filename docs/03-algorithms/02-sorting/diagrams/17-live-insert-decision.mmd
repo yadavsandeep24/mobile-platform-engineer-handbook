@@ -1,0 +1,10 @@
+%% Sorting — Live Insert Decision
+%% Filename: 17-live-insert-decision.mmd
+%% Concept: Comparing a re-sort per arrival with a binary-search insert
+
+flowchart TB
+    S["5,000 sorted transactions<br/>new ones arrive live"] --> D{"How to keep order?"}
+    D -->|"Option A"| A["Append, then sort the list"]
+    D -->|"Option B"| B["Binary search the position<br/>insert there"]
+    A --> AR["~60 µs per arrival measured<br/>re-sort also reorders the adapter"]
+    B --> BR["~1 µs per arrival measured<br/>one precise insert event"]

@@ -1,0 +1,10 @@
+%% Sorting — RecyclerView SortedList
+%% Filename: 12-sortedlist.mmd
+%% Concept: SortedList keeps items ordered as they arrive and tells the adapter exactly what moved
+
+flowchart TB
+    N["New transaction arrives"] --> S["SortedList.add(item)"]
+    S --> B["Binary search for its position"]
+    B --> I["Insert, shift later items"]
+    I --> CB["Callback: onInserted(position, 1)"]
+    CB --> A["Adapter animates one row<br/>no full re-sort, no full diff"]

@@ -1,0 +1,9 @@
+%% Sorting — Top-k Without a Full Sort
+%% Filename: 15-top-k.mmd
+%% Concept: Selecting the k best items is cheaper than sorting everything
+
+flowchart TB
+    V["Scores for 32,000 tokens"] --> F["Full sort<br/>O(V log V)"]
+    V --> H["Heap of size k<br/>O(V log k)"]
+    F --> T["Take the first k"]
+    H --> T2["Sort only the k winners"]

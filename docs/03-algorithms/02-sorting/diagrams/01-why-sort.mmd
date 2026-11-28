@@ -1,0 +1,15 @@
+%% Sorting — What Sorted Data Unlocks
+%% Filename: 01-why-sort.mmd
+%% Concept: Sorting once makes many later operations cheap
+
+flowchart TB
+    U["Unsorted list"] --> S["Sort once · O(n log n)"]
+    subgraph After["Then, cheaply"]
+        direction TB
+        B["Binary search · O(log n)"]
+        M["Merge two lists · O(n)"]
+        D["Remove duplicates · O(n)"]
+        R["Display in a predictable order"]
+        B ~~~ M ~~~ D ~~~ R
+    end
+    S --> After

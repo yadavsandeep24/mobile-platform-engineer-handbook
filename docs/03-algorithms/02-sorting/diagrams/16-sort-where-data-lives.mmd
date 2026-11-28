@@ -1,0 +1,9 @@
+%% Sorting — Sort Where the Data Lives
+%% Filename: 16-sort-where-data-lives.mmd
+%% Concept: Choose the layer that can sort with the least data movement
+
+flowchart TB
+    Q["Need a sorted list"] --> D{"Where is the data?"}
+    D -->|"Server, paged"| S["Server sorts<br/>client never sees all rows"]
+    D -->|"Local database"| DB["ORDER BY on an indexed column"]
+    D -->|"Already in memory"| M["Sort in memory<br/>off the main thread if large"]
