@@ -1,0 +1,7 @@
+%% HashMap — Treeified Buckets
+%% Filename: 10-treeify.mmd
+%% Concept: Java 8+ turns a long bucket chain into a balanced tree so worst-case lookups are O(log n).
+flowchart TB
+    C["bucket chain reaches 8 entries<br/>table ≥ 64 buckets"] --> T["convert to red-black tree"]
+    T --> O["lookup in that bucket<br/>O(n) → O(log n)"]
+    C2["table < 64 buckets"] --> R["resize instead"]

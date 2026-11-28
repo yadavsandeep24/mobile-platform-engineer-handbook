@@ -1,0 +1,10 @@
+%% HashMap — Open Addressing
+%% Filename: 04-open-addressing.mmd
+%% Concept: With linear probing, a colliding key takes the next free slot in the array itself.
+flowchart TB
+    subgraph T["Slots · capacity 8"]
+        direction LR
+        s0["0 · ·"] ~~~ s1["1 · 17"] ~~~ s2["2 · 25"] ~~~ s3["3 · 33"]
+        s4["4 · ·"] ~~~ s5["5 · ·"] ~~~ s6["6 · 6"] ~~~ s7["7 · 14"]
+    end
+    N["25 hashes to 1: taken → try 2<br/>33 hashes to 1: try 2, 3<br/>14 hashes to 6: try 7"] --> T

@@ -1,0 +1,16 @@
+%% HashMap — Idempotency Key Lookup
+%% Filename: 12-idempotency.mmd
+%% Concept: The server keeps a map from idempotency key to result, so a retried payment returns the first result.
+sequenceDiagram
+    participant App as PayFlow app
+    participant API as Payment API
+    participant Store as Key store
+    App->>API: pay ₹300, key K1
+    API->>Store: get K1
+    Store-->>API: none
+    API->>Store: put K1 → charged
+    API--xApp: response lost
+    App->>API: retry, key K1
+    API->>Store: get K1
+    Store-->>API: charged
+    API-->>App: same result, no new charge

@@ -1,0 +1,8 @@
+%% HashMap — Resize and Rehash
+%% Filename: 06-resize.mmd
+%% Concept: When size exceeds capacity × load factor, the table doubles and every entry moves to its new bucket.
+flowchart TB
+    Full["capacity 8 · threshold 6<br/>7th entry added"] --> New["allocate 16 buckets"]
+    New --> Re["recompute each index<br/>h and 15"]
+    Re --> Ex["25: 1 → 9 · 33 stays 1<br/>14: 6 → 14 · 9: 1 → 9"]
+    Ex --> Cost["O(n) once,<br/>amortized O(1) per put"]

@@ -1,0 +1,13 @@
+%% HashMap — Scan versus Hash
+%% Filename: 01-scan-vs-hash.mmd
+%% Concept: Finding a key by scanning grows with n; hashing jumps straight to the right bucket.
+flowchart TB
+    Q["Find student S-48213"] --> A
+    Q --> B
+    subgraph A["List scan"]
+        A1["compare with each<br/>of 50,000 students"] --> A2["O(n)"]
+    end
+    subgraph B["HashMap"]
+        B1["hash key → bucket"] --> B2["check 1–2 entries<br/>O(1) average"]
+    end
+    A ~~~ B

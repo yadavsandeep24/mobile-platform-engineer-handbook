@@ -1,0 +1,7 @@
+%% HashMap — Mutable Key Bug
+%% Filename: 09-mutable-key.mmd
+%% Concept: Changing a field used in hashCode after insertion strands the entry in its old bucket.
+flowchart TB
+    P["put(cart, total)<br/>hash → bucket 3"] --> M["cart.items.add(x)<br/>hash now → bucket 7"]
+    M --> G["get(cart) searches bucket 7"]
+    G --> L["returns null<br/>entry stranded in bucket 3"]

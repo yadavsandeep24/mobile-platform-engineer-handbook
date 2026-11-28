@@ -1,0 +1,14 @@
+%% HashMap — Cache Decision
+%% Filename: 14-cache-decision.mmd
+%% Concept: Comparing a clear-everything cache with an LRU cache for thumbnails.
+flowchart TB
+    Start["Thumbnail cache<br/>limited memory"] --> A
+    Start --> B
+    subgraph A["Option A — HashMap, clear when full"]
+        A1["simple"] --> A2["periodic miss storms"]
+    end
+    subgraph B["Option B — LRU cache"]
+        B1["map + recency list"] --> B2["evicts only<br/>the coldest entry"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

@@ -1,0 +1,8 @@
+%% HashMap — equals and hashCode
+%% Filename: 08-equals-hashcode.mmd
+%% Concept: Equal keys must have equal hash codes, or a lookup searches the wrong bucket.
+flowchart TB
+    G["get(key)"] --> H["hashCode picks bucket"]
+    H --> E["equals compares entries<br/>in that bucket"]
+    E --> R1["equal objects, equal hashes<br/>→ found"]
+    E --> R2["equal objects, different hashes<br/>→ wrong bucket, null"]

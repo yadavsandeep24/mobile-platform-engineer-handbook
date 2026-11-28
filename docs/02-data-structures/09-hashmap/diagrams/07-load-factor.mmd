@@ -1,0 +1,7 @@
+%% HashMap — Load Factor
+%% Filename: 07-load-factor.mmd
+%% Concept: Load factor is entries divided by buckets; higher values save memory but lengthen chains.
+flowchart TB
+    L["load factor = size / capacity"] --> Lo["low · 0.5<br/>short chains, more memory"]
+    L --> Mid["Java default · 0.75<br/>balanced"]
+    L --> Hi["high · 1.0+<br/>less memory, longer chains"]

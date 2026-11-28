@@ -1,0 +1,11 @@
+%% HashMap — Separate Chaining
+%% Filename: 03-chaining.mmd
+%% Concept: Each bucket holds a small list of the entries whose keys landed there.
+flowchart TB
+    subgraph T["Bucket array · capacity 8"]
+        direction TB
+        b0["0 · empty"]
+        b1["1"] --> n1["17 → Asha"] --> n2["25 → Ravi"] --> n3["33 → Meera"]
+        b6["6"] --> n4["6 → Dev"] --> n5["14 → Lina"]
+        b0 ~~~ b1 ~~~ b6
+    end

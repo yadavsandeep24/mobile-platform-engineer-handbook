@@ -1,0 +1,8 @@
+%% HashMap — Key to Bucket
+%% Filename: 02-hash-to-bucket.mmd
+%% Concept: A hash function turns a key into an integer, which is reduced to a bucket index.
+flowchart TB
+    K["key<br/>#quot;S-48213#quot;"] --> H["hashCode()<br/>→ integer"]
+    H --> S["spread bits<br/>h xor h >>> 16"]
+    S --> I["index = h and (capacity − 1)"]
+    I --> B["bucket 5"]

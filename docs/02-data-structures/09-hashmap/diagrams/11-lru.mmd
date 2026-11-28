@@ -1,0 +1,12 @@
+%% HashMap — LRU Cache
+%% Filename: 11-lru.mmd
+%% Concept: A hash map finds entries in O(1); a doubly linked list keeps them ordered by recent use.
+flowchart TB
+    subgraph Map["HashMap · key → node"]
+        k1["thumb:42"] ~~~ k2["thumb:7"] ~~~ k3["thumb:19"]
+    end
+    subgraph List["Recency list"]
+        direction LR
+        MRU["most recent"] --> n1["42"] --> n2["7"] --> n3["19"] --> LRU["evict next"]
+    end
+    Map --> List

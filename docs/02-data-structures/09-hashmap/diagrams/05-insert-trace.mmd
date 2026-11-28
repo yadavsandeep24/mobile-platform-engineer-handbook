@@ -1,0 +1,9 @@
+%% HashMap — Insert Trace
+%% Filename: 05-insert-trace.mmd
+%% Concept: Inserting student IDs into eight buckets with index = id mod 8.
+flowchart TB
+    S1["put 17 → 17 % 8 = 1"] --> S2["put 25 → 1 · collision, chain"]
+    S2 --> S3["put 6 → 6"]
+    S3 --> S4["put 33 → 1 · chain length 3"]
+    S4 --> S5["put 14 → 6 · chain"]
+    S5 --> S6["get 33 → bucket 1<br/>compare 17, 25, 33 ✓"]

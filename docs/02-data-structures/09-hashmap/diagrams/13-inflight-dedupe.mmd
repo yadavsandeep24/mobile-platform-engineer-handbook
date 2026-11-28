@@ -1,0 +1,9 @@
+%% HashMap — In-flight Request Dedupe
+%% Filename: 13-inflight-dedupe.mmd
+%% Concept: A map from request key to its pending future lets many callers share one network call.
+flowchart TB
+    W1["widget A asks course 12"] --> M{"inFlight has 12?"}
+    W2["widget B asks course 12"] --> M
+    M -->|"no"| F["start fetch<br/>store future"]
+    M -->|"yes"| S["return the same future"]
+    F --> D["one network call<br/>remove key when done"]
