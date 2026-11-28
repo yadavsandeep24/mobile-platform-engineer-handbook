@@ -1,0 +1,9 @@
+%% TreeMap — BST Property
+%% Filename: 02-bst-property.mmd
+%% Concept: Every key in a node's left subtree is smaller and every key in its right subtree is larger.
+flowchart TB
+    R["9:00"] --> L["8:00"]
+    R --> Rt["10:30"]
+    Rt --> RL["10:00"]
+    Rt --> RR["11:15"]
+    N["left subtree < node < right subtree"] ~~~ R

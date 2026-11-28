@@ -1,0 +1,7 @@
+%% TreeMap — Fee Tier Lookup
+%% Filename: 12-fee-tiers.mmd
+%% Concept: A floor lookup finds the fee tier that applies to an amount.
+flowchart TB
+    T["tiers: 0 → 2% · 1,000 → 1.5%<br/>10,000 → 1% · 1,00,000 → 0.8%"] --> Q["amount ₹25,000"]
+    Q --> F["floorEntry(25,000)<br/>→ 10,000 · 1%"]
+    F --> Fee["fee ₹250"]

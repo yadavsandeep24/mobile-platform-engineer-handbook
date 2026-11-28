@@ -1,0 +1,8 @@
+%% TreeMap — B-Tree Index
+%% Filename: 11-btree.mmd
+%% Concept: Databases such as SQLite store indexes in B-trees: wide nodes that keep keys sorted on disk.
+flowchart TB
+    Root["[ 1 Mar · 1 Jun ]"] --> P1["[ Jan · Feb ]"]
+    Root --> P2["[ Mar · Apr · May ]"]
+    Root --> P3["[ Jun · Jul · … ]"]
+    P2 --> Leaf["rows in date order<br/>range scan reads neighbors"]

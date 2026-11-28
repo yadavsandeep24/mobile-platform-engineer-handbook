@@ -1,0 +1,11 @@
+%% TreeMap — TreeMap Node
+%% Filename: 10-node-layout.mmd
+%% Concept: Each entry in Java's TreeMap is a node object with links to its children and parent.
+flowchart TB
+    subgraph Node["TreeMap.Entry"]
+        direction TB
+        k["key"] ~~~ v["value"]
+        l["left"] ~~~ r["right"]
+        p["parent"] ~~~ c["color"]
+    end
+    Node --> Cost["one object per entry<br/>more memory than HashMap"]

@@ -1,0 +1,9 @@
+%% TreeMap — Insert Trace
+%% Filename: 04-insert-trace.mmd
+%% Concept: Inserting class times in minutes builds a binary search tree.
+flowchart TB
+    I1["put 540 · root"] --> I2["put 630 · right of 540"]
+    I2 --> I3["put 480 · left of 540"]
+    I3 --> I4["put 675 · right of 630"]
+    I4 --> I5["put 600 · left of 630"]
+    I5 --> Tree["540 · left 480 · right 630<br/>630 · left 600 · right 675"]

@@ -1,0 +1,14 @@
+%% TreeMap — Caption Index Decision
+%% Filename: 14-caption-decision.mmd
+%% Concept: Comparing a TreeMap with a sorted array for static, read-only caption data.
+flowchart TB
+    Start["10,000 captions<br/>read-only · queried every frame"] --> A
+    Start --> B
+    subgraph A["Option A — TreeMap"]
+        A1["O(log n) floor"] --> A2["node per entry<br/>pointer chasing"]
+    end
+    subgraph B["Option B — sorted array"]
+        B1["O(log n) binary search"] --> B2["compact<br/>cache-friendly"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B for static data"]

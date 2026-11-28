@@ -1,0 +1,9 @@
+%% TreeMap — Caption Lookup
+%% Filename: 13-captions.mmd
+%% Concept: The caption to show at playback time t is the entry with the largest start time at or before t.
+flowchart TB
+    P["playback at 72.4 s"] --> F["floor(72.4) among<br/>caption start times"]
+    F --> C["caption starting at 70.1 s"]
+    C --> E{"72.4 < its end?"}
+    E -->|"yes"| Show["show it"]
+    E -->|"no"| Hide["no caption"]

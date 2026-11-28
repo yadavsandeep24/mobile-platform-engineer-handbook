@@ -1,0 +1,13 @@
+%% TreeMap — Next Class Lookup
+%% Filename: 01-next-class.mmd
+%% Concept: A sorted map answers 'what comes next after this time?', which a hash map cannot.
+flowchart TB
+    Q["Now 10:40 · next class?"] --> H
+    Q --> T
+    subgraph H["HashMap"]
+        H1["keys in no order"] --> H2["scan all keys · O(n)"]
+    end
+    subgraph T["TreeMap"]
+        T1["keys sorted"] --> T2["ceilingKey(10:40)<br/>→ 11:15 · O(log n)"]
+    end
+    H ~~~ T

@@ -1,0 +1,8 @@
+%% TreeMap — Range Query
+%% Filename: 09-range-query.mmd
+%% Concept: A sub-map view finds the start of a range in O(log n), then walks keys in order.
+flowchart TB
+    Q["payments from 1 Mar to 31 Mar"] --> S["descend to first key ≥ 1 Mar<br/>O(log n)"]
+    S --> W["walk successors in order"]
+    W --> E["stop at first key > 31 Mar"]
+    E --> C["O(log n + k)<br/>k = results"]

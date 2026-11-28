@@ -1,0 +1,8 @@
+%% TreeMap — Red-Black Rules
+%% Filename: 07-red-black.mmd
+%% Concept: Red-black trees color nodes and enforce rules that keep height at most about twice the minimum.
+flowchart TB
+    R1["every node is red or black"] --> R2["root is black"]
+    R2 --> R3["a red node has<br/>no red child"]
+    R3 --> R4["every root-to-null path has<br/>the same number of black nodes"]
+    R4 --> H["height ≤ 2 log₂(n + 1)<br/>→ O(log n) operations"]
