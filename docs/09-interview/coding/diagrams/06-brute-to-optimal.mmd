@@ -1,0 +1,9 @@
+%% Coding Interviews — From Brute Force to Optimal
+%% Filename: 06-brute-to-optimal.mmd
+%% Concept: Optimizing means finding repeated work in the brute force and remembering it instead
+
+flowchart TB
+    B["Brute force: for each request,<br/>scan every earlier request"]
+    B --> W["Wasted work: the same question<br/>asked again and again —<br/>when did I last see this key?"]
+    W --> R["Remember the answer:<br/>HashMap key → last timestamp"]
+    R --> C["n requests · O(1) average each<br/>O(n²) becomes O(n)"]

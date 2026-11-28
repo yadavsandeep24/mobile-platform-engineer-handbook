@@ -1,0 +1,10 @@
+%% Staff Engineer Interviews — A Phased Plan
+%% Filename: 06-phased-plan.mmd
+%% Concept: Each phase delivers value on its own and lowers the risk of the next
+
+flowchart TB
+    P0["Phase 0 · weeks 1–4<br/>listen, audit, baseline metrics"]
+    P1["Phase 1 · months 2–3<br/>shared policy: retries, auth, timeouts<br/>applied in all three stacks"]
+    P2["Phase 2 · months 3–5<br/>one platform client, piloted<br/>in one app on one feature"]
+    P3["Phase 3 · month 6 onward<br/>migrate the rest incrementally,<br/>retire old stacks"]
+    P0 --> P1 --> P2 --> P3

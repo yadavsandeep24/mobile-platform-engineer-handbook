@@ -1,0 +1,10 @@
+%% Mobile Platform Interviews — Depth by Level
+%% Filename: 10-rubric-levels.mmd
+%% Concept: The same question is answered at increasing depth as seniority rises
+
+flowchart TB
+    Q["How do you prevent memory leaks?"]
+    Q --> J["Junior<br/>use weak references,<br/>avoid static Context"]
+    J --> M["Mid<br/>explains GC roots and ARC,<br/>uses LeakCanary, Instruments"]
+    M --> S["Senior<br/>lifecycle-aware design,<br/>leak checks in CI"]
+    S --> St["Staff<br/>memory budgets per screen,<br/>OOM rate SLO, org guardrails"]

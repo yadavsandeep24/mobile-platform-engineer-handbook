@@ -1,0 +1,14 @@
+%% Coding Interviews — The Seven-Step Framework
+%% Filename: 04-framework.mmd
+%% Concept: A repeatable sequence that makes reasoning visible from clarification to analysis
+
+flowchart TB
+    S1["1 · Clarify<br/>restate, ask about inputs and limits"]
+    S2["2 · Examples<br/>one normal, one edge case"]
+    S3["3 · Brute force<br/>say it and its cost"]
+    S4["4 · Optimize<br/>find the wasted work"]
+    S5["5 · Code<br/>small functions, real names"]
+    S6["6 · Test<br/>trace an example by hand"]
+    S7["7 · Analyze<br/>time, space, follow-ups"]
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6 --> S7
+    S6 -.->|"bug found"| S5

@@ -1,0 +1,11 @@
+%% SDK Design Interviews — Checkout Through the SDK
+%% Filename: 06-checkout-sequence.mmd
+%% Concept: The app shows the SDK result, but the merchant fulfils the order only after the server-to-server webhook
+
+flowchart TB
+    O["1 · Merchant server creates the order<br/>with PayFlow · secret key"]
+    O --> A["2 · App calls SDK present with the order ID"]
+    A --> S["3 · SDK pays PayFlow<br/>with an idempotency key"]
+    S --> R["4a · SDK returns Success<br/>app shows the receipt · display only"]
+    S --> W["4b · PayFlow webhook<br/>to the merchant server"]
+    W --> F["5 · Merchant server<br/>fulfils the order"]

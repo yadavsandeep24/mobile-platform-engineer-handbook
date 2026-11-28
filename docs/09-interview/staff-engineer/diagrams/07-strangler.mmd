@@ -1,0 +1,11 @@
+%% Staff Engineer Interviews — Incremental Migration
+%% Filename: 07-strangler.mmd
+%% Concept: New traffic moves to the new path one slice at a time, behind a switch, until the old path is empty
+
+flowchart TB
+    C["Feature code"] --> F{"Remote flag<br/>per feature"}
+    F -->|"migrated"| N["New platform client"]
+    F -->|"not yet"| O["Old networking stack"]
+    N --> M["Compare error rates<br/>and latency"]
+    O --> M
+    M -.- R["When the old path<br/>carries nothing · delete it"]

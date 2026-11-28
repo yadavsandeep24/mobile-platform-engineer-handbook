@@ -1,0 +1,11 @@
+%% Mobile Platform Interviews — React Native New Architecture
+%% Filename: 11-rn-architecture.mmd
+%% Concept: JSI lets JavaScript call C++ host objects directly instead of sending serialized messages over a bridge
+
+flowchart TB
+    JS["JavaScript on Hermes<br/>JS heap · garbage collected"]
+    JS --> JSI["JSI · C++ interface<br/>direct, synchronous calls"]
+    JSI --> TM["TurboModules<br/>native APIs, loaded lazily"]
+    JSI --> FB["Fabric<br/>renderer, C++ shadow tree"]
+    TM --> N["Native heap<br/>Kotlin / Swift objects, views"]
+    FB --> N

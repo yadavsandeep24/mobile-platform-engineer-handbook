@@ -1,0 +1,9 @@
+%% SDK Design Interviews — Flutter Plugin Bridge
+%% Filename: 11-flutter-bridge.mmd
+%% Concept: A Flutter plugin wraps the native SDKs behind a Dart API and a platform channel
+
+flowchart TB
+    D["Dart API<br/>PayFlowCheckout.start"] --> Ch["MethodChannel<br/>com.payflow.checkout/v1"]
+    Ch --> A["Android plugin<br/>Kotlin SDK"]
+    Ch --> I["iOS plugin<br/>Swift SDK"]
+    A ~~~ N["Typed alternative:<br/>Pigeon generates both sides"]

@@ -1,0 +1,12 @@
+%% SDK Design Interviews — Layers Inside an SDK
+%% Filename: 05-layered-sdk.mmd
+%% Concept: A thin public layer over internal modules keeps the surface small and the internals free to change
+
+flowchart TB
+    P["Public API · stable, tiny<br/>initialize · present · result types"]
+    P --> UI["Drop-in UI<br/>internal"]
+    P --> C["Core · internal<br/>state machine, validation"]
+    UI --> C
+    C --> N["Network · internal<br/>retries, idempotency"]
+    C --> St["Storage · internal<br/>encrypted, minimal"]
+    C --> T["Telemetry · internal<br/>sampled, no PII"]

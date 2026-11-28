@@ -1,0 +1,12 @@
+%% Mobile Platform Interviews — Round Formats
+%% Filename: 03-round-formats.mmd
+%% Concept: The four common shapes of a platform-depth round
+
+flowchart TB
+    R["Platform-depth round"]
+    R --> D["Deep-dive Q&A<br/>what happens when…?"]
+    R --> G["Debugging scenario<br/>users report ANRs…"]
+    D ~~~ C
+    G ~~~ F
+    R --> C["Code review<br/>find the bugs in this file"]
+    R --> F["Feature walkthrough<br/>how would you build…?"]

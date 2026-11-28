@@ -1,0 +1,13 @@
+%% System Design Interviews — Client Architecture
+%% Filename: 05-client-architecture.mmd
+%% Concept: The local database is the single source of truth, and the network only writes into it
+
+flowchart TB
+    UI["UI · Compose / SwiftUI /<br/>Flutter / React Native"]
+    UI --> VM["State holder<br/>ViewModel · notifier · hook"]
+    VM --> Repo["Repository"]
+    Repo --> DB["Local database<br/>source of truth"]
+    Repo --> Sync["Sync engine<br/>outbox + pull"]
+    Sync --> API["API client<br/>auth, retries"]
+    Sync --> DB
+    API --> Net["Server"]

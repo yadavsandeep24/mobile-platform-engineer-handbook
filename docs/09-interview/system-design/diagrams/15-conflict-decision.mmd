@@ -1,0 +1,11 @@
+%% System Design Interviews — Resolving Offline Conflicts
+%% Filename: 15-conflict-decision.mmd
+%% Concept: The kind of data decides whether last write wins or edits must be merged
+
+flowchart TB
+    Q["Two teachers edit attendance<br/>offline on two devices"]
+    Q --> K{"Can edits to the same<br/>record conflict meaningfully?"}
+    K -->|"rarely, low stakes"| A["Option A · last write wins<br/>by server timestamp"]
+    K -->|"yes, and losing<br/>one matters"| B["Option B · per-field merge<br/>or operation log"]
+    A --> AR["Simple · may silently<br/>drop an edit"]
+    B --> BR["No silent loss · more code,<br/>conflicts shown to users"]

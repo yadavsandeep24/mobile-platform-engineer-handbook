@@ -1,0 +1,11 @@
+%% System Design Interviews — Paging with a Database Cache
+%% Filename: 10-paging-mediator.mmd
+%% Concept: The list pages from the database while a mediator fetches more pages from the network into it
+
+flowchart TB
+    L["Lesson list UI"] --> P["Pager"]
+    P --> PS["PagingSource<br/>reads Room"]
+    P --> RM["RemoteMediator<br/>DB ran out of rows"]
+    RM --> API["GET /lessons?cursor=…"]
+    API --> DB["Insert page into Room"]
+    DB --> PS

@@ -1,0 +1,11 @@
+%% Staff Engineer Interviews — A Shared AI Platform
+%% Filename: 13-ai-platform.mmd
+%% Concept: One gateway gives every product team model access with safety, cost and quality controls built in
+
+flowchart TB
+    T1["EduVerse tutor"] --> G["AI gateway<br/>auth · rate limits · routing"]
+    T2["PayFlow support bot"] --> G
+    G --> Sa["Safety filters"]
+    G --> Co["Cost tracking<br/>per team, per feature"]
+    G --> Ev["Evaluation and<br/>quality monitoring"]
+    G --> Mo["Model providers<br/>and on-device fallback"]

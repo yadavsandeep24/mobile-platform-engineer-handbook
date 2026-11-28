@@ -1,0 +1,9 @@
+%% Mobile Platform Interviews — What Survives What
+%% Filename: 06-state-survival.mmd
+%% Concept: Different state holders survive different events
+
+flowchart TB
+    E1["Rotation /<br/>config change"] --> V["ViewModel ✓<br/>saved state ✓<br/>database ✓"]
+    E2["Process death<br/>in background"] --> S["ViewModel ✗<br/>saved state ✓<br/>database ✓"]
+    E3["User swipes app away<br/>or force-stops it"] --> D["ViewModel ✗<br/>saved state ✗<br/>database ✓"]
+    E1 ~~~ E2 ~~~ E3

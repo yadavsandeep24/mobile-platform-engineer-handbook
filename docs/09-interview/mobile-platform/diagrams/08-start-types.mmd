@@ -1,0 +1,10 @@
+%% Mobile Platform Interviews — Cold, Warm and Hot Start
+%% Filename: 08-start-types.mmd
+%% Concept: App start cost depends on how much the system must create from scratch
+
+flowchart TB
+    C["Cold start<br/>no process · create process,<br/>Application, first screen"]
+    W["Warm start<br/>process alive · activity<br/>or scene recreated"]
+    H["Hot start<br/>process and screen alive ·<br/>brought to front"]
+    C -->|"slowest"| W -->|"faster"| H
+    C -.- M["Optimize and measure cold start:<br/>it is the worst case users feel"]

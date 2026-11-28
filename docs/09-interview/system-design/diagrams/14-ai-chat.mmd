@@ -1,0 +1,15 @@
+%% System Design Interviews — AI Tutor Chat Flow
+%% Filename: 14-ai-chat.mmd
+%% Concept: A streamed answer flows from the model through the backend to the app, which can cancel it
+
+sequenceDiagram
+    participant App
+    participant BE as Backend
+    participant LLM as Model API
+    App->>BE: question + chat ID
+    BE->>BE: auth · rate limit ·<br/>build context
+    BE->>LLM: prompt · stream
+    LLM-->>BE: tokens…
+    BE-->>App: SSE tokens…
+    App->>BE: student taps Stop
+    BE->>LLM: cancel stream

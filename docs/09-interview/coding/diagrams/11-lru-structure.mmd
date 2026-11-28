@@ -1,0 +1,12 @@
+%% Coding Interviews — LRU Cache Structure
+%% Filename: 11-lru-structure.mmd
+%% Concept: A HashMap gives O(1) lookup and a doubly linked list gives O(1) reordering and eviction
+
+flowchart TB
+    M["Dictionary · key → node<br/>O(1) find"]
+    M --> N2
+    subgraph L["Doubly linked list · most recent first"]
+        direction LR
+        H["head"] --> N1["avatar-7"] --> N2["avatar-3"] --> N3["avatar-9"] --> Tl["tail"]
+    end
+    L -.- E["get: move node to front<br/>put when full: drop the node before tail"]

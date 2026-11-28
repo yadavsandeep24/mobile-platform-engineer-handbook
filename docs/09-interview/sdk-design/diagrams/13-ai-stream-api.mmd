@@ -1,0 +1,14 @@
+%% SDK Design Interviews — Streaming AI SDK API
+%% Filename: 13-ai-stream-api.mmd
+%% Concept: A cold stream of events lets the caller cancel a generation by cancelling collection
+
+sequenceDiagram
+    participant App
+    participant SDK as Tutor SDK
+    participant API as Model backend
+    App->>SDK: collect ask(question)
+    SDK->>API: open stream
+    API-->>SDK: token · token · token
+    SDK-->>App: Token events
+    App->>SDK: cancel collection
+    SDK->>API: cancel request

@@ -1,0 +1,14 @@
+%% System Design Interviews — Offline Submission
+%% Filename: 06-offline-submit.mmd
+%% Concept: An answer is saved locally first and delivered later with an idempotency key
+
+sequenceDiagram
+    participant App as App + DB
+    participant W as Sync worker
+    participant API as Server
+    App->>App: student submits offline<br/>attempt + outbox row<br/>in one transaction
+    W->>API: POST · key a1b2
+    API-->>W: timeout · reply lost
+    W->>API: retry · same key a1b2
+    API-->>W: 200 · already stored
+    W->>App: delete outbox row

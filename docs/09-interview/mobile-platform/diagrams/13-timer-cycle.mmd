@@ -1,0 +1,11 @@
+%% Mobile Platform Interviews — Timer Retain Cycle
+%% Filename: 13-timer-cycle.mmd
+%% Concept: A repeating Timer's closure that captures self strongly keeps the object alive forever
+
+flowchart TB
+    RL["Run loop"] --> T["Timer · repeats"]
+    T --> C["Closure"]
+    C -->|"strong self ✗"| Q["QuizTimer"]
+    Q --> T
+    C -.->|"weak self ✓"| Q
+    Q -.- N["With strong capture the cycle<br/>never breaks, even after the<br/>quiz screen closes"]

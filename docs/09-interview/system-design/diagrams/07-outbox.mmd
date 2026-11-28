@@ -1,0 +1,13 @@
+%% System Design Interviews — The Outbox Pattern
+%% Filename: 07-outbox.mmd
+%% Concept: Writes go to a local queue in the same transaction as the data, so nothing is lost between them
+
+flowchart TB
+    U["User action"] --> T["One DB transaction"]
+    T --> D["Write the data<br/>quiz attempt"]
+    T --> O["Write an outbox row<br/>id · type · payload"]
+    O --> W["Sync worker drains oldest first<br/>when the network is up"]
+    W --> R{"Server reply"}
+    R -->|"ok or duplicate"| Del["Delete the row"]
+    R -->|"retryable"| Re["Keep it · back off"]
+    R -->|"rejected"| Fail["Delete · tell the user"]

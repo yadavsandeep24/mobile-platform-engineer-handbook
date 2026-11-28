@@ -1,0 +1,10 @@
+%% Behavioral Interviews — The Incident Story Timeline
+%% Filename: 09-incident-timeline.mmd
+%% Concept: A failure story told in order: detect, contain, fix, prevent
+
+flowchart TB
+    D["Day 1 · ANR rate on SDK 4.2<br/>rises in staged rollout"]
+    D --> C["Hour 2 · I halt the rollout ·<br/>tell merchants and support"]
+    C --> R["Day 2 · trace shows disk read<br/>in initialize on main thread"]
+    R --> F["Day 3 · fix + StrictMode test ·<br/>4.2.1 rolled out"]
+    F --> P["Week 2 · startup benchmark<br/>gate added to every release"]

@@ -1,0 +1,11 @@
+%% Staff Engineer Interviews — Rewrite or Migrate Incrementally
+%% Filename: 14-rewrite-decision.mmd
+%% Concept: Reversibility and continuous value usually favour incremental migration over a big-bang rewrite
+
+flowchart TB
+    Q["Consolidate three<br/>networking stacks"]
+    Q --> K{"Can the old and new<br/>run side by side?"}
+    K -->|"no"| A["Option A · big-bang rewrite<br/>switch everything at once"]
+    K -->|"yes"| B["Option B · incremental migration<br/>feature by feature, behind flags"]
+    A --> AR["Value only at the end ·<br/>hard to reverse"]
+    B --> BR["Value each phase ·<br/>reversible per feature"]

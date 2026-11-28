@@ -1,0 +1,14 @@
+%% Coding Interviews — The Four Scoring Dimensions
+%% Filename: 10-rubric.mmd
+%% Concept: Interviewers typically score separate dimensions and combine them into one decision
+
+flowchart TB
+    S["Interviewer's written feedback"]
+    S --> P["Problem solving<br/>approach, optimization"]
+    S --> K["Coding<br/>correct, clean, idiomatic"]
+    P ~~~ V
+    K ~~~ C
+    S --> V["Verification<br/>tests, finds own bugs"]
+    S --> C["Communication<br/>explains, takes hints"]
+    V --> D["Overall: strong hire · hire ·<br/>no hire · strong no hire"]
+    C --> D

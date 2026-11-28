@@ -1,0 +1,13 @@
+%% System Design Interviews — The Seven-Step Framework
+%% Filename: 03-framework.mmd
+%% Concept: A sequence that moves from ambiguity to a defended design
+
+flowchart TB
+    S1["1 · Requirements<br/>what, who, constraints"]
+    S2["2 · Scope and estimates<br/>users, data, traffic"]
+    S3["3 · API contract<br/>endpoints, payloads, errors"]
+    S4["4 · Client architecture<br/>layers and data flow"]
+    S5["5 · Data and sync<br/>storage, offline, conflicts"]
+    S6["6 · Deep dives<br/>the 1–2 hardest parts"]
+    S7["7 · Operate<br/>metrics, rollout, failure"]
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6 --> S7

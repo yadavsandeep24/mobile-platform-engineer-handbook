@@ -1,0 +1,9 @@
+%% Staff Engineer Interviews — Symptoms to Root Cause
+%% Filename: 05-diagnose.mmd
+%% Concept: Repeated incidents are symptoms; the diagnosis names the structural cause
+
+flowchart TB
+    Sy["Symptoms<br/>3 networking incidents a quarter ·<br/>slow integrations · duplicated fixes"]
+    Sy --> D1["Three stacks, three<br/>retry and auth behaviours"]
+    D1 --> D2["No owner for shared<br/>networking concerns"]
+    D2 --> RC["Root cause<br/>a cross-cutting concern<br/>with no platform owner"]

@@ -1,0 +1,11 @@
+%% SDK Design Interviews — Drop-in UI or Headless API
+%% Filename: 14-dropin-headless.mmd
+%% Concept: Layering a drop-in UI on top of a headless core serves both quick and custom integrations
+
+flowchart TB
+    Q{"What do most<br/>merchants need?"}
+    Q -->|"launch fast"| A["Option A · drop-in UI<br/>one call, PayFlow's screens"]
+    Q -->|"full brand control"| B["Option B · headless API<br/>merchant builds the UI"]
+    A --> L["Layered: drop-in UI<br/>built on the headless core"]
+    B --> L
+    L --> R["Both audiences served,<br/>one core to maintain"]

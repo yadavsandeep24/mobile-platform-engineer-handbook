@@ -1,0 +1,10 @@
+%% SDK Design Interviews — Two SDK Designs
+%% Filename: 01-two-designs.mmd
+%% Concept: Designing from the integrating developer's first ten lines beats designing from internal features
+
+flowchart TB
+    Q["Design PayFlow's<br/>checkout SDK"]
+    Q --> A["Candidate A<br/>a singleton with 40 public<br/>methods and Activity in init"]
+    Q --> B["Candidate B<br/>starts with the merchant's<br/>first ten lines of code"]
+    A --> AR["Leaks, hard to evolve,<br/>hard to integrate"]
+    B --> BR["Small surface, clear threading,<br/>versioned, observable"]

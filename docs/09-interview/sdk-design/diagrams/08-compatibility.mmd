@@ -1,0 +1,11 @@
+%% SDK Design Interviews — Source and Binary Compatibility
+%% Filename: 08-compatibility.mmd
+%% Concept: A change can keep source compiling yet still break apps built against the old binary
+
+flowchart TB
+    Ch["Change to the public API"]
+    Ch --> Src{"Does integrator<br/>code still compile?"}
+    Src -->|"no"| SB["Source-breaking ·<br/>major version"]
+    Src -->|"yes"| Bin{"Do apps built against<br/>the old version still link?"}
+    Bin -->|"no"| BB["Binary-breaking ·<br/>major version"]
+    Bin -->|"yes"| OK["Compatible ·<br/>minor or patch"]

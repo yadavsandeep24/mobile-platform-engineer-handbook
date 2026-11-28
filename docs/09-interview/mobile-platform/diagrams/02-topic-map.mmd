@@ -1,0 +1,20 @@
+%% Mobile Platform Interviews — Topic Map
+%% Filename: 02-topic-map.mmd
+%% Concept: The eight areas a mobile platform round draws questions from
+
+flowchart TB
+    R["Mobile platform round"]
+    R --> In["Inside the device"]
+    R --> Out["Around the device"]
+    In --> L["Lifecycle<br/>process death"]
+    In --> M["Memory<br/>leaks, images"]
+    L ~~~ T
+    M ~~~ U
+    In --> T["Threading<br/>main thread, ANR"]
+    In --> U["Rendering<br/>frames, jank"]
+    Out --> N["Networking<br/>offline, retries"]
+    Out --> S["Storage, security<br/>DB, Keychain"]
+    N ~~~ B
+    S ~~~ O
+    Out --> B["Build, release<br/>size, rollout"]
+    Out --> O["Observability<br/>crashes, vitals"]

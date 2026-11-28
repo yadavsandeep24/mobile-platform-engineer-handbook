@@ -1,0 +1,18 @@
+%% Mobile Platform Interviews — Flutter Rebuild Scope
+%% Filename: 12-flutter-rebuild.mmd
+%% Concept: Listening to state low in the tree rebuilds only the widgets that depend on it
+
+flowchart TB
+    subgraph Wide["setState at the top"]
+        direction TB
+        P1["Screen rebuilds"] --> H1["Header rebuilds"]
+        P1 --> L1["Lesson list rebuilds"]
+        P1 --> C1["Counter rebuilds"]
+    end
+    Wide ~~~ Narrow
+    subgraph Narrow["ValueListenableBuilder at the leaf"]
+        direction TB
+        P2["Screen · built once"] --> H2["Header · const"]
+        P2 --> L2["Lesson list · unchanged"]
+        P2 --> C2["Counter rebuilds"]
+    end

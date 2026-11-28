@@ -1,0 +1,11 @@
+%% System Design Interviews — Choosing a Real-Time Channel
+%% Filename: 13-realtime-choice.mmd
+%% Concept: How fresh the data must be, and whether the app is open, decide polling, sockets or push
+
+flowchart TB
+    Q{"How fresh must<br/>updates be?"}
+    Q -->|"minutes are fine"| Poll["Polling or sync<br/>on app open"]
+    Q -->|"seconds, app open"| WS["WebSocket or SSE<br/>while on screen"]
+    Q -->|"app may be closed"| Push["Push notification<br/>FCM / APNs → sync"]
+    Poll ~~~ WSN
+    WS --> WSN["Reconnect with backoff ·<br/>resume from last event ID"]

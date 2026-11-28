@@ -1,0 +1,14 @@
+%% System Design Interviews — What Interviewers Score
+%% Filename: 09-rubric.mmd
+%% Concept: System design feedback usually covers five dimensions
+
+flowchart TB
+    S["System design feedback"]
+    S --> A["Requirements<br/>clarifies, scopes"]
+    S --> B["Architecture<br/>clean layers, data flow"]
+    A ~~~ C
+    B ~~~ D
+    S --> C["Trade-offs<br/>names options, decides"]
+    S --> D["Depth<br/>sync, offline, perf"]
+    C ~~~ E
+    S --> E["Operations<br/>metrics, rollout, failure"]

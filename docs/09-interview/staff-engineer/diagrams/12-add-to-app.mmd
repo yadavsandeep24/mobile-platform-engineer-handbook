@@ -1,0 +1,11 @@
+%% Staff Engineer Interviews — Adding Flutter to Existing Native Apps
+%% Filename: 12-add-to-app.mmd
+%% Concept: A pre-warmed, cached engine lets native apps adopt Flutter screen by screen
+
+flowchart TB
+    N["Native Android / iOS app"]
+    N --> W["At startup or idle time<br/>pre-warm a FlutterEngine"]
+    W --> C["FlutterEngineCache<br/>key: main"]
+    N --> S["User opens Lessons"]
+    S --> FA["FlutterActivity /<br/>FlutterViewController<br/>with the cached engine"]
+    C --> FA
