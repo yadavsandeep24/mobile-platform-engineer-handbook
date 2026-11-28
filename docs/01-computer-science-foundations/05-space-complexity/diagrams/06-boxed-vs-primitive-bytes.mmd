@@ -1,0 +1,11 @@
+%% Space Complexity — Bytes per Element
+%% Filename: 06-boxed-vs-primitive-bytes.mmd
+%% Concept: The same million numbers can take 4 MB or about 20 MB depending on representation
+
+flowchart TB
+    N["1,000,000 marks"]
+    N --> Prim["IntArray<br/>4 bytes each"]
+    N --> Boxed["ArrayList#lt;Int#gt;<br/>4-byte reference + ~16-byte Integer"]
+    Prim --> PR["≈ 4 MB"]
+    Boxed --> BR["≈ 20 MB"]
+    BR -.- Both["Both are O(n) — the constant is 5×"]

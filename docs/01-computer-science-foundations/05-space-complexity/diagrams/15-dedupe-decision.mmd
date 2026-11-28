@@ -1,0 +1,10 @@
+%% Space Complexity — Duplicate-Payment Guard Decision
+%% Filename: 15-dedupe-decision.mmd
+%% Concept: An unbounded set grows forever; a time window bounds memory by recent activity
+
+flowchart TB
+    S["Block accidental double-submits<br/>on the device"] --> D{"What to remember?"}
+    D -->|"Option A"| A["Every request ID ever sent<br/>HashSet, persisted"]
+    D -->|"Option B"| B["IDs from the last 24 hours<br/>windowed set, expired on access"]
+    A --> AR["O(all payments ever)<br/>grows for the life of the install"]
+    B --> BR["O(payments per day)<br/>bounded and small"]

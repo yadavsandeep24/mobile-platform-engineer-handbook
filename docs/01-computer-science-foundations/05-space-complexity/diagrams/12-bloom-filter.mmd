@@ -1,0 +1,10 @@
+%% Space Complexity — Bloom Filter
+%% Filename: 12-bloom-filter.mmd
+%% Concept: A bit array answers "definitely not seen" or "maybe seen" in a fraction of a hash set's memory
+
+flowchart TB
+    Key["Request ID"] --> H["k hash functions → k bit positions"]
+    H --> Check{"All k bits set?"}
+    Check -->|"no"| No["Definitely new<br/>no false negatives"]
+    Check -->|"yes"| Maybe["Maybe seen<br/>confirm with the server"]
+    H -.- Mem["1,000,000 IDs at 1% false positives<br/>≈ 1.2 MB of bits"]

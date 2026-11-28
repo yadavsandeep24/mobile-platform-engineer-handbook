@@ -1,0 +1,12 @@
+%% Space Complexity — The Time–Space Trade-off
+%% Filename: 08-time-space-tradeoff.mmd
+%% Concept: Extra memory often buys speed; saving memory often costs recomputation
+
+flowchart TB
+    Q["Same problem, two designs"]
+    Q --> More["Spend memory"]
+    Q --> Less["Save memory"]
+    More --> M1["Hash set · index · cache · memo table"]
+    M1 --> M2["Faster lookups and fewer recomputations"]
+    Less --> L1["Scan · recompute · stream · in place"]
+    L1 --> L2["Smaller footprint, more CPU work"]

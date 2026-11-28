@@ -1,0 +1,10 @@
+%% Space Complexity — KV Cache Memory
+%% Filename: 14-kv-cache-size.mmd
+%% Concept: KV cache memory grows linearly with context length
+
+flowchart TB
+    F["KV cache bytes =<br/>2 × layers × KV heads × head size<br/>× context tokens × bytes per value"]
+    F --> E["Example model · 16 layers · 8 KV heads<br/>head size 64 · 16-bit values"]
+    E --> C1["1,024 tokens → 32 MB"]
+    E --> C2["4,096 tokens → 128 MB"]
+    E --> C3["16,384 tokens → 512 MB"]

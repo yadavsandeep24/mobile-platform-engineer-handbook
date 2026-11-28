@@ -1,0 +1,12 @@
+%% Space Complexity — Loading Everything vs Streaming
+%% Filename: 01-export-naive-vs-streaming.mmd
+%% Concept: Holding the whole dataset needs O(n) memory; processing one row at a time needs O(1)
+
+flowchart TB
+    In["Statement · 300,000 transactions"]
+    In --> A["Load all → split → parse → build CSV"]
+    In --> B["Read a row → convert → write a row → repeat"]
+    A --> AR["Several full copies alive at once<br/>O(n) · peak in the hundreds of MB"]
+    B --> BR["One buffer + one row at a time<br/>O(1) · peak in the tens of KB"]
+    AR -.- C["3 GB phone: OutOfMemoryError"]
+    BR -.- D["Any phone: works"]

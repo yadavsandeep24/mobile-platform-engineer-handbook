@@ -1,0 +1,13 @@
+%% Space Complexity — Eager Lists vs Lazy Sequences
+%% Filename: 10-sequence-vs-list.mmd
+%% Concept: Each eager step builds a full intermediate list; a lazy pipeline passes one element at a time
+
+flowchart TB
+    Src["100,000 transactions"]
+    Src --> E1["List.map → new list of 100,000"]
+    E1 --> E2["filter → another list"]
+    E2 --> E3["take(20) → final list"]
+    Src --> L1["asSequence().map.filter.take(20)"]
+    L1 --> L2["Each element flows through all steps<br/>stops after 20 matches"]
+    E3 -.- ER["O(n) intermediate memory"]
+    L2 -.- LR["O(1) intermediate + O(20) result"]

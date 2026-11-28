@@ -1,0 +1,10 @@
+%% Space Complexity — Paging Keeps a Window
+%% Filename: 11-paging-window.mmd
+%% Concept: Only pages near the viewport are held in memory; the rest stay in the database or on the server
+
+flowchart TB
+    DB["Room / server<br/>500,000 transactions"]
+    DB -->|"load pages near the viewport"| W["Pages in memory"]
+    W --> UI["RecyclerView / LazyColumn"]
+    W -->|"scroll far away"| Drop["Distant pages dropped"]
+    Drop -.- Size["Memory ≈ pages kept × page size<br/>O(1) in total rows"]

@@ -1,0 +1,10 @@
+%% Space Complexity — Attendance as Bits
+%% Filename: 13-attendance-bitset.mmd
+%% Concept: A yes/no value needs one bit; the representation decides whether it costs 1 bit or 4 bytes
+
+flowchart TB
+    Y["One student · 365 days present/absent"]
+    Y --> L["List#lt;Boolean#gt;<br/>365 references · ~1.5 KB"]
+    Y --> B["BooleanArray<br/>1 byte per day · 365 B"]
+    Y --> S["Bitset in LongArray<br/>1 bit per day · 48 B"]
+    S -.- Big["200,000 students: ~9.6 MB<br/>instead of ~290 MB"]

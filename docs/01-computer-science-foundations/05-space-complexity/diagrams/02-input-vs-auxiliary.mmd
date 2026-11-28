@@ -1,0 +1,16 @@
+%% Space Complexity — Input Space vs Auxiliary Space
+%% Filename: 02-input-vs-auxiliary.mmd
+%% Concept: Total memory = the input you were given + the extra memory your algorithm creates
+
+flowchart TB
+    Total["Total space"]
+    Total --> Input["Input space<br/>the data you were handed"]
+    Total --> Aux["Auxiliary space<br/>everything the algorithm adds"]
+
+    subgraph Parts["Auxiliary space includes"]
+        direction TB
+        V["Variables"] ~~~ DS["New collections and copies"] ~~~ St["Recursion stack"]
+    end
+
+    Aux --> Parts
+    Parts -.- Note["'Space complexity' usually means auxiliary space"]

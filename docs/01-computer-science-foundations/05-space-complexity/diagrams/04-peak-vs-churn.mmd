@@ -1,0 +1,11 @@
+%% Space Complexity — Peak Memory vs Allocation Churn
+%% Filename: 04-peak-vs-churn.mmd
+%% Concept: Peak live memory decides out-of-memory crashes; total allocation decides garbage collection work
+
+flowchart TB
+    Code["Your code's memory behavior"]
+    Code --> Peak["Peak live memory<br/>most bytes alive at one moment"]
+    Code --> Churn["Allocation churn<br/>total bytes allocated over time"]
+    Peak --> PR["Too high → OutOfMemoryError,<br/>low-memory kills"]
+    Churn --> CR["Too high → GC work,<br/>battery, dropped frames"]
+    Peak -.- Big["Space complexity describes peak"]

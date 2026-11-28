@@ -1,0 +1,10 @@
+%% Space Complexity — Copies in a Naive Export
+%% Filename: 07-export-trace.mmd
+%% Concept: Each transformation step keeps another full-size copy alive until the end
+
+flowchart TB
+    S1["1 · response.string()<br/>whole body as one String"] --> S2["2 · split into lines<br/>a second copy"]
+    S2 --> S3["3 · parse into objects<br/>a third representation"]
+    S3 --> S4["4 · build the CSV String<br/>a fourth copy"]
+    S4 --> S5["5 · write to file"]
+    S4 -.- Peak["All four alive together<br/>peak ≈ several × the data size"]

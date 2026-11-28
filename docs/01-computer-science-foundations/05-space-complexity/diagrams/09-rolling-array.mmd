@@ -1,0 +1,10 @@
+%% Space Complexity — Keeping Only What You Need
+%% Filename: 09-rolling-array.mmd
+%% Concept: If each step depends only on the last few results, keep those instead of the whole table
+
+flowchart TB
+    T["Daily running balance over n days"]
+    T --> Full["Store every day's value<br/>array of n · O(n)"]
+    T --> Roll["Keep only yesterday's value<br/>one variable · O(1)"]
+    Full --> FR["Needed only if you must<br/>look back at any day"]
+    Roll --> RR["Enough when each day<br/>depends only on the previous one"]

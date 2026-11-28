@@ -23,7 +23,11 @@
     - [Homework](/docs/01-computer-science-foundations/04-big-o/homework.md)
     - [Revision Sheet](/docs/01-computer-science-foundations/04-big-o/revision.md)
     - [Cheat Sheet](/docs/01-computer-science-foundations/04-big-o/cheatsheet.md)
-  - <span class="soon">5. Space Complexity · coming soon</span>
+  - [5. Space Complexity](/docs/01-computer-science-foundations/05-space-complexity/README.md)
+    - [Interview Questions](/docs/01-computer-science-foundations/05-space-complexity/interview.md)
+    - [Homework](/docs/01-computer-science-foundations/05-space-complexity/homework.md)
+    - [Revision Sheet](/docs/01-computer-science-foundations/05-space-complexity/revision.md)
+    - [Cheat Sheet](/docs/01-computer-science-foundations/05-space-complexity/cheatsheet.md)
   - <span class="soon">6. References · coming soon</span>
   - <span class="soon">7. Concurrency Basics · coming soon</span>
 

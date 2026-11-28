@@ -1,0 +1,9 @@
+%% Space Complexity — Sequential Phases Take the Max
+%% Filename: 05-sequential-phases.mmd
+%% Concept: If each phase frees its memory before the next starts, peak space is the largest phase, not the sum
+
+flowchart TB
+    P1["Phase 1 · build index<br/>O(n), then released"] --> P2["Phase 2 · scan with a counter<br/>O(1)"]
+    P2 --> P3["Phase 3 · sort a copy<br/>O(n), then released"]
+    P3 --> R["Peak space = max(n, 1, n) = O(n)"]
+    R -.- T["Time adds: phases run one after another<br/>Space takes the max: memory is reused"]

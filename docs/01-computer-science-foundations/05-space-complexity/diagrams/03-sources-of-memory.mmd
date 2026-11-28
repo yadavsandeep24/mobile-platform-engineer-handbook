@@ -1,0 +1,18 @@
+%% Space Complexity — Where Extra Memory Comes From
+%% Filename: 03-sources-of-memory.mmd
+%% Concept: Auxiliary memory hides in copies, intermediate collections, boxing, closures, and the stack
+
+flowchart TB
+    Fn["A function processing n items"]
+
+    subgraph Sources["Hidden sources of extra memory"]
+        direction TB
+        C1["Collections you build — sets, maps, result lists"]
+        C2["Copies — toList(), substring, sorted()"]
+        C3["Intermediate collections — map → filter → take"]
+        C4["Boxing and wrappers — List#lt;Int#gt;, closures"]
+        C5["Recursion stack — one frame per level"]
+        C1 ~~~ C2 ~~~ C3 ~~~ C4 ~~~ C5
+    end
+
+    Fn --> Sources
