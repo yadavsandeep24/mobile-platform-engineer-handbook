@@ -1,0 +1,17 @@
+%% Two Pointers — Pointer Moves over Time
+%% Filename: 08-sequence.mmd
+%% Concept: A sequence view of the pair-sum search
+
+sequenceDiagram
+    participant L as Left
+    participant C as Check
+    participant R as Right
+    L->>C: 150
+    R->>C: 900
+    Note over C: 1,050 too big
+    C->>R: move inwards
+    R->>C: 750
+    Note over C: 900 too small
+    C->>L: move inwards
+    L->>C: 200
+    Note over C: 950 too small

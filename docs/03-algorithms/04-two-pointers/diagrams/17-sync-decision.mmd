@@ -1,0 +1,10 @@
+%% Two Pointers — Sync Diff Decision
+%% Filename: 17-sync-decision.mmd
+%% Concept: Comparing hash-set lookups with a sorted two-pointer walk
+
+flowchart TB
+    S["Diff 20,000 local lesson IDs<br/>against the server catalog"] --> D{"Approach?"}
+    D -->|"Option A"| A["Load both into hash sets"]
+    D -->|"Option B"| B["Walk both sorted lists"]
+    A --> AR["Any order · O(n + m) average<br/>~2.2 ms measured · two sets in memory"]
+    B --> BR["Needs sorted input · O(n + m)<br/>~43 µs measured · O(1) extra memory"]

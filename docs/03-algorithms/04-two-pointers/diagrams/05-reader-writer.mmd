@@ -1,0 +1,12 @@
+%% Two Pointers — Reader and Writer
+%% Filename: 05-reader-writer.mmd
+%% Concept: The reader visits every element; the writer marks where the next kept element goes
+
+flowchart TB
+    subgraph Arr["After processing 3, 3, 5, 7, 7"]
+        direction LR
+        K["kept: 3 · 5 · 7"] --- G["stale: 7 · 7"]
+    end
+    R["reader: next index to inspect"] --> Arr
+    W["writer: next slot for a kept value"] --> Arr
+    Arr --> E["End: keep the first writer elements<br/>O(n) time · O(1) space"]

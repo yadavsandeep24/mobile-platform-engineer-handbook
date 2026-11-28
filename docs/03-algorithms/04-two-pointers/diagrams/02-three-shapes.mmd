@@ -1,0 +1,14 @@
+%% Two Pointers — Three Shapes of Two Pointers
+%% Filename: 02-three-shapes.mmd
+%% Concept: Pointers can converge, move in the same direction, or walk two sequences
+
+flowchart TB
+    P["Two pointers"]
+    subgraph Shapes["Shapes"]
+        direction TB
+        C["Opposite ends, moving inwards<br/>pair sums, reversing, palindromes"]
+        S["Same direction, reader and writer<br/>in-place filtering, deduplication"]
+        M["One pointer per sequence<br/>merge, intersect, diff"]
+        C ~~~ S ~~~ M
+    end
+    P --> Shapes

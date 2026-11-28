@@ -1,0 +1,10 @@
+%% Two Pointers — Worked Trace
+%% Filename: 09-trace.mmd
+%% Concept: Finding two amounts that sum to ₹1,000 takes six checks
+
+flowchart TB
+    S1["150 + 900 = 1,050 · too big → right--"] --> S2["150 + 750 = 900 · too small → left++"]
+    S2 --> S3["200 + 750 = 950 · too small → left++"]
+    S3 --> S4["350 + 750 = 1,100 · too big → right--"]
+    S4 --> S5["350 + 600 = 950 · too small → left++"]
+    S5 --> S6["400 + 600 = 1,000 · found"]

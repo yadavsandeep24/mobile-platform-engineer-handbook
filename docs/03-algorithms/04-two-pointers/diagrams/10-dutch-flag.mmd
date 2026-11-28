@@ -1,0 +1,10 @@
+%% Two Pointers — Three-Way Partition
+%% Filename: 10-dutch-flag.mmd
+%% Concept: Low, mid and high pointers group three categories in one pass
+
+flowchart TB
+    subgraph Arr["Array regions"]
+        direction LR
+        F["Failed<br/>0 until low"] --- P["Pending<br/>low until mid"] --- U["Unseen<br/>mid..high"] --- S["Succeeded<br/>after high"]
+    end
+    Arr --> R["Look at a[mid]: failed → swap to low<br/>pending → mid++ · succeeded → swap to high"]
