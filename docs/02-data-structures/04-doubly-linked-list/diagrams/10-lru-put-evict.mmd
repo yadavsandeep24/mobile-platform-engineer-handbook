@@ -1,0 +1,9 @@
+%% Doubly Linked List — LRU put() with Eviction
+%% Filename: 10-lru-put-evict.mmd
+%% Concept: New items go to the front; when over capacity, the node before TAIL is evicted
+
+flowchart TB
+    P["put(L5) · capacity 3 · full"] --> Ins["create node · insert after HEAD<br/>map[L5] = node"]
+    Ins --> Over{"size > capacity?"}
+    Over -->|"yes"| Ev["victim = TAIL.prev (L3)<br/>unlink · remove from map"]
+    Ev --> R["order: L5 · L9 · L7 · all O(1)"]

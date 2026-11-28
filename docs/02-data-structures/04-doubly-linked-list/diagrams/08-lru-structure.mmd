@@ -1,0 +1,14 @@
+%% Doubly Linked List — LRU Cache Structure
+%% Filename: 08-lru-structure.mmd
+%% Concept: A hash map finds the node in O(1); the doubly linked list keeps recency order with O(1) moves
+
+flowchart TB
+    subgraph Map["HashMap: key → node"]
+        direction LR
+        K1["L7"] ~~~ K2["L3"] ~~~ K3["L9"]
+    end
+    subgraph Order["Doubly linked list: most → least recent"]
+        direction LR
+        H["HEAD"] <--> N7["L7"] <--> N3["L3"] <--> N9["L9"] <--> T["TAIL"]
+    end
+    Map -->|"points to nodes"| Order

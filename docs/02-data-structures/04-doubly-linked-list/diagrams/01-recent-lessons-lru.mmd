@@ -1,0 +1,10 @@
+%% Doubly Linked List — Recently Viewed Lessons
+%% Filename: 01-recent-lessons-lru.mmd
+%% Concept: A bounded cache keeps the most recently used items and evicts the least recently used one
+
+flowchart TB
+    Open["Student opens Lesson 7"] --> Hit{"Lesson 7 cached?"}
+    Hit -->|"yes"| Move["Move it to the front · O(1)"]
+    Hit -->|"no"| Load["Load it · insert at the front"]
+    Load --> Full{"Cache full?"}
+    Full -->|"yes"| Evict["Evict the item at the back<br/>least recently used · O(1)"]

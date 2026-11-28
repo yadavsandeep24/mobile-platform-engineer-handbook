@@ -1,0 +1,8 @@
+%% Doubly Linked List — Remove a Node You Hold
+%% Filename: 05-remove-node.mmd
+%% Concept: A node can unlink itself because it knows both neighbors
+
+flowchart TB
+    Before["A ⇄ X ⇄ B"] --> S1["X.prev.next = X.next  (A → B)"]
+    S1 --> S2["X.next.prev = X.prev  (A ← B)"]
+    S2 --> After["A ⇄ B · O(1), no search"]

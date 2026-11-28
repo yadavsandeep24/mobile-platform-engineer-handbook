@@ -1,0 +1,8 @@
+%% Doubly Linked List — Move to Front
+%% Filename: 06-move-to-front.mmd
+%% Concept: Unlink a node and reinsert it after the head, both in O(1)
+
+flowchart TB
+    Before["HEAD ⇄ A ⇄ B ⇄ C ⇄ TAIL<br/>access C"] --> U["Unlink C · O(1)"]
+    U --> I["Insert C after HEAD · O(1)"]
+    I --> After["HEAD ⇄ C ⇄ A ⇄ B ⇄ TAIL"]

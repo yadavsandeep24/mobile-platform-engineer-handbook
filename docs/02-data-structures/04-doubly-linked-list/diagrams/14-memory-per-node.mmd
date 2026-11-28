@@ -1,0 +1,14 @@
+%% Doubly Linked List — Memory Cost
+%% Filename: 14-memory-per-node.mmd
+%% Concept: The prev pointer costs memory; an LRU entry also pays for a hash-map entry
+
+flowchart TB
+    E["Overhead per element (approximate, ART)"]
+    subgraph C["Costs"]
+        direction TB
+        S["Singly linked node · ~16 bytes"]
+        D["Doubly linked node · ~24 bytes"]
+        L["LinkedHashMap entry · ~32–40 bytes<br/>hash, key, value, next, before, after"]
+        S ~~~ D ~~~ L
+    end
+    E --> C

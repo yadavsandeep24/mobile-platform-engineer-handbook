@@ -1,0 +1,10 @@
+%% Doubly Linked List — Head and Tail Sentinels
+%% Filename: 03-sentinels.mmd
+%% Concept: Two dummy nodes mean every real node always has a real prev and next — no null checks
+
+flowchart TB
+    subgraph L["List with sentinels"]
+        direction LR
+        H["HEAD (dummy)"] <--> A["A"] <--> B["B"] <--> C["C"] <--> T["TAIL (dummy)"]
+    end
+    L --> Empty["Empty list: HEAD ⇄ TAIL"]

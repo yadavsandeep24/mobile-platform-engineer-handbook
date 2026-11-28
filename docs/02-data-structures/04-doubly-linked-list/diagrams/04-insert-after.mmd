@@ -1,0 +1,10 @@
+%% Doubly Linked List — Insert After a Node
+%% Filename: 04-insert-after.mmd
+%% Concept: Four reference updates splice a node between two neighbors
+
+flowchart TB
+    B["A ⇄ B · insert X after A"] --> S1["1 · X.prev = A"]
+    S1 --> S2["2 · X.next = B"]
+    S2 --> S3["3 · B.prev = X"]
+    S3 --> S4["4 · A.next = X"]
+    S4 --> R["A ⇄ X ⇄ B · O(1)"]

@@ -1,0 +1,12 @@
+%% Doubly Linked List — Anatomy of a Node
+%% Filename: 02-node.mmd
+%% Concept: Each node knows both its predecessor and its successor
+
+flowchart TB
+    subgraph Node["Node"]
+        direction LR
+        P["prev"] --- V["value"] --- N["next"]
+    end
+    Node --> Next["next node"]
+    Prev["previous node"] --> Node
+    Node -.->|"prev"| Prev

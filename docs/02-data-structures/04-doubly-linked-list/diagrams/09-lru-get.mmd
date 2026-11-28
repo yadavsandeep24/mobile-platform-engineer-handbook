@@ -1,0 +1,9 @@
+%% Doubly Linked List — LRU get()
+%% Filename: 09-lru-get.mmd
+%% Concept: Look up in the map, then move the node to the front
+
+flowchart TB
+    G["get(L9)"] --> M["map[L9] → node · O(1)"]
+    M --> U["unlink node · O(1)"]
+    U --> F["insert after HEAD · O(1)"]
+    F --> R["return value<br/>order: L9 · L7 · L3"]

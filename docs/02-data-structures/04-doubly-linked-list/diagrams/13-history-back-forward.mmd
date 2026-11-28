@@ -1,0 +1,16 @@
+%% Doubly Linked List — Back and Forward History
+%% Filename: 13-history-back-forward.mmd
+%% Concept: A cursor in a doubly linked list moves back and forward in O(1); visiting a new page drops the forward part
+
+flowchart TB
+    H["Lesson 1 ⇄ Lesson 2 ⇄ Lesson 3<br/>cursor at Lesson 2"]
+
+    subgraph Ops["Operations"]
+        direction TB
+        Back["Back → Lesson 1 · cursor.prev"]
+        Fwd["Forward → Lesson 3 · cursor.next"]
+        New["Open Lesson 8 → cut after cursor<br/>Lesson 1 ⇄ Lesson 2 ⇄ Lesson 8"]
+        Back ~~~ Fwd ~~~ New
+    end
+
+    H --> Ops

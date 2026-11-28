@@ -1,0 +1,8 @@
+%% Doubly Linked List — The Invariant
+%% Filename: 11-invariant.mmd
+%% Concept: For every node, next.prev points back to it and prev.next points back to it
+
+flowchart TB
+    A["A"] -->|"next"| B["B"]
+    B -->|"prev"| A
+    B -.- Rule["A.next.prev == A · B.prev.next == B<br/>break this and the list corrupts silently"]

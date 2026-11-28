@@ -55,7 +55,11 @@
     - [Homework](/docs/02-data-structures/03-linked-list/homework.md)
     - [Revision Sheet](/docs/02-data-structures/03-linked-list/revision.md)
     - [Cheat Sheet](/docs/02-data-structures/03-linked-list/cheatsheet.md)
-  - <span class="soon">4. Doubly Linked List · coming soon</span>
+  - [4. Doubly Linked List](/docs/02-data-structures/04-doubly-linked-list/README.md)
+    - [Interview Questions](/docs/02-data-structures/04-doubly-linked-list/interview.md)
+    - [Homework](/docs/02-data-structures/04-doubly-linked-list/homework.md)
+    - [Revision Sheet](/docs/02-data-structures/04-doubly-linked-list/revision.md)
+    - [Cheat Sheet](/docs/02-data-structures/04-doubly-linked-list/cheatsheet.md)
   - <span class="soon">5. Circular Linked List · coming soon</span>
   - <span class="soon">6. Stack · coming soon</span>
   - <span class="soon">7. Queue · coming soon</span>

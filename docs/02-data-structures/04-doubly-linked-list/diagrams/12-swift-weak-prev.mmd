@@ -1,0 +1,16 @@
+%% Doubly Linked List — Retain Cycles Under ARC
+%% Filename: 12-swift-weak-prev.mmd
+%% Concept: Strong next and strong prev form a cycle; making prev weak lets ARC free the nodes
+
+flowchart TB
+    subgraph Leak["Both strong → cycle"]
+        direction LR
+        A1["A"] -->|"next (strong)"| B1["B"]
+        B1 -->|"prev (strong)"| A1
+    end
+    subgraph Fixed["prev weak → freed normally"]
+        direction LR
+        A2["A"] -->|"next (strong)"| B2["B"]
+        B2 -.->|"prev (weak)"| A2
+    end
+    Leak ~~~ Fixed

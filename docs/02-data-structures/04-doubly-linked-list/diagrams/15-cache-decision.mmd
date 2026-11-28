@@ -1,0 +1,16 @@
+%% Doubly Linked List — Thumbnail Cache Decision
+%% Filename: 15-cache-decision.mmd
+%% Concept: A bounded LRU cache keeps memory flat and every operation O(1)
+
+flowchart TB
+    S["Lesson thumbnails in memory<br/>students browse hundreds of lessons"]
+
+    subgraph Options["Cache designs"]
+        direction TB
+        A["A · HashMap, never evicted<br/>→ memory grows until OOM"]
+        B["B · List ordered by recency, capped at 100<br/>→ bounded count, O(n) per access"]
+        C["C · LruCache sized in bytes<br/>→ bounded memory, O(1) get and put"]
+        A ~~~ B ~~~ C
+    end
+
+    S --> Options

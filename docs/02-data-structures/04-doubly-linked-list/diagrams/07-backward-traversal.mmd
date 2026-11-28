@@ -1,0 +1,9 @@
+%% Doubly Linked List — Traversal in Both Directions
+%% Filename: 07-backward-traversal.mmd
+%% Concept: prev links let you walk from the tail toward the head
+
+flowchart TB
+    F["Forward: HEAD → A → B → C → TAIL<br/>follow next"]
+    Bk["Backward: TAIL → C → B → A → HEAD<br/>follow prev"]
+    F --> Use1["Newest-first or oldest-first<br/>without reversing"]
+    Bk --> Use1
