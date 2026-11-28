@@ -1,0 +1,8 @@
+%% Topological Sort — Declare Dependencies, Derive Order
+%% Filename: 16-declare-derive.mmd
+%% Concept: Teams declare what each component needs; tooling computes the order
+
+flowchart TB
+    D["Each component declares its dependencies"] --> V["Build-time check: no cycles"]
+    V --> O["Topological order and levels"]
+    O --> S["Startup runner: parallel levels<br/>timing per task"]

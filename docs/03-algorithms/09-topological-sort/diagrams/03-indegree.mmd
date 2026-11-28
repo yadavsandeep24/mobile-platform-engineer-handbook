@@ -1,0 +1,9 @@
+%% Topological Sort — In-Degree
+%% Filename: 03-indegree.mmd
+%% Concept: A node's in-degree counts the dependencies it still waits for
+
+flowchart TB
+    N["Network"] --> D["Depends on Crypto and Config<br/>in-degree 2"]
+    D --> C1["Crypto finishes → 1"]
+    C1 --> C2["Config finishes → 0"]
+    C2 --> R["Network is ready"]

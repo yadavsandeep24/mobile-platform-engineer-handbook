@@ -1,0 +1,9 @@
+%% Topological Sort — Levels for Parallel Startup
+%% Filename: 07-levels.mmd
+%% Concept: Tasks in the same level don't depend on each other and can run concurrently
+
+flowchart TB
+    L0["Level 0 · Logger"] --> L1["Level 1 · Crypto, Config"]
+    L1 --> L2["Level 2 · Network"]
+    L2 --> L3["Level 3 · Auth, Analytics"]
+    L3 --> L4["Level 4 · PaymentSheet"]

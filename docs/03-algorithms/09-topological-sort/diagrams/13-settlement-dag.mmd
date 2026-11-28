@@ -1,0 +1,10 @@
+%% Topological Sort — Nightly Settlement Pipeline
+%% Filename: 13-settlement-dag.mmd
+%% Concept: Batch jobs run in an order derived from their dependencies
+
+flowchart TB
+    C["Close ledger"] --> R["Reconcile with bank files"]
+    C --> F["Compute fees"]
+    R --> P["Create payouts"]
+    F --> P
+    P --> Rep["Merchant reports"]

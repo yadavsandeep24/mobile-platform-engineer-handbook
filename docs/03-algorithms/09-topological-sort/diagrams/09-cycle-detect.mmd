@@ -1,0 +1,8 @@
+%% Topological Sort — Detecting a Cycle
+%% Filename: 09-cycle-detect.mmd
+%% Concept: Kahn's algorithm stops with some nodes never reaching in-degree 0
+
+flowchart TB
+    A["Auth requires PaymentSheet<br/>PaymentSheet requires Auth"] --> K["Kahn orders 5 of 7 tasks"]
+    K --> S["Auth and PaymentSheet stay at in-degree 1"]
+    S --> R["Report the cycle · fail the build"]

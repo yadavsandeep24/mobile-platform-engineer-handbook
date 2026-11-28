@@ -1,0 +1,18 @@
+%% Topological Sort — Kahn's Algorithm over Time
+%% Filename: 06-sequence.mmd
+%% Concept: A sequence view of tasks becoming ready as their dependencies finish
+
+sequenceDiagram
+    participant Q as Ready queue
+    participant O as Order
+    Q->>O: Logger
+    Note over Q: Crypto and Config ready
+    Q->>O: Crypto
+    Q->>O: Config
+    Note over Q: Network ready
+    Q->>O: Network
+    Note over Q: Auth and Analytics ready
+    Q->>O: Auth
+    Q->>O: Analytics
+    Note over Q: PaymentSheet ready
+    Q->>O: PaymentSheet

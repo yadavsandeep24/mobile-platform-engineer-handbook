@@ -1,0 +1,9 @@
+%% Topological Sort — Curriculum by Levels
+%% Filename: 12-semesters.mmd
+%% Concept: Each level of the prerequisite graph is a term of study
+
+flowchart TB
+    T1["Term 1 · Arithmetic, Geometry basics"] --> T2["Term 2 · Algebra, Geometry"]
+    T2 --> T3["Term 3 · Trigonometry"]
+    T3 --> T4["Term 4 · Calculus"]
+    T4 --> M["Minimum terms = length of<br/>the longest prerequisite chain"]
