@@ -1,0 +1,8 @@
+%% Backtracking — Choose, Explore, Unchoose
+%% Filename: 03-choose-explore-unchoose.mmd
+%% Concept: The three moves of every backtracking step
+
+flowchart TB
+    C["Choose · add an option to the partial solution"] --> E["Explore · recurse on what remains"]
+    E --> U["Unchoose · remove it again"]
+    U --> N["Try the next option"]

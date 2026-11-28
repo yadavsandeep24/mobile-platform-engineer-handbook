@@ -1,0 +1,10 @@
+%% Backtracking — Exam Scheduling Decision
+%% Filename: 17-scheduling-decision.mmd
+%% Concept: Comparing in-order backtracking with most-constrained-first and a budget
+
+flowchart TB
+    S["Schedule 50 exams into 6 slots<br/>on the teacher's tablet"] --> D{"Search strategy?"}
+    D -->|"Option A"| A["Assign exams in list order"]
+    D -->|"Option B"| B["Most constrained exam first<br/>plus a node budget"]
+    A --> AR["40 exams: 39,255 nodes<br/>50 exams: nothing in 50 million"]
+    B --> BR["40 exams: 41 nodes<br/>50 exams: 51 nodes · ~1 ms"]

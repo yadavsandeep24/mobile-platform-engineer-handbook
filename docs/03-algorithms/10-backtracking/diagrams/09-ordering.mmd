@@ -1,0 +1,8 @@
+%% Backtracking — Choose the Most Constrained First
+%% Filename: 09-ordering.mmd
+%% Concept: Picking the variable with the fewest options detects dead ends early
+
+flowchart TB
+    Q{"Which exam to place next?"}
+    Q -->|"in list order"| N["50 exams: no answer within<br/>50 million nodes"]
+    Q -->|"fewest valid slots first"| M["50 exams: solved in 51 nodes"]

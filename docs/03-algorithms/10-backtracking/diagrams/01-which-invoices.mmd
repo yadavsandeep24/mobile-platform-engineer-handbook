@@ -1,0 +1,9 @@
+%% Backtracking — Which Invoices Does This Payment Cover?
+%% Filename: 01-which-invoices.mmd
+%% Concept: A lump-sum transfer must be matched to a combination of open invoices
+
+flowchart TB
+    P["Bank transfer · ₹1,000"] --> Q["Open invoices<br/>₹500 · ₹300 · ₹200 · ₹700 · ₹100"]
+    Q --> A["700 + 300"]
+    Q --> B["700 + 200 + 100"]
+    Q --> C["500 + 300 + 200"]

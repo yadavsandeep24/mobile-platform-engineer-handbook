@@ -1,0 +1,15 @@
+%% Backtracking — When Problems Are Hard
+%% Filename: 13-np-hard.mmd
+%% Concept: Subset sum and scheduling are NP-hard: no known fast algorithm for all inputs
+
+flowchart TB
+    H["NP-hard problem"]
+    subgraph O["Practical options"]
+        direction TB
+        S["Small input · exact backtracking"]
+        D["Small numeric totals · DP"]
+        G["Large input · heuristics or solvers"]
+        U["Product limits · cap the input"]
+        S ~~~ D ~~~ G ~~~ U
+    end
+    H --> O

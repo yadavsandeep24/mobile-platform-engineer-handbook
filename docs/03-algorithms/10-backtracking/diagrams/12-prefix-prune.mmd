@@ -1,0 +1,8 @@
+%% Backtracking — Pruning by Prefix
+%% Filename: 12-prefix-prune.mmd
+%% Concept: Stop extending letters as soon as no word starts with them
+
+flowchart TB
+    T["Tiles: A, E, T, R"] --> P1["'TE' is a prefix of 'TEAR' · continue"]
+    T --> P2["'RT' starts no word · prune"]
+    P1 --> W["'TEAR', 'RATE' … found"]

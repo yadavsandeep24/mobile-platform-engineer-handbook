@@ -1,0 +1,8 @@
+%% Backtracking — Budgets and Cancellation
+%% Filename: 11-cancellation.mmd
+%% Concept: Long searches need a way to stop
+
+flowchart TB
+    S["Search on a background thread"] --> C{"Every N nodes:<br/>cancelled or over budget?"}
+    C -->|"no"| S
+    C -->|"yes"| R["Stop · return best so far<br/>or 'no answer in time'"]
