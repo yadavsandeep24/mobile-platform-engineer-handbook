@@ -1,0 +1,13 @@
+%% Dynamic Programming — When DP Applies
+%% Filename: 03-two-properties.mmd
+%% Concept: Dynamic programming needs optimal substructure and overlapping subproblems
+
+flowchart TB
+    P["Dynamic programming fits when"]
+    subgraph B["both hold"]
+        direction TB
+        O["Optimal substructure<br/>the answer is built from<br/>answers to smaller subproblems"]
+        V["Overlapping subproblems<br/>the same subproblems<br/>come up many times"]
+        O ~~~ V
+    end
+    P --> B

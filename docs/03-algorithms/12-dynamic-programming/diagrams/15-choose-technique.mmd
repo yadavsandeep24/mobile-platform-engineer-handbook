@@ -1,0 +1,10 @@
+%% Dynamic Programming — DP, Greedy or Search?
+%% Filename: 15-choose-technique.mmd
+%% Concept: Pick the technique from the problem's structure
+
+flowchart TB
+    Q{"Is a greedy choice provably safe?"}
+    Q -->|"yes"| G["Greedy"]
+    Q -->|"no"| O{"Overlapping subproblems<br/>with a small state space?"}
+    O -->|"yes"| D["Dynamic programming"]
+    O -->|"no"| B["Backtracking or a solver"]

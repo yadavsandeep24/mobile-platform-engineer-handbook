@@ -1,0 +1,8 @@
+%% Dynamic Programming — Fewest Vouchers
+%% Filename: 12-coin-change.mmd
+%% Concept: best[a] = 1 + the minimum of best[a − c] over every voucher c
+
+flowchart TB
+    A["best[0] = 0"] --> B["best[14] = 1 + min(best[13], best[7], best[4])"]
+    B --> C["= 1 + min(4, 1, 4) = 2"]
+    C --> R["Vouchers 7 + 7 · greedy would use 5"]

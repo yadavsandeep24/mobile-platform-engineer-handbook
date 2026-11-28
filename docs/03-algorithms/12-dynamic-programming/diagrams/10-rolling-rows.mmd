@@ -1,0 +1,8 @@
+%% Dynamic Programming — Keeping Only Two Rows
+%% Filename: 10-rolling-rows.mmd
+%% Concept: Most table DPs only need the previous row, cutting memory from O(n·m) to O(m)
+
+flowchart TB
+    F["Full table · (n + 1) × (m + 1) cells"] --> O["Row i only reads row i − 1"]
+    O --> R["Keep two rows and swap them"]
+    R --> M["Memory O(m)<br/>the alignment can't be rebuilt from two rows"]

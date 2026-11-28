@@ -1,0 +1,9 @@
+%% Dynamic Programming — Worked Trace
+%% Filename: 08-trace.mmd
+%% Concept: Edit distance from 'recieve' to 'receive'
+
+flowchart TB
+    A["Prefix 'rec' matches · cost 0"] --> B["'i' vs 'e' · replace · cost 1"]
+    B --> C["'e' vs 'i' · replace · cost 2"]
+    C --> D["'ve' matches · total 2"]
+    D --> N["With transpositions allowed<br/>swapping 'ie' would cost 1"]

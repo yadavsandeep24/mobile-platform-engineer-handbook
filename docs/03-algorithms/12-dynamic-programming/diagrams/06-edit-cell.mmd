@@ -1,0 +1,8 @@
+%% Dynamic Programming — One Cell of the Edit-Distance Table
+%% Filename: 06-edit-cell.mmd
+%% Concept: Each cell takes the cheapest of delete, insert or replace-or-match
+
+flowchart TB
+    U["D[i−1][j] + 1<br/>delete"] --> C["D[i][j] = minimum"]
+    L["D[i][j−1] + 1<br/>insert"] --> C
+    G["D[i−1][j−1] + 0 or 1<br/>match or replace"] --> C

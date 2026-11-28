@@ -1,0 +1,9 @@
+%% Dynamic Programming — Memoization vs Tabulation
+%% Filename: 04-memo-vs-tab.mmd
+%% Concept: Top-down caches recursive results; bottom-up fills a table in dependency order
+
+flowchart TB
+    T["Top-down memoization"] --> TR["Recursion + cache<br/>computes only needed states"]
+    B["Bottom-up tabulation"] --> BR["Loops fill a table<br/>no recursion, easy to shrink memory"]
+    TR --> S["Same answers, same Big O"]
+    BR --> S

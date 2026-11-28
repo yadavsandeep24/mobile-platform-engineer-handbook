@@ -1,0 +1,9 @@
+%% Dynamic Programming — How a List Diff Works
+%% Filename: 13-diffutil.mmd
+%% Concept: List diffing finds the longest common subsequence of items
+
+flowchart TB
+    O["Old list"] --> D["Diff: longest common subsequence"]
+    N["New list"] --> D
+    D --> K["Kept items stay"]
+    D --> R["Removed and inserted items animate"]
