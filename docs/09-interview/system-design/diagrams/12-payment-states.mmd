@@ -1,0 +1,11 @@
+%% System Design Interviews — Client View of Payment States
+%% Filename: 12-payment-states.mmd
+%% Concept: A timeout leads to an unknown state that is resolved by checking status, never by charging again
+
+flowchart TB
+    C["Created · key k7"] --> P["Pending at bank"]
+    P --> S["Succeeded"]
+    P --> F["Failed"]
+    C -->|"network timeout"| U["Unknown"]
+    U -->|"GET status with k7"| P
+    U -.- N["Never create a new payment<br/>while the state is unknown"]

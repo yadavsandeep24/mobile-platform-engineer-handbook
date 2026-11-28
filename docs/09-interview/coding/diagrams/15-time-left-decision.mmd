@@ -1,0 +1,11 @@
+%% Coding Interviews — Fifteen Minutes Left
+%% Filename: 15-time-left-decision.mmd
+%% Concept: Choosing between polishing a working solution and rewriting toward the optimal one
+
+flowchart TB
+    Q["15 min left · brute force works ·<br/>optimal idea half-formed"]
+    Q --> K{"Can you explain the optimal<br/>idea clearly in one minute?"}
+    K -->|"no"| A["Option A · test and polish<br/>the brute force, describe<br/>the optimization in words"]
+    K -->|"yes, and it is small"| B["Option B · say the plan,<br/>then rewrite only the<br/>part that changes"]
+    A --> AR["Working code plus a clear<br/>verbal path to better"]
+    B --> BR["Optimal code, if it<br/>lands before time runs out"]

@@ -1,0 +1,17 @@
+%% Coding Interviews — Tracing the Duplicate Detector
+%% Filename: 07-dedupe-trace.mmd
+%% Concept: Walking one input through the HashMap solution by hand, as you would in the round
+
+sequenceDiagram
+    participant In as Requests
+    participant M as lastSeen map
+    participant Out as Flagged
+    In->>M: k1 at 0s · not in map
+    M-->>M: store k1 → 0
+    In->>M: k2 at 30s · not in map
+    M-->>M: store k2 → 30
+    In->>M: k1 at 200s · 200 − 0 #lt; 600
+    M->>Out: flag k1 at 200s
+    M-->>M: store k1 → 200
+    In->>M: k1 at 900s · 900 − 200 ≥ 600
+    M-->>M: store k1 → 900 · not flagged

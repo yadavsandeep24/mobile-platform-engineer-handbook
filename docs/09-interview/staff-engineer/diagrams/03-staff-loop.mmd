@@ -1,0 +1,14 @@
+%% Staff Engineer Interviews — A Typical Staff Loop
+%% Filename: 03-staff-loop.mmd
+%% Concept: Staff loops add strategy and past-project rounds to the usual ones
+
+flowchart TB
+    L["Staff interview loop"]
+    L --> A["Architecture /<br/>system design"]
+    L --> B["Technical strategy<br/>or org problem"]
+    A ~~~ C
+    B ~~~ D
+    L --> C["Past project<br/>deep dive"]
+    L --> D["Leadership /<br/>behavioural"]
+    C ~~~ E
+    L --> E["Coding or domain depth<br/>often lighter"]

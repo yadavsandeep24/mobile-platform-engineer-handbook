@@ -1,0 +1,12 @@
+%% Coding Interviews — Two Candidates, One Problem
+%% Filename: 01-two-candidates.mmd
+%% Concept: The same problem produces opposite outcomes depending on process, not raw knowledge
+
+flowchart TB
+    P["Problem: flag duplicate payment<br/>requests within 10 minutes"]
+    P --> A["Candidate A<br/>starts typing at minute 1"]
+    P --> B["Candidate B<br/>asks 3 questions first"]
+    A --> A2["Nested loops · silent ·<br/>misses the window rule"]
+    B --> B2["States brute force · optimizes<br/>to a HashMap · tests edges"]
+    A2 --> AR["No hire · interviewer<br/>saw no reasoning"]
+    B2 --> BR["Hire · interviewer saw<br/>how B thinks"]

@@ -1,0 +1,16 @@
+%% Coding Interviews — Pattern Picker
+%% Filename: 05-pattern-picker.mmd
+%% Concept: Signals in a problem statement point to a small set of standard techniques
+
+flowchart TB
+    Q["Read the problem for signals"]
+    Q --> I["What does the input look like?"]
+    I --> A["Sorted<br/>→ binary search,<br/>two pointers"]
+    I --> B["Contiguous range,<br/>time window<br/>→ sliding window"]
+    I --> E["Dependencies, grid<br/>→ graph BFS / DFS"]
+    A ~~~ G
+    G["What is the goal?"]
+    G --> C["Seen before? counts?<br/>→ HashMap / HashSet"]
+    G --> D["Top k, smallest k<br/>→ heap"]
+    G --> F["Count ways, best total<br/>→ dynamic programming"]
+    Q --> G

@@ -1,0 +1,15 @@
+%% Mobile Platform Interviews — Process Death
+%% Filename: 05-process-death.mmd
+%% Concept: The OS can kill a backgrounded app and later recreate it, so in-memory state must be saved
+
+sequenceDiagram
+    participant U as Student
+    participant App as EduVerse
+    participant OS as Android
+    U->>App: answers Q1–Q4
+    U->>OS: opens camera
+    OS->>App: onStop · background
+    OS-->>App: low memory · kill
+    U->>OS: returns to app
+    OS->>App: new process +<br/>saved state Bundle
+    App-->>U: resumes at Q5<br/>if state was saved

@@ -1,0 +1,12 @@
+%% Mobile Platform Interviews — On-Device or Cloud AI
+%% Filename: 14-on-device-ai.mmd
+%% Concept: Device capability, privacy and latency decide where a model runs
+
+flowchart TB
+    F["AI tutor feature"] --> P{"Data must stay<br/>on the device?"}
+    P -->|"yes"| D["On-device model<br/>small, quantized"]
+    P -->|"no"| Cap{"Device has enough<br/>RAM and a fast NPU?"}
+    Cap -->|"yes"| D
+    Cap -->|"no"| C["Cloud model<br/>streamed over network"]
+    D --> DR["Watch memory, heat, battery,<br/>download size"]
+    C --> CR["Watch latency, cost,<br/>offline fallback"]

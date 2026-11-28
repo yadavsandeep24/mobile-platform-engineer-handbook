@@ -1,0 +1,15 @@
+%% Coding Interviews — Constraints Point to a Target Complexity
+%% Filename: 08-constraints-to-target.mmd
+%% Concept: The input limit in the problem hints at which complexity class will run in time
+
+flowchart TB
+    N{"Largest n in<br/>the constraints"}
+    N -->|"about 10"| F["O(n!) or O(2ⁿ) ok<br/>try every ordering"]
+    N -->|"about 20"| E["O(2ⁿ) ok<br/>try every subset"]
+    N -->|"a few thousand"| Q["O(n²) ok<br/>compare pairs"]
+    F ~~~ L
+    E ~~~ S
+    Q ~~~ C
+    N -->|"10⁵ – 10⁶"| L["O(n log n) or O(n)<br/>sort, hash, window"]
+    N -->|"10⁹ or more"| S["O(log n) or O(1)<br/>binary search, math"]
+    N -->|"a stream"| C["O(1) per item<br/>bounded memory"]

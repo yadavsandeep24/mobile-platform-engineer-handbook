@@ -1,0 +1,10 @@
+%% Mobile Platform Interviews — The Frame Budget
+%% Filename: 07-frame-budget.mmd
+%% Concept: At 60 Hz every frame's work must fit in about 16.7 ms, or a frame is dropped
+
+flowchart TB
+    V["Display refresh<br/>60 Hz → 16.7 ms · 120 Hz → 8.3 ms"]
+    V --> W["Main thread work for one frame<br/>input · measure · layout · draw"]
+    W --> OK{"Fits in<br/>the budget?"}
+    OK -->|"yes"| S["Smooth frame"]
+    OK -->|"no"| J["Dropped frame · jank<br/>user sees a stutter"]

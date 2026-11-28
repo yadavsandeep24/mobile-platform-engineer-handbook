@@ -1,0 +1,10 @@
+%% Staff Engineer Interviews — SLOs and Error Budgets
+%% Filename: 09-error-budget.mmd
+%% Concept: An SLO sets a target, and the remaining error budget decides how fast teams can ship risky changes
+
+flowchart TB
+    S["SLO · 99.9% of checkouts<br/>complete without a client error"]
+    S --> B["Error budget · 0.1%<br/>of checkouts per 28 days"]
+    B --> K{"Budget left?"}
+    K -->|"plenty"| Ship["Ship features ·<br/>normal rollout speed"]
+    K -->|"nearly spent"| Slow["Slow rollouts ·<br/>prioritize reliability work"]

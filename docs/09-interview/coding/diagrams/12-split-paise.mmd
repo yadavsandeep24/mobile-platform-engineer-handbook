@@ -1,0 +1,9 @@
+%% Coding Interviews — Splitting Money Without Losing a Paisa
+%% Filename: 12-split-paise.mmd
+%% Concept: Integer division plus distributing the remainder keeps a split exact
+
+flowchart TB
+    T["Total ₹100.00 = 10,000 paise<br/>split 3 ways"]
+    T --> D["10,000 ÷ 3 = 3,333 each<br/>remainder 1 paisa"]
+    D --> R["Give the remainder one paisa<br/>at a time to the first payers"]
+    R --> O["3,334 + 3,333 + 3,333 = 10,000<br/>exact · no floats"]

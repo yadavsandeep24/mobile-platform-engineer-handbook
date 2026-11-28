@@ -1,0 +1,10 @@
+%% SDK Design Interviews — Semantic Versioning
+%% Filename: 09-semver.mmd
+%% Concept: The version number tells integrators what kind of change to expect
+
+flowchart TB
+    V["MAJOR . MINOR . PATCH<br/>3 . 4 . 1"]
+    V --> Ma["MAJOR · breaking change<br/>migration guide required"]
+    V --> Mi["MINOR · new features<br/>backward compatible"]
+    V --> Pa["PATCH · bug fixes only"]
+    Ma ~~~ Mi ~~~ Pa

@@ -1,0 +1,10 @@
+%% Coding Interviews — Where Rounds Are Lost
+%% Filename: 09-mistakes.mmd
+%% Concept: Most failed coding rounds are lost to process mistakes at predictable stages
+
+flowchart TB
+    C["Clarify"] -->|"skipped"| M1["Solves the wrong problem"]
+    O["Optimize"] -->|"rushed"| M2["Codes an idea that<br/>does not work"]
+    K["Code"] -->|"silent"| M3["Interviewer cannot<br/>give hints or credit"]
+    T["Test"] -->|"skipped"| M4["Bugs the interviewer<br/>finds instead of you"]
+    C --> O --> K --> T

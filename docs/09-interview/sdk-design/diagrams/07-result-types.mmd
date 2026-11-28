@@ -1,0 +1,12 @@
+%% SDK Design Interviews — Typed Results
+%% Filename: 07-result-types.mmd
+%% Concept: A closed set of result types forces integrators to handle every outcome
+
+flowchart TB
+    R["CheckoutResult"]
+    R --> S["Success<br/>paymentId"]
+    R --> P["Pending<br/>paymentId · confirm later"]
+    S ~~~ C
+    P ~~~ F
+    R --> C["Cancelled<br/>user closed the sheet"]
+    R --> F["Failed<br/>code · message"]

@@ -1,0 +1,11 @@
+%% Mobile Platform Interviews — Keeping the Main Thread Free
+%% Filename: 09-main-thread-offload.mmd
+%% Concept: Slow work moves off the main thread and only the result returns to update the UI
+
+sequenceDiagram
+    participant UI as Main thread
+    participant BG as Background
+    UI->>BG: parse 5 MB quiz bank
+    Note over UI: keeps drawing frames<br/>and handling taps
+    BG-->>UI: parsed questions
+    UI->>UI: update state · redraw

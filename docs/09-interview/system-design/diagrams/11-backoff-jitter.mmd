@@ -1,0 +1,11 @@
+%% System Design Interviews — Retry with Backoff and Jitter
+%% Filename: 11-backoff-jitter.mmd
+%% Concept: Exponential backoff with random jitter stops many clients retrying at the same moment
+
+flowchart TB
+    F["Request fails<br/>retryable error"] --> W["Wait random 0…min cap, 2^attempt s"]
+    W --> R["Retry"]
+    R --> OK{"Success?"}
+    OK -->|"yes"| D["Done"]
+    OK -->|"no, attempts left"| F
+    OK -->|"no, out of attempts"| Q["Stay queued ·<br/>try on next sync"]

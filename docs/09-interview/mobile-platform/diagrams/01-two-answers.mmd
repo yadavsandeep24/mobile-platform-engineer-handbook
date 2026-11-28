@@ -1,0 +1,10 @@
+%% Mobile Platform Interviews — Two Answers to the Same Question
+%% Filename: 01-two-answers.mmd
+%% Concept: A layered answer that measures before fixing beats a list of buzzwords
+
+flowchart TB
+    Q["Why does the lesson list<br/>stutter when scrolling?"]
+    Q --> A["Answer A<br/>use DiffUtil, coroutines,<br/>maybe Compose?"]
+    Q --> B["Answer B<br/>frame budget → measure →<br/>find main-thread work → fix"]
+    A --> AR["Buzzwords · no mechanism ·<br/>no way to verify"]
+    B --> BR["Shows how the platform works<br/>and how to prove the fix"]

@@ -1,0 +1,12 @@
+%% SDK Design Interviews — What Interviewers Score
+%% Filename: 10-rubric.mmd
+%% Concept: SDK design feedback focuses on the integrator, the contract and the long-term cost
+
+flowchart TB
+    S["SDK design feedback"]
+    S --> D["Developer experience<br/>easy, hard to misuse"]
+    S --> C["Contract<br/>threading, errors, lifecycle"]
+    D ~~~ F
+    C ~~~ E
+    S --> F["Footprint<br/>size, startup, deps"]
+    S --> E["Evolution<br/>versioning, compatibility"]

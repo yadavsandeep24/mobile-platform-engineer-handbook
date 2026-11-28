@@ -1,0 +1,11 @@
+%% Mobile Platform Interviews — The Five-Layer Answer
+%% Filename: 04-five-layers.mmd
+%% Concept: A repeatable structure for any platform question, from definition to production signal
+
+flowchart TB
+    L1["1 · What it is<br/>one-sentence definition"]
+    L2["2 · How it works inside<br/>OS, runtime, framework"]
+    L3["3 · How it fails<br/>the bug users see"]
+    L4["4 · How you detect it<br/>tools and metrics"]
+    L5["5 · How you fix and prevent it<br/>code, tests, guardrails"]
+    L1 --> L2 --> L3 --> L4 --> L5

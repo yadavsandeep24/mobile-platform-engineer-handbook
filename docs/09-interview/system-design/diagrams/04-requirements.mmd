@@ -1,0 +1,9 @@
+%% System Design Interviews — Functional and Non-Functional Requirements
+%% Filename: 04-requirements.mmd
+%% Concept: Requirements split into what the system does and how well it must do it
+
+flowchart TB
+    R["Requirements"]
+    R --> F["Functional · what it does<br/>download quiz · answer offline ·<br/>submit · see score"]
+    R --> N["Non-functional · how well<br/>works offline 7 days · no lost answers ·<br/>low-end phones · small downloads"]
+    F --> O["Out of scope, said aloud<br/>authoring quizzes · proctoring"]

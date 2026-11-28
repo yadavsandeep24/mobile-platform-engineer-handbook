@@ -1,0 +1,15 @@
+%% SDK Design Interviews — An SDK Lives in Someone Else's App
+%% Filename: 02-sdk-in-host.mmd
+%% Concept: SDK code shares the host app's process, main thread, memory and app size
+
+flowchart TB
+    subgraph Host["Merchant app process"]
+        direction TB
+        H["Merchant's own code"]
+        S["PayFlow SDK"]
+        O["Other SDKs<br/>analytics, ads, maps"]
+        Shared["Shared: main thread · memory ·<br/>app size · startup time · crashes"]
+        H --- Shared
+        S --- Shared
+        O --- Shared
+    end

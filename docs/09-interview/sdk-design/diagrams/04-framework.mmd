@@ -1,0 +1,13 @@
+%% SDK Design Interviews — The Seven-Step Framework
+%% Filename: 04-framework.mmd
+%% Concept: A sequence that designs an SDK from the integrator's experience inward
+
+flowchart TB
+    S1["1 · Integrator journey<br/>who integrates, first 10 lines"]
+    S2["2 · Public API surface<br/>small, typed, hard to misuse"]
+    S3["3 · Threading and lifecycle<br/>contract"]
+    S4["4 · Errors and results"]
+    S5["5 · Footprint<br/>size, startup, dependencies"]
+    S6["6 · Security and privacy"]
+    S7["7 · Versioning, compatibility,<br/>observability"]
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6 --> S7

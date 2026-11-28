@@ -1,0 +1,9 @@
+%% Coding Interviews — Timetable Clash Detection
+%% Filename: 13-clash-detection.mmd
+%% Concept: After sorting by start time, a class clashes with an earlier one exactly when it starts before the latest end seen so far
+
+flowchart TB
+    In["Classes, unsorted<br/>Math 10–11 · Art 9–10 · Bio 10:30–12"]
+    In --> S["Sort by start · O(n log n)<br/>Art 9–10 · Math 10–11 · Bio 10:30–12"]
+    S --> C1["Math starts 10 · latest end so far 10<br/>no clash · latest end becomes 11"]
+    C1 --> C2["Bio starts 10:30 · latest end 11<br/>clash with Math"]

@@ -1,0 +1,10 @@
+%% Staff Engineer Interviews — Module Boundaries
+%% Filename: 11-module-boundaries.mmd
+%% Concept: Feature modules depend on a small API module, never on the implementation
+
+flowchart TB
+    F1["feature:quiz"] --> API["core:network-api<br/>interfaces only"]
+    F2["feature:payments"] --> API
+    App["app module<br/>wires dependencies"] --> Impl["core:network-impl<br/>OkHttp, retries, auth"]
+    Impl --> API
+    F1 -.-x Impl

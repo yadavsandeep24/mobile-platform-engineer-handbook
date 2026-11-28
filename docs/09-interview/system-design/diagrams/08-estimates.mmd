@@ -1,0 +1,11 @@
+%% System Design Interviews — Back-of-the-Envelope Estimates
+%% Filename: 08-estimates.mmd
+%% Concept: Daily activity converts to average and peak request rates and per-device storage
+
+flowchart TB
+    U["2 million daily students<br/>× 10 sync requests each"]
+    U --> D["20 million requests a day"]
+    D --> A["÷ 86,400 s ≈ 230 per second<br/>on average"]
+    A --> P["× 5 for the evening peak<br/>≈ 1,200 per second"]
+    U ~~~ S
+    S["Per device: 30 quizzes × 50 KB<br/>≈ 1.5 MB · small"]

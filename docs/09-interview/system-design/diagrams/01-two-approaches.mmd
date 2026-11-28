@@ -1,0 +1,10 @@
+%% System Design Interviews — Two Approaches
+%% Filename: 01-two-approaches.mmd
+%% Concept: Scoping and designing from the client outward beats drawing a generic backend
+
+flowchart TB
+    Q["Design offline quizzes<br/>for EduVerse"]
+    Q --> A["Candidate A<br/>draws load balancers<br/>and microservices"]
+    Q --> B["Candidate B<br/>asks who, how many,<br/>offline how long?"]
+    A --> AR["Never reaches the phone ·<br/>offline sync unsolved"]
+    B --> BR["Client architecture, sync,<br/>conflicts, metrics"]

@@ -1,0 +1,10 @@
+%% SDK Design Interviews — React Native TurboModule
+%% Filename: 12-rn-turbomodule.mmd
+%% Concept: A typed spec generates the native interface, and a JS wrapper exposes an idiomatic API
+
+flowchart TB
+    W["JS wrapper<br/>startCheckout → CheckoutResult"]
+    W --> Spec["TS spec · NativePayFlowCheckout<br/>read by codegen"]
+    Spec --> JSI["JSI · TurboModule"]
+    JSI --> K["Android · Kotlin SDK"]
+    JSI --> Sw["iOS · Swift SDK"]
