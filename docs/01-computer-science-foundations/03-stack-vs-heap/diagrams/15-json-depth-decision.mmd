@@ -1,0 +1,12 @@
+%% Stack vs Heap — Parsing Untrusted Nested Data
+%% Filename: 15-json-depth-decision.mmd
+%% Concept: Deeply nested untrusted input can overflow a recursive parser's stack
+
+flowchart TB
+    In["Offer config JSON from server<br/>nesting depth unknown"] --> D{"How to parse?"}
+
+    D -->|"Option A"| A["Recursive parser<br/>no depth limit"]
+    D -->|"Option B"| B["Any parser +<br/>explicit max depth"]
+
+    A --> AR["10,000 nested arrays<br/>→ stack overflow → checkout crash"]
+    B --> BR["Too deep → reject with an error<br/>checkout keeps working"]

@@ -1,0 +1,14 @@
+%% Stack vs Heap — Call Stack Push and Pop
+%% Filename: 03-call-stack.mmd
+%% Concept: Each call pushes a frame; each return pops it — last in, first out
+
+sequenceDiagram
+    participant Main as main()
+    participant Checkout as checkout()
+    participant Validate as validate()
+
+    Main->>Checkout: call · push frame
+    Checkout->>Validate: call · push frame
+    Validate-->>Checkout: return · pop frame
+    Checkout-->>Main: return · pop frame
+    Note over Main,Validate: Stack depth: 1 → 2 → 3 → 2 → 1

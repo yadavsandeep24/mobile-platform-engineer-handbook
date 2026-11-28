@@ -1,0 +1,19 @@
+%% Stack vs Heap — Threads vs Coroutines
+%% Filename: 11-threads-vs-coroutines.mmd
+%% Concept: Each thread reserves its own stack; a suspended coroutine keeps its state in a small heap object
+
+flowchart TB
+    subgraph Threads["1,000 blocking threads"]
+        direction TB
+        T1["1,000 stacks<br/>each reserves ~1 MB of address space"]
+    end
+
+    subgraph Coroutines["1,000 suspended coroutines"]
+        direction TB
+        C1["1,000 continuation objects<br/>on the heap · small each"]
+        C2["Run on a few threads<br/>when resumed"]
+        C1 --> C2
+    end
+
+    Threads -.- TR["Heavy: memory + scheduling cost"]
+    Coroutines -.- CR["Light: cost grows with live state"]

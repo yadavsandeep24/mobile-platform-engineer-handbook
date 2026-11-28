@@ -1,0 +1,13 @@
+%% Stack vs Heap — Anatomy of a Stack Frame
+%% Filename: 04-stack-frame.mmd
+%% Concept: A frame holds what one function call needs; the stack pointer marks the top
+
+flowchart TB
+    Caller["Caller's frame · higher addresses"]
+    RA["Return address<br/>where to continue in the caller"]
+    FP["Saved frame pointer<br/>and saved registers"]
+    Args["Arguments that didn't<br/>fit in registers"]
+    Locals["Local variables<br/>primitives · references"]
+    SP["Stack pointer (SP) → top of stack<br/>lower addresses · next call goes here"]
+
+    Caller --- RA --- FP --- Args --- Locals --- SP

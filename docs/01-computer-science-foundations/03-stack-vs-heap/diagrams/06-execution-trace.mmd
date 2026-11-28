@@ -1,0 +1,11 @@
+%% Stack vs Heap — Step-by-Step Execution
+%% Filename: 06-execution-trace.mmd
+%% Concept: Frames disappear on return; heap objects live on while something still references them
+
+flowchart TB
+    S1["1 · startCheckout() frame pushed"] --> S2["2 · Payment allocated on heap<br/>frame holds its reference"]
+    S2 --> S3["3 · validate(payment) frame pushed<br/>receives a copy of the reference"]
+    S3 --> S4["4 · validate returns<br/>its frame is popped"]
+    S4 --> S5["5 · startCheckout returns the Payment<br/>caller now holds the reference"]
+    S5 --> S6["6 · Caller drops it<br/>no references left"]
+    S6 --> S7["7 · GC reclaims the Payment"]

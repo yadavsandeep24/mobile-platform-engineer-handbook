@@ -1,0 +1,20 @@
+%% Stack vs Heap — GC Roots
+%% Filename: 09-gc-roots.mmd
+%% Concept: The garbage collector starts from roots — stack slots, registers, statics — and keeps whatever it can reach
+
+flowchart TB
+    subgraph Roots["GC roots"]
+        direction LR
+        SR["Stack slots<br/>and registers"]
+        St["Static fields"]
+    end
+
+    SR --> A["Payment"]
+    A --> B["Card"]
+    St --> C["Merchant config"]
+    D["Old receipt"] --> E["Image buffer"]
+
+    Live["Reachable → kept"]
+    Dead["Unreachable → reclaimed"]
+    B -.- Live
+    E -.- Dead

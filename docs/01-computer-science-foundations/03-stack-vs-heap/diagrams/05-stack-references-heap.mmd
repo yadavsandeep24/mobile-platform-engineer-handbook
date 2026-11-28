@@ -1,0 +1,19 @@
+%% Stack vs Heap — References from Stack to Heap
+%% Filename: 05-stack-references-heap.mmd
+%% Concept: Locals hold primitive values directly and references to heap objects
+
+flowchart TB
+    subgraph Frame["Frame: loadProfile()"]
+        direction TB
+        Age["age: Int = 17<br/>value stored directly"]
+        Ref["student: reference<br/>→ 0x7A10"]
+    end
+
+    subgraph Heap["Heap"]
+        direction TB
+        Obj["Student @ 0x7A10<br/>header · id · name ref"]
+        Str["String 'Rahul'"]
+    end
+
+    Ref --> Obj
+    Obj --> Str

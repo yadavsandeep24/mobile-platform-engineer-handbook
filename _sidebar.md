@@ -13,7 +13,11 @@
     - [Homework](/docs/01-computer-science-foundations/02-cpu-cache/homework.md)
     - [Revision Sheet](/docs/01-computer-science-foundations/02-cpu-cache/revision.md)
     - [Cheat Sheet](/docs/01-computer-science-foundations/02-cpu-cache/cheatsheet.md)
-  - <span class="soon">3. Stack vs Heap · coming soon</span>
+  - [3. Stack vs Heap](/docs/01-computer-science-foundations/03-stack-vs-heap/README.md)
+    - [Interview Questions](/docs/01-computer-science-foundations/03-stack-vs-heap/interview.md)
+    - [Homework](/docs/01-computer-science-foundations/03-stack-vs-heap/homework.md)
+    - [Revision Sheet](/docs/01-computer-science-foundations/03-stack-vs-heap/revision.md)
+    - [Cheat Sheet](/docs/01-computer-science-foundations/03-stack-vs-heap/cheatsheet.md)
   - <span class="soon">4. Big O · coming soon</span>
   - <span class="soon">5. Space Complexity · coming soon</span>
   - <span class="soon">6. References · coming soon</span>

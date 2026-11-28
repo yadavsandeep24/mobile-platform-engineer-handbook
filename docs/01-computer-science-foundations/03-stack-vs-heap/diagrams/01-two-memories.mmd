@@ -1,0 +1,22 @@
+%% Stack vs Heap — Two Kinds of Memory
+%% Filename: 01-two-memories.mmd
+%% Concept: The stack tracks function calls and their locals; the heap holds objects that outlive a single call
+
+flowchart TB
+    subgraph Stack["Stack — one per thread"]
+        direction TB
+        F2["frame: validate(card)<br/>locals · return address"]
+        F1["frame: checkout()<br/>locals · return address"]
+        F0["frame: main()"]
+        F2 --- F1 --- F0
+    end
+
+    subgraph Heap["Heap — shared by all threads"]
+        direction TB
+        P["Payment object"]
+        C["Card object"]
+    end
+
+    F1 -->|"reference"| P
+    F2 -->|"reference"| C
+    P --> C

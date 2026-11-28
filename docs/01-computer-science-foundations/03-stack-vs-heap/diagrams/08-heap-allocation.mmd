@@ -1,0 +1,10 @@
+%% Stack vs Heap — Fast Heap Allocation in Managed Runtimes
+%% Filename: 08-heap-allocation.mmd
+%% Concept: Managed runtimes give each thread a private buffer and allocate by bumping a pointer
+
+flowchart TB
+    New["new Payment()"] --> TLAB{"Room left in this thread's<br/>allocation buffer?"}
+    TLAB -->|"yes"| Bump["Bump the pointer<br/>a few instructions"]
+    TLAB -->|"no"| Refill["Get a new buffer<br/>from the shared heap"]
+    Refill --> Bump
+    Refill -.->|"heap getting full"| GC["Trigger garbage collection"]

@@ -1,0 +1,19 @@
+%% Stack vs Heap — Dart Isolates
+%% Filename: 14-dart-isolates.mmd
+%% Concept: Each isolate has its own stack and heap; isolates communicate by sending messages, not by sharing objects
+
+flowchart TB
+    subgraph Main["Main isolate · UI"]
+        direction TB
+        MS["Stack"]
+        MH["Heap"]
+    end
+
+    subgraph Worker["Worker isolate"]
+        direction TB
+        WS["Stack"]
+        WH["Heap"]
+    end
+
+    Main -->|"send message · data is copied"| Worker
+    Worker -->|"result · copied, or moved with Isolate.exit"| Main

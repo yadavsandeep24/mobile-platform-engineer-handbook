@@ -1,0 +1,15 @@
+%% Stack vs Heap — Recursion vs Explicit Stack
+%% Filename: 10-recursion-vs-iteration.mmd
+%% Concept: The same tree walk can use the call stack (bounded) or a heap-allocated stack (only limited by heap)
+
+flowchart TB
+    T["Walk a nested course tree"]
+
+    T --> Rec["Recursive walk"]
+    T --> Iter["Iterative walk"]
+
+    Rec --> RecM["One stack frame per level<br/>limited to ~1 MB of stack"]
+    Iter --> IterM["ArrayDeque on the heap<br/>one small entry per pending node"]
+
+    RecM --> RecR["Deep input can crash"]
+    IterM --> IterR["Depth limited only by heap<br/>still enforce a max depth"]

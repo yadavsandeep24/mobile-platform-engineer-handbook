@@ -1,0 +1,9 @@
+%% Stack vs Heap — Escaping Closures in Swift
+%% Filename: 12-swift-closure-boxing.mmd
+%% Concept: A captured variable that must outlive the function is moved into a heap box
+
+flowchart TB
+    F["func startTimer()<br/>var seconds = 0"] --> Q{"Captured by an<br/>escaping closure?"}
+    Q -->|"no"| Stack["seconds stays on the stack<br/>freed on return"]
+    Q -->|"yes"| Box["seconds moved to a heap box<br/>reference-counted"]
+    Box --> Closure["Closure keeps the box alive<br/>after startTimer returns"]

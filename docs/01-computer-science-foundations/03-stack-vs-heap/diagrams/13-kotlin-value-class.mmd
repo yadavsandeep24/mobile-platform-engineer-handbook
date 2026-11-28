@@ -1,0 +1,19 @@
+%% Stack vs Heap — Kotlin Value Classes
+%% Filename: 13-kotlin-value-class.mmd
+%% Concept: A value class gives a type name without a heap object in most uses
+
+flowchart TB
+    subgraph Data["data class Rupees(val paise: Long)"]
+        direction TB
+        D1["Every value is a heap object<br/>header + 8-byte Long"]
+    end
+
+    subgraph Value["@JvmInline value class Rupees(val paise: Long)"]
+        direction TB
+        V1["Compiled to a plain Long<br/>in a local or field"]
+        V2["Boxed only when used as a generic,<br/>nullable, or interface type"]
+        V1 --- V2
+    end
+
+    Data -.- DR["Allocation per value"]
+    Value -.- VR["Type safety, no allocation in the common case"]

@@ -1,0 +1,15 @@
+%% Stack vs Heap — Process Memory Layout
+%% Filename: 02-process-memory-layout.mmd
+%% Concept: A process's virtual address space holds code, globals, the heap, mapped files, and one stack per thread
+
+flowchart TB
+    Hi["High addresses"]
+    S1["Main thread stack<br/>grows downward ↓"]
+    S2["Other thread stacks<br/>one per thread"]
+    M["Memory-mapped files<br/>libraries · model weights"]
+    H["Heap<br/>objects · grows as needed"]
+    D["Data / BSS<br/>globals and statics"]
+    T["Code (text)<br/>machine instructions"]
+    Lo["Low addresses"]
+
+    Hi --- S1 --- S2 --- M --- H --- D --- T --- Lo

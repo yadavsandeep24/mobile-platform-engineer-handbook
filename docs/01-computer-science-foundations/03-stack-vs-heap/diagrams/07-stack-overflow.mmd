@@ -1,0 +1,10 @@
+%% Stack vs Heap — Stack Overflow
+%% Filename: 07-stack-overflow.mmd
+%% Concept: Every recursive call adds a frame; past the stack's fixed size the thread crashes
+
+flowchart TB
+    R0["render(module) depth 1"] --> R1["render(child) depth 2"]
+    R1 --> R2["render(child) depth 3"]
+    R2 --> Dots["… one frame per level …"]
+    Dots --> RN["depth × frame size<br/>exceeds the thread's stack"]
+    RN --> Crash["StackOverflowError · stack overflow crash<br/>RangeError in JavaScript"]
