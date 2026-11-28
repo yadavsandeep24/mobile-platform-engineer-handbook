@@ -1,0 +1,12 @@
+%% CPU Cache — Leaderboard Design Decision
+%% Filename: 16-leaderboard-decision.mmd
+%% Concept: Recomputing rankings over objects every frame vs over compact arrays, computed once
+
+flowchart TB
+    S["Live quiz leaderboard<br/>50,000 students · scores change"] --> D{"How to rank?"}
+
+    D -->|"Option A"| A["Sort List#lt;Student#gt;<br/>objects on every update"]
+    D -->|"Option B"| B["Scores in IntArray<br/>sort an index array off the main thread"]
+
+    A --> AR["Pointer chasing · GC churn<br/>dropped frames on low-end phones"]
+    B --> BR["Contiguous reads · few allocations<br/>UI shows the top 50"]

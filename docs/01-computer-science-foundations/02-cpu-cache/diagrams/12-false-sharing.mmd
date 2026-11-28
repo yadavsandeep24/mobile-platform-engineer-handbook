@@ -1,0 +1,16 @@
+%% CPU Cache — False Sharing
+%% Filename: 12-false-sharing.mmd
+%% Concept: Two threads write different variables that share one cache line, so the line bounces between cores
+
+flowchart TB
+    subgraph Line["One 64-byte cache line"]
+        direction LR
+        A["successCount"]
+        B["failureCount"]
+    end
+
+    T1["Core 1 · thread A<br/>increments successCount"] -->|"needs line exclusively"| Line
+    T2["Core 2 · thread B<br/>increments failureCount"] -->|"needs line exclusively"| Line
+
+    Line --> Bounce["Line ping-pongs between cores<br/>each write invalidates the other copy"]
+    Bounce --> Fix["Fix: separate lines<br/>padding · per-thread counters · LongAdder"]

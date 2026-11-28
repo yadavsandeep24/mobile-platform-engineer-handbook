@@ -1,0 +1,21 @@
+%% CPU Cache — IntArray vs List of Int
+%% Filename: 08-intarray-vs-boxed-list.mmd
+%% Concept: Primitive arrays store values side by side; boxed lists store references to scattered objects
+
+flowchart TB
+    subgraph Prim["IntArray — values inline"]
+        direction LR
+        P0["95"] --- P1["88"] --- P2["72"] --- P3["91"]
+    end
+
+    subgraph Boxed["List#lt;Int#gt; — references"]
+        direction LR
+        R0["ref"] --- R1["ref"] --- R2["ref"] --- R3["ref"]
+    end
+
+    R0 --> O0["Integer 95<br/>somewhere on heap"]
+    R1 --> O1["Integer 88<br/>somewhere else"]
+    R2 --> O2["Integer 72<br/>another line"]
+
+    Prim -.- G["16 values per cache line"]
+    O1 -.- B["one extra miss per element<br/>pointer chasing"]

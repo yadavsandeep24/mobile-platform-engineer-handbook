@@ -1,0 +1,12 @@
+%% CPU Cache — Hot/Cold Splitting
+%% Filename: 15-hot-cold-split.mmd
+%% Concept: Keep the fields a hot loop reads together and small; move rarely used fields elsewhere
+
+flowchart TB
+    Before["Transaction<br/>amount · currency · merchantId<br/>+ receipt HTML · device info · notes"]
+
+    Before -->|"split"| Hot["TxnHot — read every check<br/>amount · merchantId · riskScore"]
+    Before -->|"split"| Cold["TxnCold — read rarely<br/>receipt · device info · notes"]
+
+    Hot --> R["Fraud rule loop<br/>more transactions per cache line"]
+    Cold --> D["Loaded only for receipts<br/>and support screens"]

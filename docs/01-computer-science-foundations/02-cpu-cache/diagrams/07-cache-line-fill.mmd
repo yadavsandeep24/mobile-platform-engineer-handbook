@@ -1,0 +1,19 @@
+%% CPU Cache — Cache Line Fill
+%% Filename: 07-cache-line-fill.mmd
+%% Concept: One miss brings in 64 bytes, so the next 15 Int reads are hits
+
+flowchart TB
+    Miss["Read marks[0]<br/>miss — fetch line"]
+
+    subgraph Line["One 64-byte cache line = 16 Ints"]
+        direction LR
+        E0["[0]"]
+        E1["[1]"]
+        E2["[2]"]
+        Dots["…"]
+        E15["[15]"]
+    end
+
+    Miss --> Line
+    Line --> Hits["marks[1] … marks[15]<br/>15 hits, no RAM access"]
+    Hits --> Next["marks[16] → next line<br/>often prefetched already"]

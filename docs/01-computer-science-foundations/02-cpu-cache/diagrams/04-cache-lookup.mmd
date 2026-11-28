@@ -1,0 +1,24 @@
+%% CPU Cache — Cache Lookup
+%% Filename: 04-cache-lookup.mmd
+%% Concept: A load checks each cache level in turn and fills the line into the faster levels on the way back
+
+sequenceDiagram
+    participant CPU as CPU
+    participant L1 as L1
+    participant L2 as L2
+    participant Far as L3 / RAM
+
+    CPU->>L1: load A
+    alt L1 hit
+        L1-->>CPU: ~4 cycles
+    else L1 miss
+        L1->>L2: line?
+        alt L2 hit
+            L2-->>L1: line
+        else L2 miss
+            L2->>Far: line?
+            Far-->>L2: 64-byte line
+            L2-->>L1: line
+        end
+        L1-->>CPU: value
+    end

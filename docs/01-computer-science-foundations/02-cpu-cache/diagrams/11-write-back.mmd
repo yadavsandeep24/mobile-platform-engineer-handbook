@@ -1,0 +1,11 @@
+%% CPU Cache — Write-Back Cache
+%% Filename: 11-write-back.mmd
+%% Concept: Writes update the cache line and mark it dirty; RAM is updated only when the line is evicted
+
+flowchart TB
+    W["CPU writes score = 92"] --> InCache{"Line in L1?"}
+    InCache -->|"no"| Fetch["Fetch line first<br/>write-allocate"]
+    Fetch --> Update
+    InCache -->|"yes"| Update["Update line in cache<br/>mark dirty"]
+    Update --> Later["Later: line evicted"]
+    Later --> WB["Dirty line written back to RAM"]

@@ -1,0 +1,15 @@
+%% CPU Cache — Row-Major vs Column-Major Traversal
+%% Filename: 09-row-vs-column.mmd
+%% Concept: Same loop, same Big-O; walking along rows uses each cache line fully, walking down columns does not
+
+flowchart TB
+    Grid["Attendance grid<br/>Array#lt;IntArray#gt; · each row contiguous"]
+
+    Grid --> Row["Row by row<br/>grid[s][0], grid[s][1], …"]
+    Grid --> Col["Column by column<br/>grid[0][d], grid[1][d], …"]
+
+    Row --> RowR["Consecutive addresses<br/>~15 of 16 reads hit<br/>prefetcher helps"]
+    Col --> ColR["Each read in a different row<br/>new cache line almost every time"]
+
+    RowR --> Same["Both O(rows × days)"]
+    ColR --> Same

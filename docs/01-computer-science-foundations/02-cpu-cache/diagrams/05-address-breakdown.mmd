@@ -1,0 +1,18 @@
+%% CPU Cache — Address Breakdown
+%% Filename: 05-address-breakdown.mmd
+%% Concept: The cache splits an address into tag, set index, and byte offset
+
+flowchart TB
+    Addr["Physical address 0x7A10 = 31,248<br/>high bits → low bits"]
+
+    subgraph Split["32 KB · 8-way · 64-byte lines → 64 sets"]
+        direction LR
+        Tag["Tag<br/>address ÷ 4096<br/>= 7"]
+        Index["Set index<br/>6 bits<br/>= 40"]
+        Offset["Byte offset<br/>6 bits<br/>= 16"]
+    end
+
+    Addr --> Split
+    Tag -->|"compare with each way"| Set["Set 40 · 8 ways"]
+    Index -->|"which set to search"| Set
+    Offset -->|"which byte in the line"| Byte["Byte 16 of the line"]

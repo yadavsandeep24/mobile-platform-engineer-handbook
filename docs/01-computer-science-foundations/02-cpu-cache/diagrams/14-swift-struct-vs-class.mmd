@@ -1,0 +1,20 @@
+%% CPU Cache — Swift Structs vs Classes in Arrays
+%% Filename: 14-swift-struct-vs-class.mmd
+%% Concept: An array of structs stores values inline; an array of class instances stores references to heap objects
+
+flowchart TB
+    subgraph Structs["[Score] — struct"]
+        direction LR
+        S0["id · value"] --- S1["id · value"] --- S2["id · value"]
+    end
+
+    subgraph Classes["[ScoreObject] — class"]
+        direction LR
+        C0["ref"] --- C1["ref"] --- C2["ref"]
+    end
+
+    C0 --> H0["heap object<br/>header · refcount · id · value"]
+    C1 --> H1["heap object<br/>elsewhere"]
+
+    Structs -.- G["contiguous · prefetch-friendly"]
+    H1 -.- B["pointer chasing + ARC traffic"]

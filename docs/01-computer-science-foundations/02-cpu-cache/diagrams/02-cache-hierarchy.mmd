@@ -1,0 +1,12 @@
+%% CPU Cache — Cache Hierarchy
+%% Filename: 02-cache-hierarchy.mmd
+%% Concept: Each level is bigger and slower; the CPU checks the closest level first
+
+flowchart TB
+    Core["CPU core<br/>registers"]
+    L1["L1 cache · per core<br/>32–128 KB · ~4 cycles<br/>separate instruction and data"]
+    L2["L2 cache · per core or cluster<br/>256 KB–16 MB · ~12–20 cycles"]
+    L3["L3 / system-level cache · shared<br/>several MB · ~30–60 cycles<br/>shared with GPU and NPU on phones"]
+    RAM["RAM · LPDDR<br/>GBs · ~200–300 cycles"]
+
+    Core --> L1 -->|"miss"| L2 -->|"miss"| L3 -->|"miss"| RAM

@@ -1,0 +1,12 @@
+%% CPU Cache — The Memory Wall
+%% Filename: 01-memory-wall.mmd
+%% Concept: A RAM access costs hundreds of CPU cycles, so the CPU would mostly wait without a cache
+
+flowchart TB
+    CPU["CPU core at ~3 GHz<br/>one cycle ≈ 0.33 ns"]
+    RAM["RAM access ≈ 100 ns<br/>≈ 300 cycles of waiting"]
+    Cache["Cache hit ≈ 1–10 ns<br/>≈ 4–40 cycles"]
+
+    CPU -->|"without a cache"| RAM
+    CPU -->|"with a cache"| Cache
+    Cache -->|"only on a miss"| RAM

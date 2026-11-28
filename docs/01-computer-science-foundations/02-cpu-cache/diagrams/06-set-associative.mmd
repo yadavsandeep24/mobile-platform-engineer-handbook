@@ -1,0 +1,20 @@
+%% CPU Cache — Set-Associative Cache
+%% Filename: 06-set-associative.mmd
+%% Concept: An address can live in any way of exactly one set; a full set must evict a line
+
+flowchart TB
+    Req["Address → set 40, tag 7"]
+
+    subgraph Set40["Set 40 — 8 ways"]
+        direction LR
+        W0["way 0<br/>tag 3"]
+        W1["way 1<br/>tag 7 ✓"]
+        W2["way 2<br/>tag 12"]
+        W3["…"]
+        W7["way 7<br/>tag 9"]
+    end
+
+    Req --> Set40
+    Set40 --> Hit{"Tag found?"}
+    Hit -->|"yes"| H["Hit — read data"]
+    Hit -->|"no"| M["Miss — evict least<br/>recently used way, fetch line"]

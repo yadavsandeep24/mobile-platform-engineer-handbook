@@ -1,0 +1,18 @@
+%% CPU Cache — Array of Structures vs Structure of Arrays
+%% Filename: 10-aos-vs-soa.mmd
+%% Concept: When a loop reads one field, storing that field contiguously wastes no cache space
+
+flowchart TB
+    subgraph AoS["List#lt;Student#gt; — array of objects"]
+        direction LR
+        A0["id · name · photo<br/>attendance · grade"] --- A1["id · name · photo<br/>attendance · grade"]
+    end
+    AoS --> AoSR["Average attendance: loads whole objects<br/>most bytes unused"]
+
+    AoSR ~~~ SoA
+
+    subgraph SoA["Structure of arrays"]
+        direction LR
+        F1["attendance<br/>FloatArray"] --- F2["ids<br/>IntArray"] --- F3["names<br/>Array#lt;String#gt;"]
+    end
+    SoA --> SoAR["Average attendance: reads only attendance<br/>16 values per line"]

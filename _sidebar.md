@@ -8,7 +8,11 @@
     - [Homework](/docs/01-computer-science-foundations/01-memory-fundamentals/homework.md)
     - [Revision Sheet](/docs/01-computer-science-foundations/01-memory-fundamentals/revision.md)
     - [Cheat Sheet](/docs/01-computer-science-foundations/01-memory-fundamentals/cheatsheet.md)
-  - <span class="soon">2. CPU Cache · coming soon</span>
+  - [2. CPU Cache](/docs/01-computer-science-foundations/02-cpu-cache/README.md)
+    - [Interview Questions](/docs/01-computer-science-foundations/02-cpu-cache/interview.md)
+    - [Homework](/docs/01-computer-science-foundations/02-cpu-cache/homework.md)
+    - [Revision Sheet](/docs/01-computer-science-foundations/02-cpu-cache/revision.md)
+    - [Cheat Sheet](/docs/01-computer-science-foundations/02-cpu-cache/cheatsheet.md)
   - <span class="soon">3. Stack vs Heap · coming soon</span>
   - <span class="soon">4. Big O · coming soon</span>
   - <span class="soon">5. Space Complexity · coming soon</span>

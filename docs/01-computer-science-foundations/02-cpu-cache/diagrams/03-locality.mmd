@@ -1,0 +1,19 @@
+%% CPU Cache — Locality of Reference
+%% Filename: 03-locality.mmd
+%% Concept: Caches work because programs reuse recent data and touch nearby data
+
+flowchart TB
+    subgraph Temporal["Temporal locality"]
+        direction TB
+        T1["Used it recently"] --> T2["Likely to use it again soon"]
+        T2 --> T3["e.g. loop counter,<br/>current student, config"]
+    end
+
+    subgraph Spatial["Spatial locality"]
+        direction TB
+        S1["Used this address"] --> S2["Likely to use the next one"]
+        S2 --> S3["e.g. next array element,<br/>next field of an object"]
+    end
+
+    Temporal --> Keep["Cache keeps recent lines"]
+    Spatial --> Line["Cache loads whole 64-byte lines"]

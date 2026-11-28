@@ -1,0 +1,21 @@
+%% CPU Cache — Caches in a Phone SoC
+%% Filename: 13-mobile-soc-caches.mmd
+%% Concept: Big and little cores have different cache sizes; a system-level cache is shared with the GPU and NPU
+
+flowchart TB
+    subgraph CPU["CPU clusters"]
+        direction LR
+        Big["Performance cores<br/>large L1 + L2"]
+        Little["Efficiency cores<br/>small L1 + L2"]
+    end
+
+    L3["Shared L3 / cluster cache"]
+    SLC["System-level cache<br/>shared with GPU, NPU, display"]
+    RAM["LPDDR RAM"]
+
+    Big --> L3
+    Little --> L3
+    L3 --> SLC
+    GPU["GPU"] --> SLC
+    NPU["NPU"] --> SLC
+    SLC --> RAM
