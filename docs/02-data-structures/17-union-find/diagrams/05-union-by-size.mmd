@@ -1,0 +1,8 @@
+%% Union-Find — Union by Size
+%% Filename: 05-union-by-size.mmd
+%% Concept: Attaching the smaller tree under the larger keeps trees shallow: height stays O(log n).
+flowchart TB
+    A["tree A · size 4"] --> U{"union"}
+    B["tree B · size 2"] --> U
+    U --> R["B's root under A's root<br/>size 6"]
+    R --> H["a node's depth grows only when<br/>its tree at least doubles"]

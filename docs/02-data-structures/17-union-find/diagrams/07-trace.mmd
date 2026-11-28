@@ -1,0 +1,11 @@
+%% Union-Find — Union Trace
+%% Filename: 07-trace.mmd
+%% Concept: Seven link events over eight accounts with union by size and path compression.
+flowchart TB
+    T1["union 0,1 → 1 under 0"] --> T2["union 2,3 → 3 under 2"]
+    T2 --> T3["union 1,3 → roots 0, 2 · 2 under 0 · size 4"]
+    T3 --> T4["union 4,5 → 5 under 4"]
+    T4 --> T5["union 3,0 → same root · redundant link"]
+    T5 --> T6["union 6,7 → 7 under 6"]
+    T6 --> T7["union 5,7 → 6 under 4 · size 4"]
+    T7 --> R["two groups: {0,1,2,3} · {4,5,6,7}"]

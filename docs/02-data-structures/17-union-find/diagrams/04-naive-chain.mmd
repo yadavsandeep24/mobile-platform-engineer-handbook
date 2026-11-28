@@ -1,0 +1,9 @@
+%% Union-Find — Naive Union
+%% Filename: 04-naive-chain.mmd
+%% Concept: Always attaching one root under the other can build a tall chain, making find O(n).
+flowchart TB
+    a["1"] --> b["2"]
+    b --> c["3"]
+    c --> d["4"]
+    d --> e["5 · root"]
+    e ~~~ N["find(1) walks n − 1 links"]

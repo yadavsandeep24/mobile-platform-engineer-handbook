@@ -1,0 +1,14 @@
+%% Union-Find — Incremental Connectivity Decision
+%% Filename: 13-incremental-decision.mmd
+%% Concept: Comparing re-running BFS per link event with maintaining union-find incrementally.
+flowchart TB
+    Start["millions of link events<br/>risk check per payment"] --> A
+    Start --> B
+    subgraph A["Option A — BFS per check"]
+        A1["traverse the component<br/>every time"] --> A2["O(V + E) per check"]
+    end
+    subgraph B["Option B — union-find"]
+        B1["union per link<br/>find per check"] --> B2["≈ O(1) each"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

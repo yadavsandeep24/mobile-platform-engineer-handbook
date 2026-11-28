@@ -1,0 +1,7 @@
+%% Union-Find — Near-Constant Time
+%% Filename: 08-complexity.mmd
+%% Concept: With both optimizations, each operation costs inverse Ackermann time, at most 4 for any realistic n.
+flowchart TB
+    N["no optimization · O(n)"] --> S["union by size · O(log n)"]
+    S --> P["+ path compression"]
+    P --> A["O(α(n)) amortized<br/>α(n) ≤ 4 for n below 10^80"]

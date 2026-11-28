@@ -1,0 +1,7 @@
+%% Union-Find — Clustering Near-Duplicates
+%% Filename: 12-near-duplicates.mmd
+%% Concept: Pairs judged similar are unioned, so transitive matches end up in one cluster.
+flowchart TB
+    P["similar pairs from<br/>embedding search"] --> U["union each pair"]
+    U --> C["clusters = sets"]
+    C --> K["keep one representative<br/>per cluster"]

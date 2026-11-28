@@ -1,0 +1,17 @@
+%% Union-Find — Forest of Trees
+%% Filename: 03-forest.mmd
+%% Concept: Each set is a tree of parent pointers; the root represents the set.
+flowchart TB
+    subgraph S1["set rooted at 0"]
+        r0["0 · root"]
+        n1["1"] --> r0
+        n2["2"] --> r0
+        n3["3"] --> n2
+    end
+    subgraph S2["set rooted at 4"]
+        r4["4 · root"]
+        n5["5"] --> r4
+        n6["6"] --> r4
+        n7["7"] --> n6
+    end
+    S1 ~~~ S2

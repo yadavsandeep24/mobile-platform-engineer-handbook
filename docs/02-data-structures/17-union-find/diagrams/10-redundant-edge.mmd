@@ -1,0 +1,7 @@
+%% Union-Find — Redundant Link
+%% Filename: 10-redundant-edge.mmd
+%% Concept: An edge whose endpoints are already in the same set closes a cycle in an undirected graph.
+flowchart TB
+    L["new link 3–0"] --> F{"find(3) == find(0)?"}
+    F -->|"yes"| C["cycle · link adds<br/>no new connectivity"]
+    F -->|"no"| M["union · groups merge"]

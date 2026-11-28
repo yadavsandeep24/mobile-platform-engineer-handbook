@@ -1,0 +1,8 @@
+%% Union-Find — Merging Duplicate Contacts
+%% Filename: 11-contact-merge.mmd
+%% Concept: Contacts sharing a phone number or email are unioned into one person.
+flowchart TB
+    c1["contact 1<br/>ravi@x.com"] ---|"email"| c2["contact 2<br/>ravi@x.com · +91 98…"]
+    c2 ---|"phone"| c3["contact 3<br/>+91 98…"]
+    c4["contact 4<br/>meera@y.com"]
+    c3 ~~~ R["people: {1, 2, 3} · {4}"]

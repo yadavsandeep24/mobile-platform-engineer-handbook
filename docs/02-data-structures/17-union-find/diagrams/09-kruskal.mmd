@@ -1,0 +1,11 @@
+%% Union-Find — Kruskal's Algorithm
+%% Filename: 09-kruskal.mmd
+%% Concept: Kruskal adds the cheapest edges first and uses union-find to skip edges that would form a cycle.
+flowchart TB
+    S["sort edges by weight"] --> E1["A–C 1 · take"]
+    E1 --> E2["B–D 1 · take"]
+    E2 --> E3["B–C 2 · take"]
+    E3 --> E4["D–E 3 · take"]
+    E4 --> E5["A–B 4 · same set · skip"]
+    E5 --> E6["C–D 5 · same set · skip"]
+    E6 --> T["spanning tree cost 7"]

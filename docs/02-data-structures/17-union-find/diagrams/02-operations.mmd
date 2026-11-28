@@ -1,0 +1,7 @@
+%% Union-Find — Operations
+%% Filename: 02-operations.mmd
+%% Concept: Union-find supports two operations: find a set's representative and union two sets.
+flowchart TB
+    F["find(x)"] --> R["representative (root)<br/>of x's set"]
+    U["union(a, b)"] --> M["merge the two sets"]
+    C["connected(a, b)"] --> Eq["find(a) == find(b)"]

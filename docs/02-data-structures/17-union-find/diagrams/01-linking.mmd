@@ -1,0 +1,9 @@
+%% Union-Find — Linking Accounts
+%% Filename: 01-linking.mmd
+%% Concept: As link events arrive, accounts merge into groups; the question is always which group an account is in.
+flowchart TB
+    E1["link 0–1 · same device"] --> G
+    E2["link 2–3 · same card"] --> G
+    E3["link 1–3 · same phone"] --> G
+    G["groups so far<br/>{0, 1, 2, 3}"] --> Q{"are 0 and 2<br/>connected?"}
+    Q --> Y["yes · same group"]
