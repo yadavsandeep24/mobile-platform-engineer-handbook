@@ -25,6 +25,12 @@ WORDS = {
     "db": "DB", "ai-tutor": "AI Tutor",
 }
 
+# Reading order for volumes whose chapter folders aren't numbered.
+# Folders not listed here follow, alphabetically.
+CHAPTER_ORDER = {
+    "09-interview": ["coding", "mobile-platform", "system-design", "sdk-design", "behavioral", "staff-engineer"],
+}
+
 COMPANIONS = [
     ("interview.md", "Interview Questions"),
     ("homework.md", "Homework"),
@@ -60,7 +66,11 @@ def build() -> str:
     lines += ["- [Introduction](/README.md)", ""]
     for vol_no, volume in enumerate(sorted(p for p in DOCS.iterdir() if p.is_dir()), start=1):
         lines.append(f"- **Volume {vol_no} · {title_from_slug(volume.name)}**")
-        chapters = sorted(p for p in volume.iterdir() if p.is_dir() and p.name not in {"diagrams", "images"})
+        order = CHAPTER_ORDER.get(volume.name, [])
+        chapters = sorted(
+            (p for p in volume.iterdir() if p.is_dir() and p.name not in {"diagrams", "images"}),
+            key=lambda p: (order.index(p.name) if p.name in order else len(order), p.name),
+        )
         for ch_no, chapter in enumerate(chapters, start=1):
             readme = chapter / "README.md"
             rel = "/" + readme.relative_to(ROOT).as_posix()
