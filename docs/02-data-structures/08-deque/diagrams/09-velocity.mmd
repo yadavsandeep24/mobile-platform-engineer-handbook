@@ -1,0 +1,9 @@
+%% Deque — Velocity Check
+%% Filename: 09-velocity.mmd
+%% Concept: A deque of timestamps counts transactions in the last 60 seconds: expire from the front, add at the back.
+flowchart TB
+    Tx["new payment at t"] --> E["removeFirst while<br/>front ≤ t − 60 s"]
+    E --> A["addLast t"]
+    A --> C{"size > 5?"}
+    C -->|"yes"| Flag["step-up check"]
+    C -->|"no"| OK["allow"]

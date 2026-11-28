@@ -1,0 +1,12 @@
+%% Deque — Deque Operations
+%% Filename: 02-operations.mmd
+%% Concept: A deque allows insertion and removal at both the front and the back.
+flowchart TB
+    AF["addFirst"] --> F
+    subgraph Deque["Deque"]
+        direction LR
+        F["front"] ~~~ X["B"] ~~~ Y["C"] ~~~ B["back"]
+    end
+    AL["addLast"] --> B
+    F --> RF["removeFirst"]
+    B --> RL["removeLast"]

@@ -1,0 +1,10 @@
+%% Deque — Doubly Linked Deque
+%% Filename: 05-linked-deque.mmd
+%% Concept: A doubly linked list with head and tail gives O(1) at both ends without resizing.
+flowchart TB
+    H["head"] --> A["A"]
+    A <--> B["B"]
+    B <--> C["C"]
+    T["tail"] --> C
+    A -.-> R1["removeFirst:<br/>head = A.next"]
+    C -.-> R2["removeLast:<br/>tail = C.prev"]

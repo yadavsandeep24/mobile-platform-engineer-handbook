@@ -1,0 +1,10 @@
+%% Deque — Work Stealing
+%% Filename: 08-work-stealing.mmd
+%% Concept: Each worker uses its own deque as a stack; idle workers steal the oldest task from the other end.
+flowchart TB
+    subgraph W1["Worker 1 deque"]
+        direction LR
+        Old["oldest task"] ~~~ Mid["…"] ~~~ Top["newest task"]
+    end
+    Top -->|"push / pop<br/>own end"| Owner["Worker 1"]
+    Old -->|"steal<br/>other end"| Thief["idle Worker 2"]

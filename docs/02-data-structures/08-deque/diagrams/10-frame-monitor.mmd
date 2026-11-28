@@ -1,0 +1,9 @@
+%% Deque — Frame Time Monitor
+%% Filename: 10-frame-monitor.mmd
+%% Concept: A fixed window of recent frame durations with a running sum gives a cheap moving average.
+flowchart TB
+    F["frame took d ms"] --> Add["addLast d · sum += d"]
+    Add --> Cap{"size > 120?"}
+    Cap -->|"yes"| Rem["sum −= removeFirst"]
+    Cap -->|"no"| Avg
+    Rem --> Avg["average = sum / size"]

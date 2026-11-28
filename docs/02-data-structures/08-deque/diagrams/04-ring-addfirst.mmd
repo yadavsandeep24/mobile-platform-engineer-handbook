@@ -1,0 +1,6 @@
+%% Deque — Ring Buffer addFirst
+%% Filename: 04-ring-addfirst.mmd
+%% Concept: addFirst moves head backwards with wrap-around, so prepending is O(1).
+flowchart TB
+    S1["[A, B, ·, ·]<br/>head 0 · size 2"] -->|"addFirst Z<br/>head = (0 − 1 + 4) % 4 = 3"| S2["[A, B, ·, Z]<br/>head 3 · size 3"]
+    S2 --> O["order from head:<br/>Z, A, B"]

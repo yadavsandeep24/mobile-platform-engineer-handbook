@@ -1,0 +1,11 @@
+%% Deque — Conversation Context Window
+%% Filename: 11-context-window.mmd
+%% Concept: An AI chat keeps recent messages in a deque, trimming the oldest from the front to fit a token budget.
+flowchart TB
+    Sys["system prompt<br/>pinned"] ~~~ D
+    subgraph D["Message deque"]
+        direction LR
+        M1["oldest turn"] ~~~ M2["…"] ~~~ M3["newest turn"]
+    end
+    New["new message"] -->|"addLast"| M3
+    M1 -->|"removeFirst while<br/>tokens > budget"| Trim["dropped or<br/>summarized"]

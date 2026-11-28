@@ -1,0 +1,11 @@
+%% Deque — Bounded History
+%% Filename: 01-bounded-history.mmd
+%% Concept: A capped history adds at one end and drops the oldest from the other, so it needs both ends.
+flowchart TB
+    New["new edit"] -->|"addLast"| D
+    subgraph D["Undo history · cap 100"]
+        direction LR
+        O["oldest"] ~~~ M["…"] ~~~ L["newest"]
+    end
+    D -->|"removeLast<br/>undo"| U["undo"]
+    D -->|"removeFirst<br/>when over cap"| Drop["drop oldest"]

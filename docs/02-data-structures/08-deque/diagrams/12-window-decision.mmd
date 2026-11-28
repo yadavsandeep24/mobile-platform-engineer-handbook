@@ -1,0 +1,14 @@
+%% Deque — Window Maximum Decision
+%% Filename: 12-window-decision.mmd
+%% Concept: Comparing rescanning the window with a monotonic deque for a rolling maximum.
+flowchart TB
+    Start["Max amount in the<br/>last 1,000 payments"] --> A
+    Start --> B
+    subgraph A["Option A — rescan"]
+        A1["scan 1,000 values<br/>per payment"] --> A2["O(k) per update"]
+    end
+    subgraph B["Option B — monotonic deque"]
+        B1["pop smaller values,<br/>expire front"] --> B2["O(1) amortized"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

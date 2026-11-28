@@ -1,0 +1,8 @@
+%% Deque — Sliding Window Maximum
+%% Filename: 06-sliding-window-max.mmd
+%% Concept: A monotonic deque keeps candidate indexes in decreasing value order; the front is the window maximum.
+flowchart TB
+    In["new value at index i"] --> P1["pop back while<br/>back value ≤ new value"]
+    P1 --> P2["push i at back"]
+    P2 --> P3["pop front if it left<br/>the window: front ≤ i − k"]
+    P3 --> Out["window max =<br/>value at front"]
