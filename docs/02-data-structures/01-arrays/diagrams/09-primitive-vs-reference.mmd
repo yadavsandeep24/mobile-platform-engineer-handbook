@@ -1,0 +1,16 @@
+%% Arrays — Arrays of Values vs Arrays of References
+%% Filename: 09-primitive-vs-reference.mmd
+%% Concept: An array always holds same-size slots; for objects, each slot is a reference
+
+flowchart TB
+    subgraph Prim["IntArray · values in the slots"]
+        direction LR
+        P0["72"] --- P1["88"] --- P2["95"]
+    end
+    subgraph Refs["Array#lt;Student#gt; · references in the slots"]
+        direction LR
+        F0["ref"] --- F1["ref"] --- F2["ref"]
+    end
+    F0 --> S0["Student object"]
+    F1 --> S1["Student object"]
+    Prim ~~~ Refs

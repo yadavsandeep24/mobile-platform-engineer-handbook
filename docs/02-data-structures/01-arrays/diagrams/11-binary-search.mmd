@@ -1,0 +1,9 @@
+%% Arrays — Binary Search on a Sorted Array
+%% Filename: 11-binary-search.mmd
+%% Concept: Random access lets binary search jump straight to the middle
+
+flowchart TB
+    S["Sorted: 11 · 23 · 35 · 47 · 58 · 62 · 74 · 89<br/>find 62"]
+    S --> M1["mid = index 3 → 47 < 62<br/>search right half"]
+    M1 --> M2["mid = index 5 → 62 found"]
+    M2 --> C["~log₂ n steps · needs O(1) access to any index"]

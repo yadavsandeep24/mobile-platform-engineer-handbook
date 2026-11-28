@@ -1,0 +1,10 @@
+%% Arrays — Answers by Question Number
+%% Filename: 01-quiz-answers-by-index.mmd
+%% Concept: When items are numbered, an array finds any one of them in one step
+
+flowchart TB
+    Q["Student jumps to question 37"]
+    Q --> A["Array: answers[36]<br/>one address calculation"]
+    Q --> L["List of answer objects<br/>search until questionNo == 37"]
+    A --> AR["O(1)"]
+    L --> LR["O(n)"]

@@ -1,0 +1,12 @@
+%% Arrays — What an Array Is
+%% Filename: 02-array-definition.mmd
+%% Concept: Fixed size, same-type elements, stored side by side, numbered from 0
+
+flowchart TB
+    subgraph Arr["marks: IntArray(5)"]
+        direction LR
+        E0["[0]<br/>72"] --- E1["[1]<br/>88"] --- E2["[2]<br/>95"] --- E3["[3]<br/>61"] --- E4["[4]<br/>79"]
+    end
+    Arr --> P1["Fixed size · 5 slots"]
+    Arr --> P2["Same type · 4 bytes each"]
+    Arr --> P3["Contiguous · no gaps"]

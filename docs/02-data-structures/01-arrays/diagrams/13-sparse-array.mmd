@@ -1,0 +1,9 @@
+%% Arrays — Sparse Data
+%% Filename: 13-sparse-array.mmd
+%% Concept: When few indexes are used, store only the used ones in two parallel sorted arrays
+
+flowchart TB
+    Need["Seat numbers 0–100,000<br/>only 6 have notes"]
+    Need --> Dense["Dense array of 100,001 slots<br/>almost all empty"]
+    Need --> Sparse["SparseArray<br/>keys: 12 · 480 · 9,100 · …<br/>values: n1 · n2 · n3 · …"]
+    Sparse --> C["Lookup: binary search the keys · O(log n)<br/>memory ∝ entries used"]

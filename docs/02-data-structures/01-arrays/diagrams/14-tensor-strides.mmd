@@ -1,0 +1,9 @@
+%% Arrays — Tensors Are Arrays with Strides
+%% Filename: 14-tensor-strides.mmd
+%% Concept: A multi-dimensional tensor is a flat array plus a shape and strides
+
+flowchart TB
+    T["Tensor shape [2, 3, 4]<br/>24 floats in one flat buffer"]
+    T --> St["Strides [12, 4, 1]"]
+    St --> I["element [1, 2, 3] → 1×12 + 2×4 + 3×1 = 23"]
+    I --> R["Reshape to [6, 4] → same buffer, new shape<br/>no copy when contiguous"]

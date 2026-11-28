@@ -1,0 +1,9 @@
+%% Arrays — Address Calculation
+%% Filename: 03-address-calculation.mmd
+%% Concept: The address of any element is computed, never searched for
+
+flowchart TB
+    Req["marks[3]"] --> F["address = base + index × elementSize"]
+    F --> N["= 0x1000 + 3 × 4 = 0x100C"]
+    N --> Load["One memory read"]
+    F -.- Zero["Index 0 → offset 0<br/>that's why arrays start at 0"]

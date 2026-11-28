@@ -1,0 +1,11 @@
+%% Arrays — Deleting from the Middle
+%% Filename: 06-delete-shift.mmd
+%% Concept: Deleting at index i moves every later element one slot left to close the gap
+
+flowchart TB
+    B["Before: 10 · 20 · 25 · 30 · 40 · 50"]
+    B --> D["Remove slot 1 (20)"]
+    D --> S["Shift 25, 30, 40, 50 one slot left"]
+    S --> A["After: 10 · 25 · 30 · 40 · 50 · _"]
+    A -.- C["Cost: n − i − 1 moves · O(n)"]
+    A -.- F["If order doesn't matter: move the last<br/>element into the gap · O(1)"]

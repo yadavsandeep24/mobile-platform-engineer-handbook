@@ -1,0 +1,13 @@
+%% Arrays — Flattened 2D Array (Row-Major)
+%% Filename: 07-row-major.mmd
+%% Concept: A grid can live in one contiguous array; each row follows the previous one
+
+flowchart TB
+    subgraph Grid["Timetable 3 days × 4 periods"]
+        direction TB
+        R0["day 0: P0 P1 P2 P3"]
+        R1["day 1: P0 P1 P2 P3"]
+        R2["day 2: P0 P1 P2 P3"]
+    end
+    Grid --> Flat["One IntArray(12)<br/>day0 · day1 · day2 back to back"]
+    Flat --> Idx["index = day × 4 + period<br/>day 2, period 1 → 9"]

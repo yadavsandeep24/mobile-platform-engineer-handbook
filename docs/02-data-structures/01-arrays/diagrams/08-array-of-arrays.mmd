@@ -1,0 +1,10 @@
+%% Arrays — Array of Arrays
+%% Filename: 08-array-of-arrays.mmd
+%% Concept: Array<IntArray> is an array of references; each row is a separate array
+
+flowchart TB
+    Outer["grid: Array#lt;IntArray#gt;<br/>3 references"]
+    Outer --> R0["row 0: IntArray(4)"]
+    Outer --> R1["row 1: IntArray(4)"]
+    Outer --> R2["row 2: IntArray(2)<br/>rows can differ · 'jagged'"]
+    R2 -.- N["Rows are separate objects<br/>not guaranteed to be adjacent in memory"]

@@ -1,0 +1,9 @@
+%% Arrays — Prefix Sums
+%% Filename: 10-prefix-sum.mmd
+%% Concept: Precompute running totals once; then any range total is one subtraction
+
+flowchart TB
+    A["present: 1 · 0 · 1 · 1 · 0 · 1 · 1"]
+    A --> P["prefix: 0 · 1 · 1 · 2 · 3 · 3 · 4 · 5<br/>prefix[i] = total of the first i days"]
+    P --> Q["Days 2..5 present = prefix[6] − prefix[2]<br/>= 4 − 1 = 3"]
+    Q --> C["Build O(n) once · each query O(1)"]

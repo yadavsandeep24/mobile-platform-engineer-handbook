@@ -1,0 +1,12 @@
+%% Arrays — Ring Buffer
+%% Filename: 12-ring-buffer.mmd
+%% Concept: A fixed array reused in a circle keeps the last N items with O(1) work and no shifting
+
+flowchart TB
+    subgraph Ring["capacity 5"]
+        direction LR
+        R0["[0] 900"] --- R1["[1] 120"] --- R2["[2] 450"] --- R3["[3] 300"] --- R4["[4] 780"]
+    end
+    New["new amount 999"] --> W["write at next = count % 5<br/>overwrites the oldest"]
+    W --> Ring
+    Ring -.- C["Always the last 5 · O(1) per add · fixed memory"]

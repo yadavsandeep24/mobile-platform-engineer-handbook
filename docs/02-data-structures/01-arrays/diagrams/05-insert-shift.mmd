@@ -1,0 +1,12 @@
+%% Arrays — Inserting in the Middle
+%% Filename: 05-insert-shift.mmd
+%% Concept: Inserting at index i moves every element after it one slot right
+
+flowchart TB
+    B["Before: 10 · 20 · 30 · 40 · 50 · _ · _ · _"]
+    B --> S1["Shift 50 → slot 5"]
+    S1 --> S2["Shift 40 → slot 4"]
+    S2 --> S3["Shift 30 → slot 3"]
+    S3 --> W["Write 25 into slot 2"]
+    W --> A["After: 10 · 20 · 25 · 30 · 40 · 50 · _ · _"]
+    A -.- C["Cost: n − i moves · O(n)"]

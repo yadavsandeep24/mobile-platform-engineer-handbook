@@ -1,0 +1,10 @@
+%% Arrays — Range Query Design Decision
+%% Filename: 15-range-query-decision.mmd
+%% Concept: Many range queries over fixed data favor a one-time prefix-sum build
+
+flowchart TB
+    S["Attendance dashboard<br/>thousands of 'days present between X and Y' queries"] --> D{"How to answer?"}
+    D -->|"Option A"| A["Loop over the range per query<br/>O(range) each"]
+    D -->|"Option B"| B["Build prefix sums once O(n)<br/>answer each query O(1)"]
+    A --> AR["Fine for a few queries<br/>slow for many or long ranges"]
+    B --> BR["Extra n+1 ints of memory<br/>rebuild when data changes"]

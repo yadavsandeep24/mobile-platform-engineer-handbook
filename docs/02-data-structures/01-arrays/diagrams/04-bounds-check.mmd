@@ -1,0 +1,9 @@
+%% Arrays — Bounds Checking
+%% Filename: 04-bounds-check.mmd
+%% Concept: Safe languages check every index against the length before reading
+
+flowchart TB
+    Req["marks[i]"] --> C{"0 ≤ i < length?"}
+    C -->|"yes"| Read["Read base + i × size"]
+    C -->|"no"| Err["Error instead of reading<br/>someone else's memory"]
+    Err --> K["Kotlin: ArrayIndexOutOfBoundsException<br/>Swift: trap · Dart: RangeError<br/>JavaScript: undefined"]

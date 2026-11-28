@@ -40,7 +40,11 @@
     - [Cheat Sheet](/docs/01-computer-science-foundations/07-concurrency-basics/cheatsheet.md)
 
 - **Volume 2 · Data Structures**
-  - <span class="soon">1. Arrays · coming soon</span>
+  - [1. Arrays](/docs/02-data-structures/01-arrays/README.md)
+    - [Interview Questions](/docs/02-data-structures/01-arrays/interview.md)
+    - [Homework](/docs/02-data-structures/01-arrays/homework.md)
+    - [Revision Sheet](/docs/02-data-structures/01-arrays/revision.md)
+    - [Cheat Sheet](/docs/02-data-structures/01-arrays/cheatsheet.md)
   - <span class="soon">2. Dynamic Arrays · coming soon</span>
   - <span class="soon">3. Linked List · coming soon</span>
   - <span class="soon">4. Doubly Linked List · coming soon</span>
