@@ -1,0 +1,14 @@
+%% TreeSet — Near-Duplicate Decision
+%% Filename: 12-dedupe-decision.mmd
+%% Concept: Comparing a recent-payments list scan with per-key sorted timestamp sets when payments sync out of order.
+flowchart TB
+    Start["Detect same payee + amount<br/>within 2 min · offline sync<br/>arrives out of order"] --> A
+    Start --> B
+    subgraph A["Option A — scan recent list"]
+        A1["check every recent payment"] --> A2["O(n) per payment"]
+    end
+    subgraph B["Option B — sorted set per key"]
+        B1["floor and ceiling<br/>on timestamps"] --> B2["O(log n)<br/>order-independent"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

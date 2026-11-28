@@ -1,0 +1,10 @@
+%% TreeSet — Keeping the Top k
+%% Filename: 10-top-k.mmd
+%% Concept: A sorted set of candidates drops its smallest element whenever it grows past k.
+flowchart TB
+    C["new candidate · score 0.82"] --> A["add to sorted set"]
+    A --> S{"size > k?"}
+    S -->|"yes"| D["pollFirst · drop lowest"]
+    S -->|"no"| K["keep"]
+    D --> K
+    K --> T["best = last()"]

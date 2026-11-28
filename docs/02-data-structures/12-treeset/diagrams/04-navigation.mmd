@@ -1,0 +1,8 @@
+%% TreeSet — Navigation Operations
+%% Filename: 04-navigation.mmd
+%% Concept: A sorted set answers neighbor, extreme, and range questions in O(log n).
+flowchart TB
+    S["set: 10 · 20 · 30 · 40 · 50"] --> A["first 10 · last 50"]
+    S --> B["floor 35 → 30<br/>ceiling 35 → 40"]
+    S --> C["headSet 30 → 10, 20<br/>tailSet 30 → 30, 40, 50"]
+    S --> D["pollFirst → removes 10"]

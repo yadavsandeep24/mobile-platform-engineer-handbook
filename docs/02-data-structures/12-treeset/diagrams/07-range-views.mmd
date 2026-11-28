@@ -1,0 +1,7 @@
+%% TreeSet — Range Views
+%% Filename: 07-range-views.mmd
+%% Concept: subSet returns a live view of elements in a range without copying.
+flowchart TB
+    S["exam dates set"] --> V["subSet(1 Mar, 31 Mar)"]
+    V --> W["live view<br/>no copy"]
+    W --> U["adding 15 Mar to the set<br/>appears in the view"]

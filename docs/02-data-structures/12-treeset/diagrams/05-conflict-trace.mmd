@@ -1,0 +1,11 @@
+%% TreeSet — Conflict Check Trace
+%% Filename: 05-conflict-trace.mmd
+%% Concept: Checking two new bookings against existing bookings sorted by start time.
+flowchart TB
+    E["existing: 9:00–10:00 · 11:00–12:00 · 14:00–15:00"] --> N1
+    N1["try 10:30–11:30"] --> N1F["floor 9:00–10:00 ends 10:00 ✓"]
+    N1F --> N1C["ceiling 11:00–12:00 starts before 11:30 ✗"]
+    N1C --> R1["reject"]
+    E --> N2["try 10:00–11:00"]
+    N2 --> N2C["floor ends 10:00 ✓ · ceiling starts 11:00 ✓"]
+    N2C --> R2["book"]

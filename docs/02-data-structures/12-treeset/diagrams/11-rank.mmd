@@ -1,0 +1,8 @@
+%% TreeSet — Rank Queries
+%% Filename: 11-rank.mmd
+%% Concept: A standard TreeSet can't return an element's rank quickly; an order-statistic tree stores subtree sizes.
+flowchart TB
+    Q["rank of score 870?"] --> TS["TreeSet<br/>headSet(870).size"]
+    TS --> Slow["O(k) count"]
+    Q --> OS["order-statistic tree<br/>subtree sizes in nodes"]
+    OS --> Fast["O(log n)"]

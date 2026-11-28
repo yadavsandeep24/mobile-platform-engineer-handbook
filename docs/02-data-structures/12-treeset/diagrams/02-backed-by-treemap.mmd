@@ -1,0 +1,7 @@
+%% TreeSet — TreeSet Backed by TreeMap
+%% Filename: 02-backed-by-treemap.mmd
+%% Concept: Java's TreeSet stores elements as keys of a TreeMap with a shared dummy value.
+flowchart TB
+    S["TreeSet.add(x)"] --> M["treeMap.put(x, PRESENT)"]
+    M --> T["red-black tree<br/>ordered by comparator"]
+    T --> O["iteration in sorted order"]

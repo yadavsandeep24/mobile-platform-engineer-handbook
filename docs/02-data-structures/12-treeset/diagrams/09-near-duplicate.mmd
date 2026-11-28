@@ -1,0 +1,9 @@
+%% TreeSet — Near-Duplicate Payment
+%% Filename: 09-near-duplicate.mmd
+%% Concept: Timestamps per payee and amount let a floor and ceiling check find a payment within two minutes.
+flowchart TB
+    P["₹500 to Ravi at 10:03:20"] --> K["set for key Ravi · ₹500"]
+    K --> F["floor(t) = 10:02:05<br/>75 s earlier"]
+    K --> C["ceiling(t) = none"]
+    F --> W{"within 120 s?"}
+    W -->|"yes"| Ask["ask: pay again?"]

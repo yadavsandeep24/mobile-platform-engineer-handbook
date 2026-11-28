@@ -1,0 +1,7 @@
+%% TreeSet — Why Only Neighbors
+%% Filename: 06-why-neighbors.mmd
+%% Concept: If existing bookings never overlap, only the nearest booking on each side can overlap a new one.
+flowchart TB
+    A["bookings don't overlap<br/>each other"] --> B["anything before the floor<br/>ends before the floor starts"]
+    B --> C["anything after the ceiling<br/>starts after the ceiling"]
+    C --> D["check 2 bookings, not n<br/>O(log n)"]

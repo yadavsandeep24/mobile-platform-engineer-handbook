@@ -1,0 +1,9 @@
+%% TreeSet — Earliest Pending Reminder
+%% Filename: 08-earliest-first.mmd
+%% Concept: Keep pending reminders sorted and schedule only the earliest with the OS.
+flowchart TB
+    S["sorted reminder times"] --> F["first() → earliest"]
+    F --> A["schedule one OS alarm"]
+    A --> Fire["alarm fires"]
+    Fire --> P["pollFirst()"]
+    P --> F

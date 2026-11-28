@@ -1,0 +1,7 @@
+%% TreeSet — Sorted and Unique
+%% Filename: 03-sorted-unique.mmd
+%% Concept: A sorted set drops duplicates and keeps the remaining elements in order.
+flowchart TB
+    In["add 70, 40, 85, 40, 55"] --> S["sorted set"]
+    S --> Out["40 · 55 · 70 · 85"]
+    S --> D["second 40 ignored"]
