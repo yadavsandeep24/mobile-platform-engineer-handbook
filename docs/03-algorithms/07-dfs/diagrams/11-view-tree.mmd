@@ -1,0 +1,10 @@
+%% DFS — Walking a View Hierarchy
+%% Filename: 11-view-tree.mmd
+%% Concept: An accessibility audit visits every view with DFS
+
+flowchart TB
+    R["Root ViewGroup"] --> H["Header"]
+    R --> L["RecyclerView"]
+    L --> Row["Row"]
+    Row --> I["ImageButton · no label ✗"]
+    Row --> T["TextView ✓"]

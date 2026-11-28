@@ -1,0 +1,8 @@
+%% DFS — Depth from Untrusted Data
+%% Filename: 16-untrusted-depth.mmd
+%% Concept: Input that controls nesting depth controls recursion depth
+
+flowchart TB
+    I["Server JSON · user replies · imported files"] --> D["Nesting depth chosen by the data"]
+    D --> R["Recursive walk: crash on deep input"]
+    D --> S["Explicit stack + depth cap:<br/>bounded and predictable"]

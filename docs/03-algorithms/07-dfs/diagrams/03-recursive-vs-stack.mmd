@@ -1,0 +1,9 @@
+%% DFS — Recursion or an Explicit Stack
+%% Filename: 03-recursive-vs-stack.mmd
+%% Concept: Recursive DFS uses the call stack; iterative DFS keeps its own stack on the heap
+
+flowchart TB
+    R["Recursive DFS"] --> RS["Call stack frames<br/>one per level of depth"]
+    I["Iterative DFS"] --> IS["ArrayDeque or array<br/>on the heap"]
+    RS --> RL["Limited by thread stack size"]
+    IS --> IL["Limited only by memory"]

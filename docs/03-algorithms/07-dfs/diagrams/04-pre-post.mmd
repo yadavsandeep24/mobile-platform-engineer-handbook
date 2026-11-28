@@ -1,0 +1,8 @@
+%% DFS — Pre-order and Post-order
+%% Filename: 04-pre-post.mmd
+%% Concept: Work done on entering a node versus after its children finish
+
+flowchart TB
+    N["Visit node"] --> Pre["Pre-order work<br/>print path, mark visited"]
+    Pre --> K["Visit every child"]
+    K --> Post["Post-order work<br/>sum sizes, finish time"]

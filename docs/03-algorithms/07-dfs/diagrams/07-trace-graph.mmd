@@ -1,0 +1,11 @@
+%% DFS — Worked Example Graph
+%% Filename: 07-trace-graph.mmd
+%% Concept: Module dependencies with a hidden cycle B, D, E
+
+flowchart TB
+    A["A"] --> B["B"]
+    A --> C["C"]
+    B --> D["D"]
+    C --> D
+    D --> E["E"]
+    E -->|"back edge"| B

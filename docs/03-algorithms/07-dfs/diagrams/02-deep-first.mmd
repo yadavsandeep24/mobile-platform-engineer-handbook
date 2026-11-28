@@ -1,0 +1,10 @@
+%% DFS — Go Deep, Then Backtrack
+%% Filename: 02-deep-first.mmd
+%% Concept: DFS follows one branch to the bottom before trying the next
+
+flowchart TB
+    A["Visit A"] --> B["Go down to B"]
+    B --> D["Go down to D"]
+    D --> E["Down to E · dead end"]
+    E --> Back["Back up to D, then B, then A"]
+    Back --> C["Try A's next child: C"]

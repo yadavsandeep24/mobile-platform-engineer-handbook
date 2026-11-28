@@ -1,0 +1,9 @@
+%% DFS — Three Colors
+%% Filename: 05-three-colors.mmd
+%% Concept: White is unvisited, gray is on the current path, black is finished
+
+flowchart TB
+    W["White · not visited yet"] -->|"enter"| G["Gray · on the current path"]
+    G -->|"all neighbours done"| B["Black · finished"]
+    G --> Q{"Edge to a gray node?"}
+    Q -->|"yes"| C["Cycle: it points back<br/>into the current path"]
