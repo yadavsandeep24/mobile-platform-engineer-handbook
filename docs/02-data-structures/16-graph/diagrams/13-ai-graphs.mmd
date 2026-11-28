@@ -3,6 +3,8 @@
 %% Concept: Models, knowledge, and agent workflows are all graphs.
 flowchart TB
     AI["AI systems"] --> M["model = DAG of operations<br/>conv → relu → pool"]
-    AI --> K["knowledge graph<br/>entities and relations for retrieval"]
-    AI --> A["agent workflow = DAG of steps"]
-    AI --> V["vector index graph<br/>HNSW neighbors"]
+    AI --> K["knowledge graph<br/>entities and relations"]
+    M ~~~ A["agent workflow<br/>DAG of steps"]
+    K ~~~ V["vector index graph<br/>HNSW neighbors"]
+    AI --> A
+    AI --> V

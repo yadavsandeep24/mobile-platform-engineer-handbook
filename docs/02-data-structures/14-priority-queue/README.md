@@ -126,8 +126,10 @@ flowchart TB
 flowchart TB
     PQ["Priority queue"] --> U["unsorted array<br/>insert O(1) · poll O(n)"]
     PQ --> S["sorted array<br/>insert O(n) · poll O(1)"]
-    PQ --> H["binary heap<br/>insert O(log n) · poll O(log n)"]
-    PQ --> T["balanced tree<br/>all O(log n) · removal by key"]
+    U ~~~ H["binary heap<br/>insert O(log n)<br/>poll O(log n)"]
+    S ~~~ T["balanced tree<br/>all O(log n)<br/>removal by key"]
+    PQ --> H
+    PQ --> T
 ```
 
 A heap balances insert and poll at O(log n) each. A sorted array is fine when the queue is tiny or built once; a balanced tree ([TreeSet](../12-treeset/README.md)) helps when items are frequently removed by key.

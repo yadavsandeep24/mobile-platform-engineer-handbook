@@ -130,11 +130,10 @@ Each vertex keeps a list of its neighbors (with weights if needed). Memory is O(
 flowchart TB
     subgraph L["adjacency list"]
         direction TB
-        a["A → B(4), C(1)"]
-        b["B → A(4), C(2), D(1)"]
-        c["C → A(1), B(2), D(5)"]
-        d["D → B(1), C(5), E(3)"]
-        e["E → D(3)"]
+        a["A → B(4), C(1)"] ~~~ b["B → A(4), C(2), D(1)"]
+        b ~~~ c["C → A(1), B(2), D(5)"]
+        c ~~~ d["D → B(1), C(5), E(3)"]
+        d ~~~ e["E → D(3)"]
     end
     L --> M["memory O(V + E)<br/>neighbors of v: O(deg v)"]
 ```
@@ -648,9 +647,11 @@ flowchart TB
 ```mermaid
 flowchart TB
     AI["AI systems"] --> M["model = DAG of operations<br/>conv → relu → pool"]
-    AI --> K["knowledge graph<br/>entities and relations for retrieval"]
-    AI --> A["agent workflow = DAG of steps"]
-    AI --> V["vector index graph<br/>HNSW neighbors"]
+    AI --> K["knowledge graph<br/>entities and relations"]
+    M ~~~ A["agent workflow<br/>DAG of steps"]
+    K ~~~ V["vector index graph<br/>HNSW neighbors"]
+    AI --> A
+    AI --> V
 ```
 
 ---

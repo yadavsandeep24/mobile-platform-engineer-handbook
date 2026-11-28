@@ -350,9 +350,11 @@ What happens internally:
 <!-- diagram: diagrams/07-undo-redo.mmd -->
 ```mermaid
 flowchart TB
-    E["New edit"] --> U["push onto undo stack · clear redo stack"]
-    Undo["Undo"] --> M1["pop undo → reverse it → push onto redo"]
-    Redo["Redo"] --> M2["pop redo → reapply it → push onto undo"]
+    E["New edit"] --> U["push onto undo stack<br/>clear redo stack"]
+    U ~~~ Undo["Undo"]
+    Undo --> M1["pop undo → reverse it<br/>push onto redo"]
+    M1 ~~~ Redo["Redo"]
+    Redo --> M2["pop redo → reapply it<br/>push onto undo"]
 ```
 
 <!-- diagram: diagrams/11-java-stack-legacy.mmd -->
