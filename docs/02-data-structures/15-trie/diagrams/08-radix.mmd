@@ -1,0 +1,11 @@
+%% Trie — Radix Tree
+%% Filename: 08-radix.mmd
+%% Concept: A radix tree merges chains of single-child nodes into one edge labeled with a string.
+flowchart TB
+    subgraph Trie["Trie · 7 nodes on the chain"]
+        t1["p"] --> t2["a"] --> t3["y"] --> t4["m"] --> t5["e"] --> t6["n"] --> t7["t"]
+    end
+    subgraph Radix["Radix tree · 2 edges"]
+        r1["pay"] --> r2["ment"]
+    end
+    Trie --> Radix

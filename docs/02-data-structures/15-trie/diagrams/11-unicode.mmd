@@ -1,0 +1,7 @@
+%% Trie — Unicode Characters
+%% Filename: 11-unicode.mmd
+%% Concept: A trie over user text should split on user-perceived characters and normalize first.
+flowchart TB
+    S["नमस्ते"] --> C1["UTF-16 code units<br/>splits marks from letters"]
+    S --> C2["grapheme clusters<br/>न · म · स्ते"]
+    C2 --> N["normalize + lowercase<br/>before insert and search"]

@@ -1,0 +1,8 @@
+%% Trie — Build Trace
+%% Filename: 05-build-trace.mmd
+%% Concept: Inserting four words shows how shared prefixes reuse nodes.
+flowchart TB
+    I1["pay · 3 new nodes"] --> I2["payee · reuse 3, add 2"]
+    I2 --> I3["payment · reuse 3, add 4"]
+    I3 --> I4["phone · reuse 1, add 4"]
+    I4 --> T["13 nodes for 20 characters"]

@@ -1,0 +1,8 @@
+%% Trie — Insert
+%% Filename: 03-insert.mmd
+%% Concept: Insert follows existing edges for the shared prefix and creates nodes for the rest.
+flowchart TB
+    S["insert #quot;payment#quot;"] --> W["follow p → a → y<br/>already exist"]
+    W --> C["create m → e → n → t"]
+    C --> E["mark t as end of word"]
+    E --> Cost["O(L) for L characters"]

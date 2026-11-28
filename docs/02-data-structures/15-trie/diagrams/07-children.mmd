@@ -1,0 +1,7 @@
+%% Trie — Child Storage
+%% Filename: 07-children.mmd
+%% Concept: Children can be a fixed array per alphabet letter or a map of only the characters present.
+flowchart TB
+    N["node children"] --> A["array of 26<br/>O(1) index · mostly empty"]
+    N --> M["hash map<br/>only present chars · any alphabet"]
+    N --> S["sorted small array<br/>compact · binary search"]

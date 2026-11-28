@@ -1,0 +1,8 @@
+%% Trie — Constrained Decoding
+%% Filename: 12-constrained.mmd
+%% Concept: A trie of allowed outputs limits which tokens a model may generate next.
+flowchart TB
+    G["model generating a course ID"] --> T["trie of valid IDs"]
+    T --> A["after #quot;CHEM-1#quot; allowed:<br/>0, 1, 2"]
+    A --> M["mask all other tokens"]
+    M --> V["output is always<br/>a valid ID"]

@@ -1,0 +1,9 @@
+%% Trie — Collecting Suggestions
+%% Filename: 06-collect.mmd
+%% Concept: After walking to the prefix node, a depth-first walk below it lists the matching words.
+flowchart TB
+    P["prefix #quot;pay#quot; → node y"] --> D["DFS below y"]
+    D --> W1["pay"]
+    D --> W2["payee"]
+    D --> W3["payment"]
+    D --> Stop["stop after k results"]

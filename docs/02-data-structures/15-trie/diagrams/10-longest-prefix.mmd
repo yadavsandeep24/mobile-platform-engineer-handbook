@@ -1,0 +1,9 @@
+%% Trie — Longest Prefix Match
+%% Filename: 10-longest-prefix.mmd
+%% Concept: Walking as far as the input allows and remembering the last match finds the most specific prefix.
+flowchart TB
+    In["card number 6521 …"] --> W1["6 · no rule"]
+    W1 --> W2["65 · rule: network X"]
+    W2 --> W3["652 · rule: network Y"]
+    W3 --> W4["6521 · no deeper edge"]
+    W4 --> Out["longest match 652 → network Y"]

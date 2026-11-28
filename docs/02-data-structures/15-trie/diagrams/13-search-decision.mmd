@@ -1,0 +1,14 @@
+%% Trie — Autocomplete Decision
+%% Filename: 13-search-decision.mmd
+%% Concept: Comparing a list scan with a trie that caches top suggestions per node.
+flowchart TB
+    Start["Autocomplete over 50,000<br/>lesson titles on device"] --> A
+    Start --> B
+    subgraph A["Option A — scan list"]
+        A1["startsWith per keystroke"] --> A2["O(n × L) · then rank"]
+    end
+    subgraph B["Option B — trie + top-k per node"]
+        B1["walk prefix"] --> B2["O(L) · ranked results ready"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

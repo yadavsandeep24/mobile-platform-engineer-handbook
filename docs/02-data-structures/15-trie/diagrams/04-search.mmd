@@ -1,0 +1,9 @@
+%% Trie — Search and Prefix Check
+%% Filename: 04-search.mmd
+%% Concept: Search walks one edge per character; a word must end on a node marked as a word end.
+flowchart TB
+    Q["walk characters of query"] --> M{"edge missing?"}
+    M -->|"yes"| No["not found · no word<br/>has this prefix"]
+    M -->|"no · all matched"| E{"node marked end?"}
+    E -->|"yes"| W["word found"]
+    E -->|"no"| P["prefix only<br/>e.g. #quot;paye#quot;"]

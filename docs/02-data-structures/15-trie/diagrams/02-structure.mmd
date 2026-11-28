@@ -1,0 +1,11 @@
+%% Trie — Trie Structure
+%% Filename: 02-structure.mmd
+%% Concept: Each edge is one character; words sharing a prefix share the path for that prefix.
+flowchart TB
+    R(("root")) -->|"p"| P(("·"))
+    P -->|"a"| A(("·"))
+    A -->|"y"| Y(("pay ✓"))
+    Y -->|"e"| E1(("·"))
+    E1 -->|"e"| E2(("payee ✓"))
+    Y -->|"m"| M(("…ment ✓"))
+    P -->|"h"| H(("…one ✓"))

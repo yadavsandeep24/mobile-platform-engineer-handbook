@@ -1,0 +1,8 @@
+%% Trie — Top Suggestions per Node
+%% Filename: 09-topk-nodes.mmd
+%% Concept: Storing the best few completions at each node makes each keystroke O(L).
+flowchart TB
+    N["node for #quot;ph#quot;"] --> L["cached top 3:<br/>Photosynthesis · Physics · Phonics"]
+    K["keystroke"] --> W["walk to node · O(L)"]
+    W --> L
+    U["popularity changes"] --> R["update caches on<br/>the word's path · O(L × k)"]

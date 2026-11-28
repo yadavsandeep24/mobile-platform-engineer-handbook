@@ -1,0 +1,13 @@
+%% Trie — Autocomplete
+%% Filename: 01-autocomplete.mmd
+%% Concept: Prefix search over every title is slow; a trie walks only the typed characters.
+flowchart TB
+    T["student types #quot;pho#quot;"] --> A
+    T --> B
+    subgraph A["Scan all titles"]
+        A1["startsWith on 50,000 titles<br/>per keystroke"] --> A2["O(n × L)"]
+    end
+    subgraph B["Trie"]
+        B1["walk p → h → o"] --> B2["O(L) + results"]
+    end
+    A ~~~ B
