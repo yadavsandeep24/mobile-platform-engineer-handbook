@@ -1,0 +1,8 @@
+%% Greedy — Offline Download Decision
+%% Filename: 17-download-decision.mmd
+%% Concept: Greedy smallest-first versus dynamic programming for filling storage
+
+flowchart TB
+    S["Fill 1,000 MB before a flight"] --> Q{"What should be maximized?"}
+    Q -->|"number of lessons"| A["Greedy smallest first<br/>provably optimal: 5 lessons"]
+    Q -->|"total priority"| B["0/1 knapsack DP<br/>90 vs greedy's 86 · ~0.5 ms for 200 lessons"]

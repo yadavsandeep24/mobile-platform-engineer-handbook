@@ -1,0 +1,8 @@
+%% Greedy — Earliest Deadline First
+%% Filename: 11-edf.mmd
+%% Concept: Ordering jobs by deadline minimizes the worst lateness
+
+flowchart TB
+    J["Uploads with deadlines"] --> S["Sort by deadline"]
+    S --> R["Run in that order"]
+    R --> L["Maximum lateness is as small<br/>as any order can make it"]

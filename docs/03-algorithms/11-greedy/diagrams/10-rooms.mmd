@@ -1,0 +1,8 @@
+%% Greedy — Interval Partitioning
+%% Filename: 10-rooms.mmd
+%% Concept: The minimum number of rooms equals the maximum number of classes running at once
+
+flowchart TB
+    E["Sort all start and end times"] --> S["Sweep: +1 at a start, −1 at an end"]
+    S --> M["Peak count = 3"]
+    M --> R["3 rooms, and a min-heap of room<br/>end times assigns each class"]

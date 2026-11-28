@@ -1,0 +1,8 @@
+%% Greedy — When Largest-First Fails
+%% Filename: 08-coins-fail.mmd
+%% Concept: With coins of 1, 3 and 4, greedy pays 6 with three coins instead of two
+
+flowchart TB
+    A["Pay 6 with coins 1, 3, 4"] --> G["Greedy: 4 + 1 + 1<br/>3 coins"]
+    A --> O["Optimal: 3 + 3<br/>2 coins"]
+    G --> L["Greedy is only safe for<br/>canonical coin systems"]

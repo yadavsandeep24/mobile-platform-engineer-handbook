@@ -1,0 +1,9 @@
+%% Greedy — Greedy vs Optimal Line Breaks
+%% Filename: 13-line-breaking.mmd
+%% Concept: Filling each line as full as possible can leave a ragged last line
+
+flowchart TB
+    T["Paragraph"] --> G["Greedy: fill each line, then break"]
+    T --> O["Optimal: minimize total raggedness<br/>dynamic programming, as in TeX"]
+    G --> GR["Fast, used by most UI text views"]
+    O --> OR["More even lines, more work"]

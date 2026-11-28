@@ -1,0 +1,8 @@
+%% Greedy — Plausible Rules That Fail
+%% Filename: 06-wrong-rules.mmd
+%% Concept: Other 'obvious' greedy rules give fewer classes on some inputs
+
+flowchart TB
+    T["2,000 random small instances"] --> F["Earliest finish<br/>0 failures"]
+    T --> S["Earliest start<br/>375 failures"]
+    T --> D["Shortest class<br/>48 failures"]

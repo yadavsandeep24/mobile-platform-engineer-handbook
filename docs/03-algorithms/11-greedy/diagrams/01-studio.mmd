@@ -1,0 +1,8 @@
+%% Greedy — One Studio, Many Requests
+%% Filename: 01-studio.mmd
+%% Concept: Choose as many non-overlapping live classes as possible for one studio
+
+flowchart TB
+    R["8 class requests, 9:00–13:30"] --> Q{"Which to accept?"}
+    Q --> G["Repeatedly take the class<br/>that finishes earliest"]
+    G --> A["Maths · Chemistry · English · Art<br/>4 classes, the maximum"]

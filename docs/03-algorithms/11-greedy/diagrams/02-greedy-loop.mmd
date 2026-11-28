@@ -1,0 +1,11 @@
+%% Greedy — The Greedy Loop
+%% Filename: 02-greedy-loop.mmd
+%% Concept: Make the locally best choice, commit to it, and never revisit it
+
+flowchart TB
+    S["Sort candidates by the greedy rule"] --> T["Take the next candidate"]
+    T --> Q{"Compatible with choices so far?"}
+    Q -->|"yes"| C["Commit to it"]
+    Q -->|"no"| X["Discard it forever"]
+    C --> T
+    X --> T

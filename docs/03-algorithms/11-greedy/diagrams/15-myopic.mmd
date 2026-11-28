@@ -1,0 +1,8 @@
+%% Greedy — Myopic Routing
+%% Filename: 15-myopic.mmd
+%% Concept: Greedy routing picks the best option now, which can hurt later
+
+flowchart TB
+    G["Route every payment to the<br/>gateway with the best success rate now"] --> O["Its load spikes"]
+    O --> D["Success rate drops"]
+    D --> F["Fix: weight by recent data,<br/>keep some traffic exploring alternatives"]

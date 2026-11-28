@@ -1,0 +1,8 @@
+%% Greedy — Fractional vs 0/1 Knapsack
+%% Filename: 09-knapsack.mmd
+%% Concept: Greedy by value per MB is optimal only when items can be split
+
+flowchart TB
+    K["Fill 1,000 MB with the most valuable lessons"] --> F["Could take part of a lesson<br/>greedy by value per MB is optimal"]
+    K --> Z["Whole lessons only<br/>greedy got 86, the best is 90"]
+    Z --> D["Use dynamic programming"]
