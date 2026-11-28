@@ -363,7 +363,7 @@ class MinHeap {
     while (i > 0) {                                  // sift up
       final p = (i - 1) ~/ 2;
       if (_a[p] <= _a[i]) break;
-      (_a[p], _a[i]) = (_a[i], _a[p]);
+      final t = _a[p]; _a[p] = _a[i]; _a[i] = t;
       i = p;
     }
   }
@@ -380,7 +380,7 @@ class MinHeap {
         if (l < _a.length && _a[l] < _a[s]) s = l;
         if (r < _a.length && _a[r] < _a[s]) s = r;
         if (s == i) break;
-        (_a[s], _a[i]) = (_a[i], _a[s]);
+        final t = _a[s]; _a[s] = _a[i]; _a[i] = t;
         i = s;
       }
     }
@@ -395,7 +395,7 @@ void main() {
 }
 ```
 
-* The implementation mirrors Section 6 exactly; record destructuring `(a, b) = (b, a)` swaps two slots.
+* The implementation mirrors Section 6 exactly: sift up after `add`, sift down after `removeMin`.
 * In apps, prefer `HeapPriorityQueue` from `package:collection` (a dependency of Flutter itself), which takes a comparator.
 
 ---

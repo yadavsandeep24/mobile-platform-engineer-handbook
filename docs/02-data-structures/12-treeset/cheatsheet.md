@@ -29,7 +29,7 @@
 | -------- | ---- | ------------ |
 | Kotlin / Android | `TreeSet`, `sortedSetOf` | `floor`, `ceiling`, `headSet`, `pollFirst` |
 | Kotlin (threads) | `ConcurrentSkipListSet` | same `NavigableSet` API |
-| Dart / Flutter | `SplayTreeSet` | `firstAfter`, `lastBefore` |
+| Dart / Flutter | `SplayTreeSet` (+ `SplayTreeMap` for neighbors) | `firstKeyAfter`, `lastKeyBefore` on the map |
 | Swift / iOS | Sorted array | binary-search insert |
 | JS / React Native | Sorted array | binary search; sort with `(a, b) => a - b` |
 

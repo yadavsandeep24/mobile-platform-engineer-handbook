@@ -390,7 +390,7 @@ flowchart TB
 ```dart
 void main() {
   final completed = <String>{'algebra-1', 'algebra-2'};   // a Set literal
-  final empty = {};                                         // careful: this is a Map!
+  final Object empty = {};                                  // careful: this is a Map!
   print(empty is Map);                                      // true
 
   final prerequisites = {'algebra-1', 'algebra-2'};

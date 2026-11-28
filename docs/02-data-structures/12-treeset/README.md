@@ -167,7 +167,7 @@ flowchart TB
 | Platform | Sorted set | Notes |
 | -------- | ---------- | ----- |
 | Kotlin / Java | `TreeSet`, `sortedSetOf()`, `toSortedSet()` | Red-black tree; `NavigableSet` API |
-| Dart | `SplayTreeSet` | Splay tree; `firstAfter`, `lastBefore` |
+| Dart | `SplayTreeSet` | Splay tree; no neighbor queries — use `SplayTreeMap.firstKeyAfter` / `lastKeyBefore` |
 | Swift | No standard sorted set | Sorted array with binary-search insertion |
 | JavaScript | No built-in sorted set | Sorted array, or `Set` + sort for small data |
 | SQLite | Unique index | `UNIQUE` constraint + `ORDER BY` |
@@ -363,18 +363,21 @@ void main() {
     ..addAll([20260312, 20260305, 20260320, 20260305]);
   print(dueDays.toList());                          // [20260305, 20260312, 20260320]
 
-  const today = 20260310;
-  print(dueDays.firstAfter(today));                 // 20260312 — next deadline
-  print(dueDays.lastBefore(today));                 // 20260305 — most recent past deadline
+  // SplayTreeSet has no neighbor queries; a SplayTreeMap keyed by day does.
+  final homework = SplayTreeMap<int, String>()
+    ..[20260305] = 'Algebra worksheet'
+    ..[20260312] = 'Physics lab report'
+    ..[20260320] = 'Chemistry quiz';
 
-  final march = dueDays.where((d) => d >= 20260301 && d < 20260401).length;
-  print(march);                                     // 3
+  const today = 20260310;
+  print(homework.firstKeyAfter(today));             // 20260312 — next deadline
+  print(homework.lastKeyBefore(today));             // 20260305 — most recent past deadline
 }
 ```
 
-* `SplayTreeSet` is Dart's sorted set; duplicates (the second 20260305) are ignored.
-* `firstAfter` and `lastBefore` are strict neighbor queries.
-* Dart has no range view, so `where` scans; for large sets, iterate from `firstAfter(start - 1)` instead.
+* `SplayTreeSet` is Dart's sorted set: duplicates (the second 20260305) are ignored and iteration is in order.
+* It has no `floor`/`ceiling`-style methods, so neighbor queries use a `SplayTreeMap` and its strict `firstKeyAfter` / `lastKeyBefore`.
+* Neither type has range views; for a range, start from `firstKeyAfter(start - 1)` and walk forward with repeated `firstKeyAfter` calls.
 
 ---
 
@@ -549,7 +552,7 @@ Upcoming scheduled payments sit in a sorted set by due time; the app schedules a
 | EduVerse feature | Sorted-set query |
 | ---------------- | ---------------- |
 | Tutor booking | floor/ceiling conflict check |
-| Next homework deadline | `firstAfter(today)` |
+| Next homework deadline | `firstKeyAfter(today)` |
 | Filter chips | Unique sorted tags |
 | Earliest reminder | `first()`, then `pollFirst()` when due |
 | Downloaded lesson parts | Find the next missing part |
