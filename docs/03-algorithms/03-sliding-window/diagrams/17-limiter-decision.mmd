@@ -1,0 +1,10 @@
+%% Sliding Window — Retry Limiter Decision
+%% Filename: 17-limiter-decision.mmd
+%% Concept: Comparing a fixed-window counter with a sliding log for the Pay button
+
+flowchart TB
+    S["Limit Pay retries:<br/>5 per 60 s per checkout"] --> D{"Which limiter?"}
+    D -->|"Option A"| A["Fixed-window counter"]
+    D -->|"Option B"| B["Sliding log of timestamps"]
+    A --> AR["2 integers · up to 10 attempts<br/>in 2 s across a boundary"]
+    B --> BR["At most 5 timestamps<br/>exact: never more than 5 in any 60 s"]

@@ -1,0 +1,10 @@
+%% Sliding Window — Fixed Window Boundary Burst
+%% Filename: 14-fixed-vs-sliding.mmd
+%% Concept: Fixed windows allow twice the limit across a boundary; sliding windows do not
+
+flowchart TB
+    L["Limit: 5 attempts per minute"]
+    L --> FW["Fixed windows<br/>5 at 0:59 · 5 at 1:00"]
+    L --> SW["Sliding window<br/>looks back 60 s from now"]
+    FW --> FR["10 attempts in 2 seconds allowed"]
+    SW --> SR["6th attempt within 60 s blocked"]

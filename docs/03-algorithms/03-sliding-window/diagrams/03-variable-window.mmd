@@ -1,0 +1,10 @@
+%% Sliding Window — Expand and Shrink
+%% Filename: 03-variable-window.mmd
+%% Concept: A variable window grows on the right until it is valid, then shrinks on the left while it stays valid
+
+flowchart TB
+    S["right moves forward<br/>add a[right]"] --> Q{"Window valid?"}
+    Q -->|"no"| S
+    Q -->|"yes"| R["Record the answer"]
+    R --> Sh["left moves forward<br/>remove a[left]"]
+    Sh --> Q

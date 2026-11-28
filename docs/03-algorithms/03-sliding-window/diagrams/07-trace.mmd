@@ -1,0 +1,11 @@
+%% Sliding Window — Worked Trace
+%% Filename: 07-trace.mmd
+%% Concept: Shortest run of payments totalling at least ₹1,500
+
+flowchart TB
+    S1["Add 200, 500, 100 · sum 800"] --> S2["Add 900 · sum 1,700 · valid, length 4"]
+    S2 --> S3["Remove 200 · sum 1,500 · valid, length 3"]
+    S3 --> S4["Remove 500 · sum 1,000 · invalid"]
+    S4 --> S5["Add 300, 400 · sum 1,700 · valid, length 4"]
+    S5 --> S6["Remove 100 · 1,600 valid, length 3<br/>remove 900 · 700 invalid"]
+    S6 --> S7["Add 100 · end · best length 3"]

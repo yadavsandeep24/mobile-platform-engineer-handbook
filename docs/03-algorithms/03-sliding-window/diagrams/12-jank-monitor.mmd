@@ -1,0 +1,9 @@
+%% Sliding Window — Rolling Jank Monitor
+%% Filename: 12-jank-monitor.mmd
+%% Concept: A fixed window over the last frames tracks the share of slow frames
+
+flowchart TB
+    F["FrameTiming batch arrives"] --> Add["Add each frame to a 120-frame window"]
+    Add --> Ev["Evict the oldest frame when full"]
+    Ev --> C["Keep a running count of frames<br/>over the 16.7 ms budget"]
+    C --> R["Janky share = count / window size<br/>O(1) per frame"]
