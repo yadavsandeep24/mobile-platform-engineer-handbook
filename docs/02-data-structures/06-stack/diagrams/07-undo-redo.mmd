@@ -1,0 +1,8 @@
+%% Stack — Undo and Redo with Two Stacks
+%% Filename: 07-undo-redo.mmd
+%% Concept: Undo moves an action from the undo stack to the redo stack; a new edit clears redo
+
+flowchart TB
+    E["New edit"] --> U["push onto undo stack · clear redo stack"]
+    Undo["Undo"] --> M1["pop undo → reverse it → push onto redo"]
+    Redo["Redo"] --> M2["pop redo → reapply it → push onto undo"]

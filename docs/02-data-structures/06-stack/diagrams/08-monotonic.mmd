@@ -1,0 +1,8 @@
+%% Stack — Monotonic Stack: Next Greater Element
+%% Filename: 08-monotonic.mmd
+%% Concept: Keep a stack of indexes whose answer isn't known yet; a bigger value resolves them
+
+flowchart TB
+    In["values: 2 · 1 · 5 · 3 · 6"] --> A["5 arrives → resolves 1 and 2"]
+    A --> B["6 arrives → resolves 3 and 5"]
+    B --> R["next greater: 5 · 5 · 6 · 6 · −1<br/>each index pushed and popped once → O(n)"]

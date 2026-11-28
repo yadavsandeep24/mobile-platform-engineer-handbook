@@ -1,0 +1,12 @@
+%% Stack — Balanced Brackets
+%% Filename: 05-brackets.mmd
+%% Concept: Push each opener; each closer must match the opener on top
+
+flowchart TB
+    In["Input: { [ ( ) ] }"] --> S1["{ → push"]
+    S1 --> S2["[ → push"]
+    S2 --> S3["( → push"]
+    S3 --> S4[") matches ( → pop"]
+    S4 --> S5["] matches [ → pop"]
+    S5 --> S6["} matches { → pop"]
+    S6 --> R["Stack empty at the end → balanced"]

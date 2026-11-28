@@ -1,0 +1,10 @@
+%% Stack — Which Stack Type to Use
+%% Filename: 11-java-stack-legacy.mmd
+%% Concept: java.util.Stack is a synchronized legacy class; ArrayDeque is the recommended stack
+
+flowchart TB
+    Q["Need a stack in Kotlin / Java"]
+    Q --> Old["java.util.Stack<br/>extends Vector · every call synchronized"]
+    Q --> New["ArrayDeque<br/>push / pop / peek · no locking"]
+    Old --> OR["Legacy · avoid in new code"]
+    New --> NR["Recommended by the Deque docs"]

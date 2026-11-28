@@ -1,0 +1,9 @@
+%% Stack — Last In, First Out
+%% Filename: 02-lifo.mmd
+%% Concept: The last item pushed is the first item popped
+
+flowchart TB
+    P1["push A → [A]"] --> P2["push B → [A, B]"]
+    P2 --> P3["push C → [A, B, C]"]
+    P3 --> O1["pop → C · [A, B]"]
+    O1 --> O2["pop → B · [A]"]

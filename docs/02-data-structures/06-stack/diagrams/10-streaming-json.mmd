@@ -1,0 +1,8 @@
+%% Stack — Tracking Open Brackets in Streamed JSON
+%% Filename: 10-streaming-json.mmd
+%% Concept: A stack updated per chunk knows the nesting state without re-reading earlier text
+
+flowchart TB
+    C1["chunk 1: {#quot;plan#quot;:[{"] --> S1["stack: { [ {"]
+    S1 --> C2["chunk 2: #quot;step#quot;:1}"] --> S2["stack: { ["]
+    S2 --> C3["chunk 3: ]}"] --> S3["stack empty → JSON complete"]

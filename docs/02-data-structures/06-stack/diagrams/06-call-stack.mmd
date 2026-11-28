@@ -1,0 +1,7 @@
+%% Stack — The Call Stack Is a Stack
+%% Filename: 06-call-stack.mmd
+%% Concept: Function calls push frames and returns pop them, last in first out
+
+flowchart TB
+    F3["validate() · top"] --- F2["checkout()"] --- F1["main()"]
+    F3 -.- N["Returning pops validate() first<br/>see Chapter 3"]

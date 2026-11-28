@@ -1,0 +1,10 @@
+%% Stack — Detecting Complete Streamed JSON
+%% Filename: 12-json-decision.mmd
+%% Concept: Re-parsing all text per chunk is quadratic; a running bracket stack is linear
+
+flowchart TB
+    S["AI response streams in 400 chunks<br/>show the plan once the JSON is complete"] --> D{"How to detect completion?"}
+    D -->|"Option A"| A["Try JSON.parse on all text<br/>after every chunk"]
+    D -->|"Option B"| B["Update a bracket stack<br/>with each new chunk only"]
+    A --> AR["Re-reads everything each time<br/>O(n²) total"]
+    B --> BR["Reads each character once<br/>O(n) total"]

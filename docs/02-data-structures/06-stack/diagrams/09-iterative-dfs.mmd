@@ -1,0 +1,10 @@
+%% Stack — Iterative Depth-First Traversal
+%% Filename: 09-iterative-dfs.mmd
+%% Concept: An explicit stack replaces recursion, so depth no longer risks a stack overflow
+
+flowchart TB
+    S["push root"] --> L{"stack empty?"}
+    L -->|"no"| P["pop node · visit it"]
+    P --> C["push its children"]
+    C --> L
+    L -->|"yes"| D["done"]

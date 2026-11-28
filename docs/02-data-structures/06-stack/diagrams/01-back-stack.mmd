@@ -1,0 +1,8 @@
+%% Stack — The Navigation Back Stack
+%% Filename: 01-back-stack.mmd
+%% Concept: Each new screen is pushed on top; Back pops the top screen
+
+flowchart TB
+    Top["Top · Payment screen"] --- M["Review order"] --- B["Course details"] --- Bot["Bottom · Home"]
+    Push["Open a screen → push"] -.-> Top
+    Pop["Press Back → pop"] -.-> Top

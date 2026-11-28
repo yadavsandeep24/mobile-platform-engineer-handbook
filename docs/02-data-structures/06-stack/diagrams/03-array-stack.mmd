@@ -1,0 +1,10 @@
+%% Stack — Array-Backed Stack
+%% Filename: 03-array-stack.mmd
+%% Concept: The top of the stack is the end of a dynamic array, so push and pop never shift elements
+
+flowchart TB
+    subgraph Arr["backing array · size 3"]
+        direction LR
+        A0["[0] A"] --- A1["[1] B"] --- A2["[2] C ← top"] --- A3["[3] ·"]
+    end
+    Arr --> Ops["push: write at size · pop: read size − 1<br/>O(1) amortized"]
