@@ -46,7 +46,7 @@ Two products run through the whole book:
 | 6 · EdTech | LMS, quizzes, attendance, offline learning, video, AI tutors | Coming soon |
 | 7 · AI | LLMs, embeddings, RAG, vector databases, on-device AI, agents | Coming soon |
 | 8 · System Design | Caching, offline sync, notifications, observability, payments, video | Coming soon |
-| 9 · Interview | Coding, mobile platform, SDK design, system design, behavioral, Staff | Coming soon |
+| 9 · Interview | Coding, mobile platform, SDK design, system design, behavioral, Staff | Complete — 6 chapters |
 
 **Start here → [Chapter 1 – Memory Fundamentals](docs/01-computer-science-foundations/01-memory-fundamentals/README.md)**
 
