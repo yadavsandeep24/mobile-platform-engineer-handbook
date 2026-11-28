@@ -1,0 +1,10 @@
+%% Big O — Halving Gives Logarithms
+%% Filename: 07-binary-search-halving.mmd
+%% Concept: Each binary-search step halves the remaining range, so a million items need about 20 steps
+
+flowchart TB
+    S0["1,000,000 candidates"] --> S1["500,000"]
+    S1 --> S2["250,000"]
+    S2 --> S3["125,000"]
+    S3 --> Dots["… halve again …"]
+    Dots --> S20["1 candidate after ~20 steps<br/>log₂ 1,000,000 ≈ 20"]

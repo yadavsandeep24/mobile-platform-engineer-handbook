@@ -1,0 +1,10 @@
+%% Big O — Amortized O(1) Append
+%% Filename: 09-amortized-doubling.mmd
+%% Concept: A growable array doubles when full; rare O(n) copies average out to O(1) per append
+
+flowchart TB
+    A1["Append into free slot<br/>O(1) · most appends"] --> Full{"Array full?"}
+    Full -->|"no"| A1
+    Full -->|"yes"| Grow["Allocate bigger array · copy n items<br/>O(n) · rare"]
+    Grow --> A1
+    Grow -.- Avg["Total copies for n appends ≤ 2n<br/>→ amortized O(1) per append"]

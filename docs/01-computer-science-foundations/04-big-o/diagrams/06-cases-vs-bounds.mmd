@@ -1,0 +1,10 @@
+%% Big O — Cases Are Not Bounds
+%% Filename: 06-cases-vs-bounds.mmd
+%% Concept: Best, average, and worst case are different inputs; O, Ω, and Θ describe how one case grows
+
+flowchart TB
+    LS["Linear search in a list of n"]
+    LS --> B["Best case<br/>target is first · Θ(1)"]
+    LS --> A["Average case<br/>target in the middle · Θ(n)"]
+    LS --> W["Worst case<br/>target missing · Θ(n)"]
+    W -.- N["'Linear search is O(n)' usually means<br/>its worst case grows linearly"]

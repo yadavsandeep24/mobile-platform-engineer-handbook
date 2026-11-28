@@ -1,0 +1,10 @@
+%% Big O — Duplicate Check: Nested Loops vs HashSet
+%% Filename: 08-dedupe-nested-vs-set.mmd
+%% Concept: Remembering what you've seen in a hash set turns O(n²) into O(n) average
+
+flowchart TB
+    In["n student IDs"]
+    In --> A["Nested loops<br/>compare each pair"]
+    In --> B["HashSet<br/>add each ID, check if seen"]
+    A --> AR["n(n−1)/2 comparisons<br/>O(n²)"]
+    B --> BR["n set operations · O(1) average each<br/>O(n) average"]

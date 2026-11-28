@@ -18,7 +18,11 @@
     - [Homework](/docs/01-computer-science-foundations/03-stack-vs-heap/homework.md)
     - [Revision Sheet](/docs/01-computer-science-foundations/03-stack-vs-heap/revision.md)
     - [Cheat Sheet](/docs/01-computer-science-foundations/03-stack-vs-heap/cheatsheet.md)
-  - <span class="soon">4. Big O · coming soon</span>
+  - [4. Big O](/docs/01-computer-science-foundations/04-big-o/README.md)
+    - [Interview Questions](/docs/01-computer-science-foundations/04-big-o/interview.md)
+    - [Homework](/docs/01-computer-science-foundations/04-big-o/homework.md)
+    - [Revision Sheet](/docs/01-computer-science-foundations/04-big-o/revision.md)
+    - [Cheat Sheet](/docs/01-computer-science-foundations/04-big-o/cheatsheet.md)
   - <span class="soon">5. Space Complexity · coming soon</span>
   - <span class="soon">6. References · coming soon</span>
   - <span class="soon">7. Concurrency Basics · coming soon</span>

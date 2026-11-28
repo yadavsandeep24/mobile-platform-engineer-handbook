@@ -1,0 +1,20 @@
+%% Big O — Combining Steps
+%% Filename: 04-counting-steps.mmd
+%% Concept: Sequential blocks add, nested blocks multiply, and the largest term wins
+
+flowchart TB
+    subgraph Seq["One after another → add"]
+        direction TB
+        A1["loop over n"] --> A2["loop over n"]
+    end
+    Seq --> AR["n + n = 2n → O(n)"]
+
+    AR ~~~ Nest
+
+    subgraph Nest["One inside another → multiply"]
+        direction TB
+        subgraph Outer["outer loop · runs n times"]
+            B2["inner loop · n steps each time"]
+        end
+    end
+    Nest --> BR["n × n → O(n²)"]

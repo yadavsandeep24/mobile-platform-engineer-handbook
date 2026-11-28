@@ -1,0 +1,10 @@
+%% Big O — Search-as-You-Type Decision
+%% Filename: 14-search-decision.mmd
+%% Concept: The right algorithm depends on how large n really gets
+
+flowchart TB
+    Q["Search students as the teacher types"] --> N{"How many students<br/>on the device?"}
+    N -->|"a class · ~50–500"| A["Option A · filter the list per keystroke<br/>O(n) · simple, instant"]
+    N -->|"a district · ~200,000"| B["Option B · sorted name index + binary search<br/>O(log n + k) per keystroke"]
+    A --> AR["Debounce input · run off the main thread"]
+    B --> BR["Build index once in the background"]

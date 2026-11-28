@@ -1,0 +1,10 @@
+%% Big O — O, Omega, Theta
+%% Filename: 02-big-o-family.mmd
+%% Concept: Big O is an upper bound, Big Omega a lower bound, Big Theta a tight bound
+
+flowchart TB
+    F["f(n) = steps the code takes"]
+    F --> O["Big O · O(g)<br/>grows no faster than g<br/>upper bound"]
+    F --> Om["Big Omega · Ω(g)<br/>grows at least as fast as g<br/>lower bound"]
+    F --> Th["Big Theta · Θ(g)<br/>both O(g) and Ω(g)<br/>tight bound"]
+    Th -.- Use["Engineers usually say 'Big O'<br/>but mean the tight bound"]

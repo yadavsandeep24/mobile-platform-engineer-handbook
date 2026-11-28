@@ -1,0 +1,10 @@
+%% Big O — HashMap Average vs Worst Case
+%% Filename: 10-hashmap-cases.mmd
+%% Concept: Good hashing spreads keys across buckets; collisions pile keys into one bucket
+
+flowchart TB
+    Get["map.get(key)"] --> H["hash(key) → bucket"]
+    H --> Good["Keys spread evenly<br/>~1 entry per bucket<br/>O(1) average"]
+    H --> Bad["Many keys collide<br/>one huge bucket"]
+    Bad --> List["Linked bucket → O(n)"]
+    Bad --> Tree["Java 8+ / Android 7+ tree bucket<br/>O(log n) for Comparable keys"]

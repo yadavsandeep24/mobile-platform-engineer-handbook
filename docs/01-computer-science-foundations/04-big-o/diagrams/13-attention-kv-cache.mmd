@@ -1,0 +1,9 @@
+%% Big O — Attention and the KV Cache
+%% Filename: 13-attention-kv-cache.mmd
+%% Concept: Processing a prompt is quadratic in its length; the KV cache makes each new token linear
+
+flowchart TB
+    P["Prompt of n tokens"] --> Pre["Prefill: every token attends to every earlier token<br/>O(n²) per layer"]
+    Pre --> Gen["Generate token n+1"]
+    Gen --> KV["With KV cache: attend to n cached keys<br/>O(n) per token"]
+    Gen --> NoKV["Without cache: recompute everything<br/>O(n²) per token"]

@@ -1,0 +1,10 @@
+%% Big O — Payment Reconciliation
+%% Filename: 12-reconciliation.mmd
+%% Concept: Matching n payments to m settlements with nested loops is O(n·m); indexing by ID is O(n + m)
+
+flowchart TB
+    In["n payments · m settlement records"]
+    In --> A["For each payment,<br/>scan all settlements"]
+    In --> B["Build HashMap of settlements by txnId,<br/>then look up each payment"]
+    A --> AR["O(n × m)<br/>50k × 50k = 2.5 billion checks"]
+    B --> BR["O(n + m) average<br/>~100k operations"]

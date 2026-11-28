@@ -1,0 +1,10 @@
+%% Big O — Building Only Visible Rows
+%% Filename: 11-listview-builder.mmd
+%% Concept: Building every row is O(n); lazily building visible rows is O(rows on screen)
+
+flowchart TB
+    Data["10,000 course items"]
+    Data --> Eager["Column / ScrollView with all children"]
+    Data --> Lazy["ListView.builder · FlatList · LazyColumn"]
+    Eager --> ER["Builds 10,000 widgets up front<br/>O(n) time and memory"]
+    Lazy --> LR["Builds ~15 visible rows, recycles as you scroll<br/>O(visible) per frame"]

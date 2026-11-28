@@ -1,0 +1,10 @@
+%% Big O — Why Growth Matters
+%% Filename: 01-growth-intuition.mmd
+%% Concept: Code that is instant for a small school becomes unusable for a district because its work grows as n²
+
+flowchart TB
+    Code["Duplicate check: compare every student<br/>with every other student"]
+    Code --> S["School · 500 students<br/>~125,000 comparisons · instant"]
+    Code --> D["District · 200,000 students<br/>~20 billion comparisons · tens of seconds or more"]
+    S -.- Same["Same code, same phone"]
+    D -.- Same

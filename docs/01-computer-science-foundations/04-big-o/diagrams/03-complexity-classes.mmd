@@ -1,0 +1,13 @@
+%% Big O — Common Complexity Classes
+%% Filename: 03-complexity-classes.mmd
+%% Concept: From fastest-growing to slowest-growing; each step down is dramatically better at scale
+
+flowchart TB
+    C1["O(1) · constant<br/>array index · HashMap get"]
+    C2["O(log n) · logarithmic<br/>binary search · balanced tree"]
+    C3["O(n) · linear<br/>one pass over a list"]
+    C4["O(n log n) · linearithmic<br/>good sorting algorithms"]
+    C5["O(n²) · quadratic<br/>nested loops over the same data"]
+    C6["O(2ⁿ) · exponential<br/>trying every subset"]
+    C1 --> C2 --> C3 --> C4 --> C5 --> C6
+    C6 -.- Note["Down the list = work grows faster as n grows"]
