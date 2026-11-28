@@ -1,0 +1,9 @@
+%% Circular Linked List — Edge Cases
+%% Filename: 08-edge-cases.mmd
+%% Concept: An empty list has no tail; a one-node list points to itself
+
+flowchart TB
+    E["Empty · tail = null"]
+    One["One node"] --> Self["A.next = A · tail = A"]
+    Self -->|"next"| Self
+    E ~~~ One

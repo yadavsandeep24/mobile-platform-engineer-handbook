@@ -1,0 +1,9 @@
+%% Circular Linked List — Rolling Buffer for Sliding-Window Attention
+%% Filename: 13-rolling-kv-buffer.mmd
+%% Concept: With a window of W tokens, token i's keys and values are stored in slot i mod W
+
+flowchart TB
+    W["Window W = 4 slots"] --> T0["tokens 0–3 → slots 0–3"]
+    T0 --> T4["token 4 → slot 0 · overwrites token 0"]
+    T4 --> T5["token 5 → slot 1 · overwrites token 1"]
+    T5 --> M["Memory fixed at W entries<br/>however long the conversation"]

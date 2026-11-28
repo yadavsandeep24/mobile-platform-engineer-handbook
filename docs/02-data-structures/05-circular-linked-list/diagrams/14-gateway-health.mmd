@@ -1,0 +1,9 @@
+%% Circular Linked List — Removing an Unhealthy Gateway
+%% Filename: 14-gateway-health.mmd
+%% Concept: A failing node is unlinked from the circle; rotation continues over the healthy ones
+
+flowchart TB
+    R["A → B → C → A"] --> F["B fails health checks"]
+    F --> U["A.next = C"]
+    U --> N["A → C → A · rotation skips B"]
+    N --> Back["B recovers → insert after the tail"]

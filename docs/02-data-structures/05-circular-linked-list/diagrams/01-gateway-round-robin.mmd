@@ -1,0 +1,11 @@
+%% Circular Linked List — Round-Robin Gateway Selection
+%% Filename: 01-gateway-round-robin.mmd
+%% Concept: After the last gateway, selection wraps around to the first with no special case
+
+flowchart TB
+    subgraph Ring["Payment gateways in a circle"]
+        direction LR
+        A["Gateway A"] --> B["Gateway B"] --> C["Gateway C"]
+    end
+    C -->|"next wraps to"| A
+    Ring -.- Use["Payment 1 → A · 2 → B · 3 → C · 4 → A …"]

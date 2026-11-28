@@ -1,0 +1,8 @@
+%% Circular Linked List — Rotate
+%% Filename: 06-rotate.mmd
+%% Concept: Advancing the tail one step moves the front item to the back without moving any node
+
+flowchart TB
+    B["Order A → B → C · tail = C"] --> R["tail = tail.next"]
+    R --> A["Order B → C → A · tail = A"]
+    A -.- C["O(1) · nothing is unlinked or allocated"]

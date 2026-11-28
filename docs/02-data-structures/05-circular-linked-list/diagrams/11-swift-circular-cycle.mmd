@@ -1,0 +1,9 @@
+%% Circular Linked List — A Circular List Is a Retain Cycle
+%% Filename: 11-swift-circular-cycle.mmd
+%% Concept: Under ARC, strong next references around a circle keep every node alive forever
+
+flowchart TB
+    A["A"] -->|"strong next"| B["B"]
+    B -->|"strong next"| C["C"]
+    C -->|"strong next"| A
+    C -.- Fix["Break the circle before releasing:<br/>tail.next = nil, then drop tail"]

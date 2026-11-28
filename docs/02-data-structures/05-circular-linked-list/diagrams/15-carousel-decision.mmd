@@ -1,0 +1,10 @@
+%% Circular Linked List — Infinite Carousel Decision
+%% Filename: 15-carousel-decision.mmd
+%% Concept: Endless scrolling needs circular access, not copies of the data
+
+flowchart TB
+    S["Featured courses carousel<br/>8 courses · swipe forever"] --> D{"How to loop?"}
+    D -->|"Option A"| A["Repeat the list 1,000 times<br/>8,000 items"]
+    D -->|"Option B"| B["Real list of 8<br/>item = list[position % 8]"]
+    A --> AR["1,000× memory · still ends eventually"]
+    B --> BR["Constant memory · truly circular"]

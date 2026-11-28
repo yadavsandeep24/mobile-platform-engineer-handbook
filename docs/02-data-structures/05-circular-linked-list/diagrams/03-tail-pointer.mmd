@@ -1,0 +1,9 @@
+%% Circular Linked List — One Pointer Is Enough
+%% Filename: 03-tail-pointer.mmd
+%% Concept: Keeping only the tail gives O(1) access to both ends, because the head is tail.next
+
+flowchart TB
+    T["tail"] --> C["C (last)"]
+    C -->|"next"| A["A = tail.next (first)"]
+    A --> B["B"] --> C
+    T -.- Why["Front and back both reachable in O(1)<br/>from a single reference"]

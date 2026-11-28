@@ -1,0 +1,9 @@
+%% Circular Linked List — Remove the First Node
+%% Filename: 05-remove-first.mmd
+%% Concept: Point the tail past the first node; a single-node list becomes empty
+
+flowchart TB
+    R["first = tail.next"] --> Q{"first == tail?<br/>only one node"}
+    Q -->|"yes"| E["tail = null · list empty"]
+    Q -->|"no"| U["tail.next = first.next"]
+    U --> D["O(1)"]

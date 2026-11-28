@@ -1,0 +1,15 @@
+%% Circular Linked List — The Structure
+%% Filename: 02-circular-structure.mmd
+%% Concept: The last node points back to the first instead of to null
+
+flowchart TB
+    subgraph Linear["Singly linked"]
+        direction LR
+        L1["A"] --> L2["B"] --> L3["C"] --> Null["null"]
+    end
+    subgraph Circ["Circular"]
+        direction LR
+        C1["A"] --> C2["B"] --> C3["C"]
+    end
+    C3 -->|"next"| C1
+    Linear ~~~ Circ

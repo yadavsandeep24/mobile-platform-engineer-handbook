@@ -1,0 +1,11 @@
+%% Circular Linked List — Stopping a Traversal
+%% Filename: 07-traversal-stop.mmd
+%% Concept: There is no null at the end, so a loop must stop when it returns to where it started
+
+flowchart TB
+    Start["start = tail.next · node = start"] --> Visit["visit node"]
+    Visit --> Step["node = node.next"]
+    Step --> Q{"node == start?"}
+    Q -->|"no"| Visit
+    Q -->|"yes"| Done["stop · every node visited once"]
+    Q -.- Bug["Testing for null instead → infinite loop"]

@@ -1,0 +1,10 @@
+%% Circular Linked List — Circular Doubly Linked List with One Sentinel
+%% Filename: 09-circular-doubly.mmd
+%% Concept: One sentinel whose next is the first node and whose prev is the last node
+
+flowchart TB
+    S["sentinel"] -->|"next"| A["A"]
+    A -->|"next"| B["B"]
+    B -->|"next"| S
+    S -.->|"prev"| B
+    S -.- N["Empty list: sentinel.next = sentinel.prev = sentinel"]

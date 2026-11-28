@@ -1,0 +1,9 @@
+%% Circular Linked List — Insert at Front or Back
+%% Filename: 04-insert-via-tail.mmd
+%% Concept: Both insertions splice after the tail; inserting at the back also moves the tail
+
+flowchart TB
+    S["new node X"] --> L1["X.next = tail.next"]
+    L1 --> L2["tail.next = X"]
+    L2 --> F["Insert at front: done<br/>X is the new first node"]
+    L2 --> Bk["Insert at back: also tail = X"]

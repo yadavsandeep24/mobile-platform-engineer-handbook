@@ -1,0 +1,8 @@
+%% Circular Linked List — Circular Access over an Array
+%% Filename: 12-infinite-carousel.mmd
+%% Concept: An index taken modulo the size makes an array behave like a circle
+
+flowchart TB
+    P["Carousel position p · 0, 1, 2, 3, 4, …"] --> M["item = courses[p % 3]"]
+    M --> Seq["p: 0 1 2 3 4 5 6<br/>item: C0 C1 C2 C0 C1 C2 C0"]
+    Seq -.- N["Endless scrolling over 3 real items<br/>no repeated copies in memory"]
