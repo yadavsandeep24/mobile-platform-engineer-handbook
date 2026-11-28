@@ -1,0 +1,10 @@
+%% Prefix Sum — Worked Trace
+%% Filename: 07-trace.mmd
+%% Concept: Counting PayFlow runs whose net change is zero
+
+flowchart TB
+    S1["+500 → prefix 500 · seen 0 times · total 0"] --> S2["−200 → prefix 300 · total 0"]
+    S2 --> S3["−300 → prefix 0 · seen once · total 1"]
+    S3 --> S4["+400 → prefix 400 · total 1"]
+    S4 --> S5["−400 → prefix 0 · seen twice · total 3"]
+    S5 --> S6["+100 → prefix 100 · total 3"]

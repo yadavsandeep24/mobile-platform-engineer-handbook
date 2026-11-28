@@ -1,0 +1,9 @@
+%% Prefix Sum — Two-Dimensional Prefix Sums
+%% Filename: 09-2d-prefix.mmd
+%% Concept: A summed-area table answers any rectangle sum with four lookups
+
+flowchart TB
+    T["S[r][c] = sum of the rectangle<br/>from the top-left corner to r, c"]
+    T --> Q["Rectangle sum =<br/>S[r2][c2] − S[r1][c2] − S[r2][c1] + S[r1][c1]"]
+    Q --> W["The last term adds back<br/>the corner subtracted twice"]
+    W --> O["O(1) per rectangle after O(rows × cols) build"]

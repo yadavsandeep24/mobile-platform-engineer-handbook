@@ -1,0 +1,9 @@
+%% Prefix Sum — Weighted Random Choice
+%% Filename: 13-weighted-sampling.mmd
+%% Concept: Prefix sums of weights plus a binary search pick items in proportion to their weight
+
+flowchart TB
+    W["Flashcard weights: 1 · 4 · 2 · 3"]
+    W --> P["Prefix: 1 · 5 · 7 · 10"]
+    P --> R["Random r in 0 until 10 → r = 6"]
+    R --> B["First prefix #gt; 6 → index 2<br/>third card"]

@@ -1,0 +1,10 @@
+%% Prefix Sum — Summing a Range Every Time vs Once
+%% Filename: 01-range-query.mmd
+%% Concept: Precomputing running totals turns each range sum into one subtraction
+
+flowchart TB
+    Q["Total study minutes between<br/>any two dates the teacher picks"]
+    Q --> N["Add up every day in the range<br/>on every slider move"]
+    Q --> P["Build running totals once<br/>subtract two of them per query"]
+    N --> NR["O(range length) per query"]
+    P --> PR["O(n) once · O(1) per query"]

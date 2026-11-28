@@ -1,0 +1,9 @@
+%% Prefix Sum — Equal Prefixes Mean a Zero-Sum Run
+%% Filename: 05-zero-sum.mmd
+%% Concept: If the running total repeats, everything between the two points sums to zero
+
+flowchart TB
+    A["Running net: 500 · 300 · 0 · 400 · 0 · 100"]
+    A --> B["0 appears at the start,<br/>after item 2 and after item 4"]
+    B --> C["Each pair of equal prefixes<br/>marks a run that nets to zero"]
+    C --> D["3 pairs → 3 zero-net runs"]

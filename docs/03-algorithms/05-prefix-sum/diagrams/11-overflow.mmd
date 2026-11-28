@@ -1,0 +1,9 @@
+%% Prefix Sum — Running Totals Overflow
+%% Filename: 11-overflow.mmd
+%% Concept: Cumulative sums grow far beyond individual values, so they need wide integer types
+
+flowchart TB
+    V["Each payment fits in Int<br/>max about ₹2.1 crore in paise"]
+    V --> P["A year of merchant payments<br/>sums to far more"]
+    P --> O["Int prefix wraps negative"]
+    O --> F["Use Long for prefix sums<br/>amounts in paise"]

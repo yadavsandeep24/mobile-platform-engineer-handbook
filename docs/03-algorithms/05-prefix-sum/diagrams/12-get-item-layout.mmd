@@ -1,0 +1,9 @@
+%% Prefix Sum — Item Offsets for a Virtualized List
+%% Filename: 12-get-item-layout.mmd
+%% Concept: Each row's offset is the prefix sum of the heights above it
+
+flowchart TB
+    H["Row heights: 64 · 120 · 64 · 200 · 64"]
+    H --> P["Offsets: 0 · 64 · 184 · 248 · 448"]
+    P --> G["getItemLayout(index)<br/>length = height · offset = prefix"]
+    G --> J["Jump to row 4 instantly<br/>no measuring rows 0–3"]
