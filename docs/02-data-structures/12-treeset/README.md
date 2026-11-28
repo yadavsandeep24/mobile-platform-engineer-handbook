@@ -278,7 +278,7 @@ flowchart TB
 | Sorted array | O(n): one slot per element |
 | `TreeMap<E, Int>` multiset | O(distinct elements) |
 
-Sorted sets that grow with time — payment timestamps, seen reminders — need pruning: `headSet(cutoff).clear()` removes everything older than a cutoff in O(log n + k).
+Sorted sets that grow with time — payment timestamps, seen reminders — need pruning: `headSet(cutoff).clear()` removes everything older than a cutoff — one O(log n) tree deletion per removed element, so O(k log n) for k elements.
 
 ---
 
@@ -411,7 +411,7 @@ class ReminderScheduler(
 ```
 
 * Only one OS alarm exists at a time — for `first()` — instead of one per reminder.
-* `headSet(now, true).clear()` removes all due reminders in O(log n + k).
+* `headSet(now, true).clear()` removes all due reminders — O(log n) per removed reminder.
 * In a real app, persist the reminders (Room) and re-register on boot. WorkManager suits work that doesn't need a precise time.
 
 <!-- diagram: diagrams/08-earliest-first.mmd -->
