@@ -1,0 +1,17 @@
+%% Concurrency Basics — Lost Update
+%% Filename: 05-lost-update.mmd
+%% Concept: count++ is read, add, write; interleaving two of them loses one increment
+
+sequenceDiagram
+    participant A as Thread A
+    participant M as count (memory)
+    participant B as Thread B
+
+    Note over M: count = 41
+    A->>M: read → 41
+    B->>M: read → 41
+    A->>A: 41 + 1 = 42
+    B->>B: 41 + 1 = 42
+    A->>M: write 42
+    B->>M: write 42
+    Note over M: count = 42, expected 43

@@ -1,0 +1,11 @@
+%% Concurrency Basics — Structured Concurrency
+%% Filename: 11-structured-concurrency.mmd
+%% Concept: Child tasks belong to a parent scope; cancelling the scope cancels them all
+
+flowchart TB
+    Scope["viewModelScope<br/>cancelled when the screen goes away"]
+    Scope --> Load["loadDashboard()"]
+    Load --> A["async: profile"]
+    Load --> B["async: attendance"]
+    Load --> C["async: assignments"]
+    A -.- E["If one child fails, siblings are cancelled<br/>and the error reaches the parent"]

@@ -33,7 +33,11 @@
     - [Homework](/docs/01-computer-science-foundations/06-references/homework.md)
     - [Revision Sheet](/docs/01-computer-science-foundations/06-references/revision.md)
     - [Cheat Sheet](/docs/01-computer-science-foundations/06-references/cheatsheet.md)
-  - <span class="soon">7. Concurrency Basics · coming soon</span>
+  - [7. Concurrency Basics](/docs/01-computer-science-foundations/07-concurrency-basics/README.md)
+    - [Interview Questions](/docs/01-computer-science-foundations/07-concurrency-basics/interview.md)
+    - [Homework](/docs/01-computer-science-foundations/07-concurrency-basics/homework.md)
+    - [Revision Sheet](/docs/01-computer-science-foundations/07-concurrency-basics/revision.md)
+    - [Cheat Sheet](/docs/01-computer-science-foundations/07-concurrency-basics/cheatsheet.md)
 
 - **Volume 2 · Data Structures**
   - <span class="soon">1. Arrays · coming soon</span>

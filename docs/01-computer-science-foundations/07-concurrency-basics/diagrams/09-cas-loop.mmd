@@ -1,0 +1,9 @@
+%% Concurrency Basics — Compare-and-Set
+%% Filename: 09-cas-loop.mmd
+%% Concept: An atomic update succeeds only if the value hasn't changed since you read it; otherwise retry
+
+flowchart TB
+    R["Read current value · 41"] --> C["Compute new value · 42"]
+    C --> CAS{"compareAndSet(41, 42)<br/>is it still 41?"}
+    CAS -->|"yes"| Done["Written atomically"]
+    CAS -->|"no · another thread changed it"| R

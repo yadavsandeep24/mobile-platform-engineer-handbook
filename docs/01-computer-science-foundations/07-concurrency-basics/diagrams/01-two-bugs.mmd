@@ -1,0 +1,10 @@
+%% Concurrency Basics — Two Concurrency Bugs
+%% Filename: 01-two-bugs.mmd
+%% Concept: Interleaved operations on shared state cause lost updates and duplicate actions
+
+flowchart TB
+    Shared["Shared state<br/>successCount · paymentInProgress"]
+    T1["Coroutine A"] --> Shared
+    T2["Coroutine B"] --> Shared
+    Shared --> L["Lost update<br/>two increments, count goes up by one"]
+    Shared --> D["Check-then-act race<br/>both see 'not in progress' → two payments"]

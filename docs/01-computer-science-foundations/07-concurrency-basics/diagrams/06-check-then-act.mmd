@@ -1,0 +1,14 @@
+%% Concurrency Basics — Check-Then-Act Race
+%% Filename: 06-check-then-act.mmd
+%% Concept: Checking a condition and acting on it must be one atomic step
+
+sequenceDiagram
+    participant T1 as Tap 1
+    participant F as inProgress
+    participant T2 as Tap 2
+
+    T1->>F: check → false
+    T2->>F: check → false
+    T1->>F: set true · start payment
+    T2->>F: set true · start payment
+    Note over T1,T2: Two payments for one order

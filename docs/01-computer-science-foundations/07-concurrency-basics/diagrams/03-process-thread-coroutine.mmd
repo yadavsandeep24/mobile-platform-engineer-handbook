@@ -1,0 +1,10 @@
+%% Concurrency Basics — Processes, Threads, Coroutines
+%% Filename: 03-process-thread-coroutine.mmd
+%% Concept: Processes isolate memory; threads share a heap; coroutines are lightweight tasks scheduled onto threads
+
+flowchart TB
+    P["Process · own address space<br/>isolated from other apps"]
+    P --> T1["Thread · own stack<br/>shares the process heap"]
+    P --> T2["Thread · own stack"]
+    T1 --> C1["Coroutines · suspended state on the heap<br/>many per thread"]
+    T2 --> C2["Coroutines"]

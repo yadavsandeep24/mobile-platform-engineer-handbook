@@ -1,0 +1,10 @@
+%% Concurrency Basics — Token Refresh Stampede
+%% Filename: 15-token-refresh-decision.mmd
+%% Concept: When many requests see an expired token at once, refresh it once and let the others wait
+
+flowchart TB
+    S["5 requests get 401 at the same time"] --> D{"Who refreshes?"}
+    D -->|"Option A"| A["Every request refreshes"]
+    D -->|"Option B"| B["One refresh behind a Mutex<br/>others wait, then reuse the new token"]
+    A --> AR["5 refresh calls · tokens overwrite each other<br/>refresh tokens may be invalidated → logout"]
+    B --> BR["1 refresh call · all 5 retry with one token"]

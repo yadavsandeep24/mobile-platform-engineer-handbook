@@ -1,0 +1,10 @@
+%% Concurrency Basics — Deadlock
+%% Filename: 08-deadlock.mmd
+%% Concept: Two tasks each hold one lock and wait for the other's — neither can proceed
+
+flowchart TB
+    A["Task A holds walletLock"] -->|"waits for"| LB["ledgerLock"]
+    B["Task B holds ledgerLock"] -->|"waits for"| LA["walletLock"]
+    LB -.->|"held by"| B
+    LA -.->|"held by"| A
+    A -.- Fix["Fix: always take locks in the same order,<br/>or hold only one lock at a time"]

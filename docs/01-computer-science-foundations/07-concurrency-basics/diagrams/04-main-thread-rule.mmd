@@ -1,0 +1,10 @@
+%% Concurrency Basics — The Main Thread Rule
+%% Filename: 04-main-thread-rule.mmd
+%% Concept: The main thread only handles input and UI; slow work moves to background threads and reports back
+
+flowchart TB
+    Tap["User taps 'Load report'"] --> Main["Main thread<br/>input · layout · drawing"]
+    Main -->|"launch"| BG["Background thread<br/>network · disk · heavy compute"]
+    BG -->|"result"| Main
+    Main --> UI["Update UI"]
+    Main -.- Bad["Blocking the main thread → frozen UI<br/>Android ANR after ~5 s · iOS watchdog"]

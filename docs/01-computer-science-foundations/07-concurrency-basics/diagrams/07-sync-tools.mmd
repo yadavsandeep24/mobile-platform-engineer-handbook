@@ -1,0 +1,24 @@
+%% Concurrency Basics — Ways to Make Shared State Safe
+%% Filename: 07-sync-tools.mmd
+%% Concept: Prefer not sharing mutable state; lock or use atomics only where you must
+
+flowchart TB
+    Q{"Shared mutable state?"}
+
+    subgraph Avoid["First choice · avoid sharing it"]
+        direction TB
+        A1["Immutability — share values that never change"]
+        A2["Confinement — one thread or actor owns it"]
+        A3["Message passing — channels, flows, actors"]
+        A1 ~~~ A2 ~~~ A3
+    end
+
+    subgraph Share["If you must share it"]
+        direction TB
+        B1["Atomics — single-variable updates"]
+        B2["Locks / Mutex — multi-step critical sections"]
+        B1 ~~~ B2
+    end
+
+    Q --> Avoid
+    Avoid --> Share

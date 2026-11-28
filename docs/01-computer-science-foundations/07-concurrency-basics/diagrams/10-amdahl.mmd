@@ -1,0 +1,10 @@
+%% Concurrency Basics — Amdahl's Law
+%% Filename: 10-amdahl.mmd
+%% Concept: The serial part of a task limits the speedup from adding cores
+
+flowchart TB
+    T["Task: 90% parallelizable · 10% serial"]
+    T --> C2["2 cores → 1.8×"]
+    T --> C4["4 cores → 3.1×"]
+    T --> C8["8 cores → 4.7×"]
+    T --> Inf["Unlimited cores → at most 10×"]

@@ -1,0 +1,13 @@
+%% Concurrency Basics — Out-of-Order Responses
+%% Filename: 14-stale-response.mmd
+%% Concept: A slow, older request can finish after a newer one and overwrite fresh results
+
+sequenceDiagram
+    participant UI as Search box
+    participant API as Server
+
+    UI->>API: search "ra"
+    UI->>API: search "rahul"
+    API-->>UI: results for "rahul" (fast)
+    API-->>UI: results for "ra" (slow)
+    Note over UI: Screen shows "ra" results for the query "rahul"

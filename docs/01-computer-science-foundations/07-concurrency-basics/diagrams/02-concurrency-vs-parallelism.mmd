@@ -1,0 +1,19 @@
+%% Concurrency Basics — Concurrency vs Parallelism
+%% Filename: 02-concurrency-vs-parallelism.mmd
+%% Concept: Concurrency is structuring work as overlapping tasks; parallelism is running tasks at the same instant
+
+flowchart TB
+    subgraph Conc["Concurrency · one core"]
+        direction LR
+        C1["A"] --> C2["B"] --> C3["A"] --> C4["B"]
+    end
+    Conc --> CR["Tasks take turns<br/>progress overlaps in time"]
+
+    CR ~~~ Par
+
+    subgraph Par["Parallelism · two cores"]
+        direction TB
+        P1["Core 1: A A A A"]
+        P2["Core 2: B B B B"]
+    end
+    Par --> PR["Tasks run at the same instant"]

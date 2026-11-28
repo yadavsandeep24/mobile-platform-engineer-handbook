@@ -1,0 +1,15 @@
+%% Concurrency Basics — Interleaving at await in Dart
+%% Filename: 12-dart-await-interleaving.mmd
+%% Concept: One thread, but other code runs at every await — state checked before an await may be stale after it
+
+sequenceDiagram
+    participant A as submit() call 1
+    participant L as Event loop
+    participant B as submit() call 2
+
+    A->>A: check: not submitting
+    A->>L: await api.pay()
+    L->>B: run next event
+    B->>B: check: still not submitting
+    B->>L: await api.pay()
+    Note over A,B: Single-threaded, yet two payments

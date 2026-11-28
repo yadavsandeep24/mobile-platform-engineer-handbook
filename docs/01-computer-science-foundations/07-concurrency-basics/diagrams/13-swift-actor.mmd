@@ -1,0 +1,12 @@
+%% Concurrency Basics — Swift Actors
+%% Filename: 13-swift-actor.mmd
+%% Concept: An actor processes one request at a time, so its state can't be raced
+
+flowchart TB
+    T1["Task 1: await ledger.record(p1)"] --> Box
+    T2["Task 2: await ledger.record(p2)"] --> Box
+    subgraph Box["actor PaymentLedger"]
+        direction TB
+        Q["Calls run one at a time"] --> S["Private state<br/>no data races"]
+    end
+    Box -.- Note["Re-entrancy: state can change across an await inside the actor"]
