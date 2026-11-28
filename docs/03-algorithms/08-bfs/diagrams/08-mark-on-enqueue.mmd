@@ -1,0 +1,9 @@
+%% BFS — Mark When Enqueued
+%% Filename: 08-mark-on-enqueue.mmd
+%% Concept: Marking nodes visited on enqueue keeps each node in the queue once
+
+flowchart TB
+    Q["When to mark visited?"]
+    Q --> E["On enqueue<br/>200 × 200 grid: 40,000 enqueues"]
+    Q --> D["On dequeue<br/>same grid: 79,601 enqueues"]
+    D --> W["Duplicates waste time and memory"]

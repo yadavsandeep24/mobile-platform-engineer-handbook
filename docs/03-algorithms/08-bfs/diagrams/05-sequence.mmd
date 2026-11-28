@@ -1,0 +1,13 @@
+%% BFS — BFS over Time
+%% Filename: 05-sequence.mmd
+%% Concept: A sequence view of the queue during a search
+
+sequenceDiagram
+    participant Q as Queue
+    participant V as Visited
+    Q->>V: start A, distance 0
+    Q->>V: dequeue A, enqueue B and C at 1
+    Q->>V: dequeue B, enqueue D at 2
+    Q->>V: dequeue C, D already seen
+    Q->>V: dequeue D, enqueue E at 3
+    Note over Q,V: E reached in 3 steps

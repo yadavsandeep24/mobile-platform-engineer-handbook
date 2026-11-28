@@ -1,0 +1,10 @@
+%% BFS — Rebuilding the Route
+%% Filename: 07-path-rebuild.mmd
+%% Concept: Parent links lead back from the goal to the start
+
+flowchart TB
+    R["R (3,5)"] --> P1["(2,5)"]
+    P1 --> P2["(2,4) · (2,3) · (2,2)"]
+    P2 --> P3["(1,2) · (0,2) · (0,1)"]
+    P3 --> S["S (0,0)"]
+    S --> O["Reverse the list: the route from S to R"]

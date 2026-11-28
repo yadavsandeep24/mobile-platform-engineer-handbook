@@ -1,0 +1,8 @@
+%% BFS — Multi-Source BFS
+%% Filename: 09-multi-source.mmd
+%% Concept: Starting from every exit at once gives each seat its distance to the nearest exit
+
+flowchart TB
+    E["Enqueue every exit at distance 0"] --> B["Run one BFS"]
+    B --> D["Each seat's distance =<br/>steps to its nearest exit"]
+    D --> C["One O(V + E) pass<br/>instead of one BFS per exit"]

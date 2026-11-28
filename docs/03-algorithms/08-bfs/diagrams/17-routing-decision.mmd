@@ -1,0 +1,10 @@
+%% BFS — Campus Routing Decision
+%% Filename: 17-routing-decision.mmd
+%% Concept: Comparing on-demand BFS with precomputed all-pairs distances
+
+flowchart TB
+    S["Route between any two points<br/>4,900 walkable cells"] --> D{"Approach?"}
+    D -->|"Option A"| A["BFS per request"]
+    D -->|"Option B"| B["Precompute all-pairs distances"]
+    A --> AR["~27 µs per route measured<br/>no extra storage"]
+    B --> BR["O(1) lookups<br/>~46–92 MB table"]

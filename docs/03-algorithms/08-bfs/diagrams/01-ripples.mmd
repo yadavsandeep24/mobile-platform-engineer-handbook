@@ -1,0 +1,9 @@
+%% BFS — Exploring in Rings
+%% Filename: 01-ripples.mmd
+%% Concept: BFS reaches everything one step away, then two steps, then three
+
+flowchart TB
+    S["Start: the gate"] --> R1["Ring 1 · cells 1 step away"]
+    R1 --> R2["Ring 2 · cells 2 steps away"]
+    R2 --> R3["… ring by ring …"]
+    R3 --> G["First time the room is reached<br/>= shortest route"]

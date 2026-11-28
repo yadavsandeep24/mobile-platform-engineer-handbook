@@ -1,0 +1,11 @@
+%% BFS — Levels in the Queue
+%% Filename: 03-levels.mmd
+%% Concept: The queue always holds at most two adjacent levels
+
+flowchart TB
+    subgraph Q["Queue, front to back"]
+        direction LR
+        A["level d nodes"] --- B["level d + 1 nodes"]
+    end
+    Q --> R["Front nodes are never farther<br/>than back nodes"]
+    R --> S["Nodes leave in order of distance"]

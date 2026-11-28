@@ -1,0 +1,9 @@
+%% BFS — When Steps Aren't Equal
+%% Filename: 10-weighted.mmd
+%% Concept: BFS counts edges; weighted costs need Dijkstra
+
+flowchart TB
+    Q{"Do all moves cost the same?"}
+    Q -->|"yes"| B["BFS · O(V + E)"]
+    Q -->|"costs 0 or 1"| Z["0-1 BFS with a deque"]
+    Q -->|"different costs"| D["Dijkstra with a heap<br/>O((V + E) log V)"]

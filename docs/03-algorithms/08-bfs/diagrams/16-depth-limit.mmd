@@ -1,0 +1,9 @@
+%% BFS — Depth-Limited BFS
+%% Filename: 16-depth-limit.mmd
+%% Concept: Stopping after k levels bounds the work for nearby-only questions
+
+flowchart TB
+    S["Need: items within k hops"] --> L["Process level by level"]
+    L --> Q{"Level = k?"}
+    Q -->|"no"| L
+    Q -->|"yes"| Stop["Stop expanding<br/>work bounded by the k-hop neighbourhood"]

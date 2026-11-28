@@ -1,0 +1,14 @@
+%% BFS — Worked Example Floor Plan
+%% Filename: 06-floor-plan.mmd
+%% Concept: A 4 × 6 floor plan with walls, from the entrance S to room R
+
+flowchart TB
+    subgraph G["Floor plan · X is a wall"]
+        direction TB
+        r0["S . . X . ."]
+        r1[". X . X . X"]
+        r2[". X . . . ."]
+        r3[". . . X X R"]
+        r0 ~~~ r1 ~~~ r2 ~~~ r3
+    end
+    G --> A["BFS distance to R: 8 steps"]

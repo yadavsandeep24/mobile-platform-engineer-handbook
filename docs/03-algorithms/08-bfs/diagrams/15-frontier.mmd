@@ -1,0 +1,9 @@
+%% BFS — Frontier Memory
+%% Filename: 15-frontier.mmd
+%% Concept: BFS stores a whole level; DFS stores a path
+
+flowchart TB
+    W["Wide, shallow graph"] --> B["BFS frontier can be huge"]
+    D["Narrow, deep graph"] --> F["DFS stack can be huge"]
+    B --> C["Choose by the shape<br/>and by what you need to find"]
+    F --> C

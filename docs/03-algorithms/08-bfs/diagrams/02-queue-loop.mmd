@@ -1,0 +1,10 @@
+%% BFS — The BFS Loop
+%% Filename: 02-queue-loop.mmd
+%% Concept: Dequeue a node, enqueue its unvisited neighbours, repeat
+
+flowchart TB
+    I["Mark start visited · enqueue it"] --> D["Dequeue the oldest node"]
+    D --> N["For each neighbour not visited:<br/>mark it, record parent and distance, enqueue"]
+    N --> Q{"Queue empty?"}
+    Q -->|"no"| D
+    Q -->|"yes"| E["Every reachable node has its distance"]

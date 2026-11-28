@@ -1,0 +1,9 @@
+%% BFS — Why BFS Finds Shortest Paths
+%% Filename: 04-why-shortest.mmd
+%% Concept: A node is first reached from the closest possible level
+
+flowchart TB
+    A["All nodes at distance d are dequeued<br/>before any at distance d + 1"]
+    A --> B["A node first discovered from level d<br/>gets distance d + 1"]
+    B --> C["A shorter route would have discovered it<br/>from an earlier level, which ran first"]
+    C --> D["So the first discovery is a shortest path"]
