@@ -1,0 +1,8 @@
+%% Dynamic Arrays — Append When There's Room
+%% Filename: 03-append-with-room.mmd
+%% Concept: Most appends write into a spare slot in O(1)
+
+flowchart TB
+    A["add(F)"] --> Q{"size < capacity?"}
+    Q -->|"yes · 5 < 8"| W["elements[5] = F<br/>size = 6"]
+    W --> O["O(1)"]

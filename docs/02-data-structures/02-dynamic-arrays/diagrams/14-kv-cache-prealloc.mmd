@@ -1,0 +1,10 @@
+%% Dynamic Arrays — Preallocating Large Buffers
+%% Filename: 14-kv-cache-prealloc.mmd
+%% Concept: Growing a huge buffer means huge copies and a memory spike; reserving it once avoids both
+
+flowchart TB
+    KV["KV cache for up to 4,096 tokens"]
+    KV --> Grow["Grow as tokens arrive"]
+    KV --> Pre["Reserve full size at session start"]
+    Grow --> GR["Copies of hundreds of MB<br/>2.5× peak during a resize · stalls mid-answer"]
+    Pre --> PR["One allocation · steady latency<br/>fails early if memory is short"]

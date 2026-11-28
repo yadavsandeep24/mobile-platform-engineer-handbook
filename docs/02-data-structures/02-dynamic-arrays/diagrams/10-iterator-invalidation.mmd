@@ -1,0 +1,10 @@
+%% Dynamic Arrays — Modifying While Iterating
+%% Filename: 10-iterator-invalidation.mmd
+%% Concept: Changing the list during a for-each loop shifts elements under the iterator
+
+flowchart TB
+    L["for (s in students) if (s.left) students.remove(s)"]
+    L --> Shift["remove shifts later elements left"]
+    Shift --> Skip["The iterator's position is now wrong<br/>it could skip an element"]
+    Skip --> CME["JVM: ConcurrentModificationException<br/>Dart: ConcurrentModificationError"]
+    CME --> Fix["Fix: removeAll { } / removeWhere / iterator.remove()"]

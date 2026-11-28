@@ -1,0 +1,11 @@
+%% Dynamic Arrays — ArrayDeque: A Circular Dynamic Array
+%% Filename: 11-arraydeque.mmd
+%% Concept: Tracking a head index lets a growable array add and remove at both ends in O(1)
+
+flowchart TB
+    subgraph Ring["backing array · capacity 8"]
+        direction LR
+        S0["E"] --- S1["F"] --- S2["·"] --- S3["·"] --- S4["·"] --- S5["B"] --- S6["C"] --- S7["D"]
+    end
+    H["head = 5"] --> Ring
+    Ring --> Ops["addFirst / removeFirst / addLast / removeLast<br/>O(1) amortized · no shifting"]

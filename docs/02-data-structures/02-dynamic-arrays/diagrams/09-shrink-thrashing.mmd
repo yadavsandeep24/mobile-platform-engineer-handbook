@@ -1,0 +1,9 @@
+%% Dynamic Arrays — Shrinking Without Thrashing
+%% Filename: 09-shrink-thrashing.mmd
+%% Concept: Shrinking at half-full can resize on every operation; shrinking at quarter-full can't
+
+flowchart TB
+    Bad["Grow when full · shrink when half full"]
+    Bad --> BL["At the boundary: add → grow, remove → shrink,<br/>add → grow … O(n) every operation"]
+    Good["Grow when full · shrink when a quarter full"]
+    Good --> GL["After any resize, many operations<br/>must happen before the next one"]

@@ -45,7 +45,11 @@
     - [Homework](/docs/02-data-structures/01-arrays/homework.md)
     - [Revision Sheet](/docs/02-data-structures/01-arrays/revision.md)
     - [Cheat Sheet](/docs/02-data-structures/01-arrays/cheatsheet.md)
-  - <span class="soon">2. Dynamic Arrays · coming soon</span>
+  - [2. Dynamic Arrays](/docs/02-data-structures/02-dynamic-arrays/README.md)
+    - [Interview Questions](/docs/02-data-structures/02-dynamic-arrays/interview.md)
+    - [Homework](/docs/02-data-structures/02-dynamic-arrays/homework.md)
+    - [Revision Sheet](/docs/02-data-structures/02-dynamic-arrays/revision.md)
+    - [Cheat Sheet](/docs/02-data-structures/02-dynamic-arrays/cheatsheet.md)
   - <span class="soon">3. Linked List · coming soon</span>
   - <span class="soon">4. Doubly Linked List · coming soon</span>
   - <span class="soon">5. Circular Linked List · coming soon</span>

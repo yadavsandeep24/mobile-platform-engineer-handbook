@@ -1,0 +1,9 @@
+%% Dynamic Arrays — Peak Memory During a Resize
+%% Filename: 08-peak-during-resize.mmd
+%% Concept: While copying, the old and new backing arrays exist at the same time
+
+flowchart TB
+    Old["Old array · n slots"] --> Copy["Copying…"]
+    New["New array · 1.5n slots"] --> Copy
+    Copy --> Peak["Momentary peak ≈ 2.5n slots"]
+    Peak --> After["Old array freed · 1.5n slots remain"]

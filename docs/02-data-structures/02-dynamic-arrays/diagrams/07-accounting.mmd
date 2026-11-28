@@ -1,0 +1,18 @@
+%% Dynamic Arrays — The Accounting View of Amortized Cost
+%% Filename: 07-accounting.mmd
+%% Concept: Charge each append a little extra; the savings pay for the next resize
+
+flowchart TB
+    P["Charge 3 units per append (doubling)"]
+
+    subgraph Split["Where the 3 units go"]
+        direction TB
+        W["1 · write this element now"]
+        S1["1 · saved to copy this element later"]
+        S2["1 · saved to copy an older element later"]
+        W ~~~ S1 ~~~ S2
+    end
+
+    P --> Split
+    Split --> R["At each resize, the savings cover every copy"]
+    R --> O["Constant cost per append · amortized O(1)"]

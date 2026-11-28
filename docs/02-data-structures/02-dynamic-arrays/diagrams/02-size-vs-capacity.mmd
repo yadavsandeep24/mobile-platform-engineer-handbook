@@ -1,0 +1,11 @@
+%% Dynamic Arrays — Size vs Capacity
+%% Filename: 02-size-vs-capacity.mmd
+%% Concept: A dynamic array owns a backing array with spare slots; size counts only the used ones
+
+flowchart TB
+    subgraph Backing["Backing array · capacity 8"]
+        direction LR
+        U0["A"] --- U1["B"] --- U2["C"] --- U3["D"] --- U4["E"] --- F0["·"] --- F1["·"] --- F2["·"]
+    end
+    Backing --> S["size = 5 · valid indexes 0..4"]
+    Backing --> C["capacity = 8 · room for 3 more appends"]

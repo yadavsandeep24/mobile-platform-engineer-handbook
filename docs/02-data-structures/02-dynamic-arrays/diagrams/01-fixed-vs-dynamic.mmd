@@ -1,0 +1,10 @@
+%% Dynamic Arrays — Why Fixed Arrays Aren't Enough
+%% Filename: 01-fixed-vs-dynamic.mmd
+%% Concept: A dynamic array keeps O(1) indexing but grows when the count isn't known in advance
+
+flowchart TB
+    Import["Import students from a CSV<br/>count unknown until the end"]
+    Import --> Fixed["Fixed array<br/>guess a size"]
+    Import --> Dyn["Dynamic array<br/>ArrayList · Dart List · Swift Array"]
+    Fixed --> FR["Too small → overflow<br/>too big → wasted memory"]
+    Dyn --> DR["Grows automatically<br/>still O(1) access by index"]

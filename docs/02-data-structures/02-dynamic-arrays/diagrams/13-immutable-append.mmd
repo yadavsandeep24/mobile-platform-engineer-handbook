@@ -1,0 +1,9 @@
+%% Dynamic Arrays — Immutable Appends Copy Everything
+%% Filename: 13-immutable-append.mmd
+%% Concept: Building a list with list + item in a loop copies the whole list each time
+
+flowchart TB
+    Loop["repeat n times: list = list + item"]
+    Loop --> Each["Each step copies the current list<br/>1 + 2 + … + n"]
+    Each --> Total["O(n²) total"]
+    Loop --> Better["Build mutably, then expose read-only<br/>buildList { } · one O(n) pass"]

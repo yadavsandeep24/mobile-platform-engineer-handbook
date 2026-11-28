@@ -1,0 +1,9 @@
+%% Dynamic Arrays — Android ArrayMap
+%% Filename: 12-arraymap.mmd
+%% Concept: A small map stored in two growable arrays: sorted hashes and interleaved keys and values
+
+flowchart TB
+    M["ArrayMap#lt;String, Int#gt;"]
+    M --> H["hashes: sorted IntArray<br/>binary search · O(log n)"]
+    M --> KV["array: key0, value0, key1, value1, …"]
+    H --> T["Far less memory than HashMap<br/>slower for large maps"]

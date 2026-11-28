@@ -1,0 +1,9 @@
+%% Dynamic Arrays — Append When Full
+%% Filename: 04-append-resize.mmd
+%% Concept: When full, allocate a larger array, copy everything, then append
+
+flowchart TB
+    A["add(I) · size 8 = capacity 8"] --> N["Allocate new array<br/>capacity 12 (1.5×)"]
+    N --> C["Copy 8 elements across · O(n)"]
+    C --> Sw["Point to the new array<br/>old one becomes garbage"]
+    Sw --> W["elements[8] = I · size 9"]

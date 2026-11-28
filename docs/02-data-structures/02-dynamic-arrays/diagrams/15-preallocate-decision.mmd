@@ -1,0 +1,10 @@
+%% Dynamic Arrays — Preallocate or Grow?
+%% Filename: 15-preallocate-decision.mmd
+%% Concept: When the final size is known, reserve it once
+
+flowchart TB
+    S["Import 100,000 students<br/>count known from the file header"] --> D{"How to build the list?"}
+    D -->|"Option A"| A["mutableListOf() and append"]
+    D -->|"Option B"| B["ArrayList(100_000) and append"]
+    A --> AR["24 resizes · ~213,000 copies<br/>2.5× peak at the last resize"]
+    B --> BR["0 resizes · 0 copies<br/>exactly the memory needed"]

@@ -1,0 +1,10 @@
+%% Dynamic Arrays — Geometric vs Additive Growth
+%% Filename: 06-geometric-vs-additive.mmd
+%% Concept: Growing by a constant amount makes appends O(n) on average; growing by a factor makes them O(1)
+
+flowchart TB
+    G["Fill to 100,000 items"]
+    G --> Geo["Grow ×1.5 each time<br/>24 resizes · ~213,000 copies"]
+    G --> Add["Grow +10 each time<br/>~10,000 resizes · ~500 million copies"]
+    Geo --> GR["Amortized O(1) per append"]
+    Add --> AR["O(n) per append on average<br/>O(n²) in total"]
