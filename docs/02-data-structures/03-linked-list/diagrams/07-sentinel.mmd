@@ -1,0 +1,7 @@
+%% Linked List — Sentinel (Dummy) Head
+%% Filename: 07-sentinel.mmd
+%% Concept: A permanent dummy node in front removes the special case for the first element
+
+flowchart TB
+    D["dummy (no value)"] --> A["A"] --> B["B"] --> C["C"]
+    D -.- Rule["Every real node now has a predecessor<br/>insert and remove use one code path"]

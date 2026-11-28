@@ -1,0 +1,9 @@
+%% Linked List — Reversing In Place
+%% Filename: 08-reverse.mmd
+%% Concept: Walk the list once, turning each next reference around
+
+flowchart TB
+    Start["prev = null · curr = A<br/>A → B → C → null"] --> St1["save next = B · A.next = null<br/>prev = A · curr = B"]
+    St1 --> St2["save next = C · B.next = A<br/>prev = B · curr = C"]
+    St2 --> St3["save next = null · C.next = B<br/>prev = C · curr = null"]
+    St3 --> Done["head = prev<br/>C → B → A → null · O(n) time, O(1) space"]

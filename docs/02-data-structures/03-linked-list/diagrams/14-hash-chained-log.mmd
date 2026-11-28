@@ -1,0 +1,8 @@
+%% Linked List — Hash-Chained Audit Log
+%% Filename: 14-hash-chained-log.mmd
+%% Concept: Each entry stores the hash of the previous one, so editing any entry breaks every link after it
+
+flowchart TB
+    E1["Entry 1 · payment created<br/>prevHash = 0"] --> E2["Entry 2 · authorized<br/>prevHash = hash(E1)"]
+    E2 --> E3["Entry 3 · captured<br/>prevHash = hash(E2)"]
+    E3 -.- T["Change Entry 1 → hash(E1) changes<br/>→ Entry 2's prevHash no longer matches"]

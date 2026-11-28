@@ -1,0 +1,12 @@
+%% Linked List — Shared Prefixes with Back-Pointers
+%% Filename: 15-beam-backpointers.mmd
+%% Concept: Candidate sequences point back to their parent token instead of copying the whole prefix
+
+flowchart BT
+    R["'The'"]
+    A["'cat'"] -->|"parent"| R
+    B["'dog'"] -->|"parent"| R
+    C["'sat'"] -->|"parent"| A
+    D["'ran'"] -->|"parent"| A
+    E["'barked'"] -->|"parent"| B
+    D -.- N["Read a candidate by following parents back to the root<br/>shared prefixes stored once"]

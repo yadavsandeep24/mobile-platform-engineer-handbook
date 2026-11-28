@@ -1,0 +1,9 @@
+%% Linked List — Remove a Node
+%% Filename: 06-remove-after.mmd
+%% Concept: Unlink by pointing the previous node past the removed one
+
+flowchart TB
+    Before["A → B → C"] --> P["Need B's predecessor: A"]
+    P --> U["A.next = B.next  (A → C)"]
+    U --> After["A → C · B is unreachable → garbage-collected"]
+    P -.- Singly["Singly linked: finding the predecessor is O(n)<br/>unless you already hold it"]

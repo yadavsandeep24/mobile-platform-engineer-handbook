@@ -1,0 +1,10 @@
+%% Linked List — Insert After a Node
+%% Filename: 05-insert-after.mmd
+%% Concept: Inserting after a known node is O(1); finding that node is the expensive part
+
+flowchart TB
+    Before["A → B → C"] --> F["Find B · O(n) if you only know its value"]
+    F --> S1["X.next = B.next  (X → C)"]
+    S1 --> S2["B.next = X  (B → X)"]
+    S2 --> After["A → B → X → C · relink O(1)"]
+    S1 -.- W["Order matters: set X.next first,<br/>or C is lost"]

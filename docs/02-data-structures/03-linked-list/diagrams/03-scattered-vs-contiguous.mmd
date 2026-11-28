@@ -1,0 +1,15 @@
+%% Linked List — Scattered Nodes vs a Contiguous Array
+%% Filename: 03-scattered-vs-contiguous.mmd
+%% Concept: Array elements are neighbors in memory; list nodes can be anywhere and are found by following references
+
+flowchart TB
+    subgraph Arr["Array · one block"]
+        direction LR
+        A0["A"] --- A1["B"] --- A2["C"] --- A3["D"]
+    end
+    subgraph Lst["Linked list · separate objects"]
+        direction LR
+        N0["A @ 0x9A0"] --> N1["B @ 0x210"] --> N2["C @ 0x7F4"] --> N3["D @ 0x3C8"]
+    end
+    Arr ~~~ Lst
+    Lst -.- Note["Reaching D means visiting A, B, C first"]

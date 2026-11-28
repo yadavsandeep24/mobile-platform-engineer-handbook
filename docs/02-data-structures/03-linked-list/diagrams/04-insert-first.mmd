@@ -1,0 +1,8 @@
+%% Linked List — Insert at the Head
+%% Filename: 04-insert-first.mmd
+%% Concept: Adding at the front changes two references and moves nothing
+
+flowchart TB
+    S1["1 · create node X"] --> S2["2 · X.next = head"]
+    S2 --> S3["3 · head = X"]
+    S3 --> R["X → A → B → C · O(1)"]

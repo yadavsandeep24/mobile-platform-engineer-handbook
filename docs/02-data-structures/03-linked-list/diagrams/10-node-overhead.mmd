@@ -1,0 +1,16 @@
+%% Linked List — Memory per Element
+%% Filename: 10-node-overhead.mmd
+%% Concept: Every element pays for a whole node object, not just a reference
+
+flowchart TB
+    E["Bytes of structure per element (references only)"]
+
+    subgraph Costs["Approximate, ART with compressed references"]
+        direction TB
+        AL["ArrayList · 4 bytes<br/>one reference in a shared backing array"]
+        SL["Singly linked node · ~16 bytes<br/>header + value ref + next ref"]
+        DL["java.util.LinkedList node · ~24 bytes<br/>header + item + next + prev"]
+        AL ~~~ SL ~~~ DL
+    end
+
+    E --> Costs

@@ -1,0 +1,9 @@
+%% Linked List — React Hooks Are a Linked List
+%% Filename: 13-react-hooks-list.mmd
+%% Concept: A component's hook state is stored in call order as a linked list, which is why hook order must never change
+
+flowchart TB
+    F["Component fiber · memoizedState"] --> H1["hook 1: useState(query)"]
+    H1 -->|"next"| H2["hook 2: useEffect(fetch)"]
+    H2 -->|"next"| H3["hook 3: useMemo(results)"]
+    H3 -.- Rule["Each render walks the list in order<br/>a conditional hook would read the wrong node"]

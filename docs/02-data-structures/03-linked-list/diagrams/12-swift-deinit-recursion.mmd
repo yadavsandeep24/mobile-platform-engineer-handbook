@@ -1,0 +1,10 @@
+%% Linked List — Releasing a Long List Under ARC
+%% Filename: 12-swift-deinit-recursion.mmd
+%% Concept: Dropping the head frees every node immediately, on the thread that dropped the last reference
+
+flowchart TB
+    H["head = nil on the main thread"] --> D1["node 1 freed → releases node 2"]
+    D1 --> D2["node 2 freed → releases node 3"]
+    D2 --> Dots["… every node, right now …"]
+    Dots --> Cost["1,000,000 nodes ≈ 40 ms<br/>dropped frames on the main thread"]
+    Cost --> Fix["Fix: let a background queue<br/>hold and drop the last reference"]

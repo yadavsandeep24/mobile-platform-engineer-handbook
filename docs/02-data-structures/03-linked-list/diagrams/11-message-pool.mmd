@@ -1,0 +1,8 @@
+%% Linked List — Free List of Reusable Objects
+%% Filename: 11-message-pool.mmd
+%% Concept: Recycled objects are kept on a linked list, so taking or returning one is O(1)
+
+flowchart TB
+    Pool["sPool (head)"] --> F1["free Message"] -->|"next"| F2["free Message"] -->|"next"| F3["free Message"]
+    Obtain["Message.obtain()<br/>pop the head"] --> Pool
+    Recycle["recycle()<br/>push onto the head (pool capped at 50)"] --> Pool

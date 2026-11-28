@@ -1,0 +1,10 @@
+%% Linked List — Cancellable Download Queue Decision
+%% Filename: 16-cancel-queue-decision.mmd
+%% Concept: O(1) unlinking only beats an array when the list is large
+
+flowchart TB
+    S["Download queue · users cancel any item<br/>usually 5–30 items"] --> D{"Data structure?"}
+    D -->|"Option A"| A["ArrayList / ArrayDeque<br/>cancel = find + shift · O(n)"]
+    D -->|"Option B"| B["Linked list with node handles<br/>cancel = unlink · O(1)"]
+    A --> AR["n ≤ 30: shifting is negligible<br/>simple, cache-friendly, fewer objects"]
+    B --> BR["Pays off only at thousands of items<br/>with frequent cancels"]

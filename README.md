@@ -39,7 +39,7 @@ Two products run through the whole book:
 | Volume | Topics | Status |
 | ------ | ------ | ------ |
 | 1 · Computer Science Foundations | Memory, CPU cache, stack vs heap, Big O, space complexity, references, concurrency | Complete — all 7 chapters |
-| 2 · Data Structures | Arrays through tries, graphs, and union-find | Chapters 8–9 available |
+| 2 · Data Structures | Arrays through tries, graphs, and union-find | Chapters 8–10 available |
 | 3 · Algorithms | Binary search, sorting, two pointers, DFS/BFS, dynamic programming | Coming soon |
 | 4 · Mobile Platform | Android, iOS, Flutter, React Native, KMP, rendering, performance, offline-first, SDK engineering | Coming soon |
 | 5 · FinTech | Payment gateways, routing, retries, idempotency, UPI, cards, fraud | Coming soon |

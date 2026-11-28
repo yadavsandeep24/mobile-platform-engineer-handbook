@@ -1,0 +1,10 @@
+%% Linked List — Android's MessageQueue
+%% Filename: 01-message-queue.mmd
+%% Concept: The main thread's queue of pending work is a singly linked list ordered by time
+
+flowchart TB
+    Q["MessageQueue.mMessages (head)"] --> M1["Message · when = 100 ms<br/>tap handler"]
+    M1 -->|"next"| M2["Message · when = 116 ms<br/>frame callback"]
+    M2 -->|"next"| M3["Message · when = 500 ms<br/>delayed retry"]
+    M3 -->|"next"| N["null"]
+    L["Looper takes the head when its time comes"] -.-> Q

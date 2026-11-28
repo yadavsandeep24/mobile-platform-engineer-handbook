@@ -1,0 +1,11 @@
+%% Linked List — Anatomy of a Node
+%% Filename: 02-node.mmd
+%% Concept: Each node holds a value and a reference to the next node
+
+flowchart TB
+    subgraph Node["Node"]
+        direction LR
+        V["value<br/>'Lesson 1'"] --- Nx["next<br/>→ reference"]
+    end
+    Node --> Next["Next node · or null at the end"]
+    H["head · reference to the first node"] --> Node
