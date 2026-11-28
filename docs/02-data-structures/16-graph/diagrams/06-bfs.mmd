@@ -1,0 +1,8 @@
+%% Graph — Breadth-First Search
+%% Filename: 06-bfs.mmd
+%% Concept: BFS explores in rings of increasing distance, so it finds shortest paths by edge count.
+flowchart TB
+    S["start: Algebra"] --> L1["distance 1: Calculus I"]
+    L1 --> L2["distance 2: Calculus II · Physics I"]
+    L2 --> L3["distance 3: Differential Equations"]
+    Q["queue drives the order"] ~~~ S

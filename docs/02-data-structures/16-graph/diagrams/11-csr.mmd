@@ -1,0 +1,7 @@
+%% Graph — Compact Adjacency
+%% Filename: 11-csr.mmd
+%% Concept: Compressed sparse row stores all neighbors in one array with offsets per vertex.
+flowchart TB
+    O["offsets: 0 · 2 · 5 · 8 · 11 · 12"] --> N["neighbors: B C · A C D · A B D · B C E · D"]
+    N --> Q["neighbors of v =<br/>neighbors[offsets[v] ..< offsets[v+1]]"]
+    Q --> M["two int arrays<br/>no node objects"]

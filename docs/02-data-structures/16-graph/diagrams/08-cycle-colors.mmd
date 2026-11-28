@@ -1,0 +1,9 @@
+%% Graph — Cycle Detection
+%% Filename: 08-cycle-colors.mmd
+%% Concept: In a directed graph, reaching a vertex that is still on the current DFS path means a cycle.
+flowchart TB
+    W["white · unvisited"] --> G["gray · on current path"]
+    G --> B["black · finished"]
+    G --> X{"edge to a gray vertex?"}
+    X -->|"yes"| C["cycle · prerequisites<br/>can never be satisfied"]
+    X -->|"no"| OK["continue"]

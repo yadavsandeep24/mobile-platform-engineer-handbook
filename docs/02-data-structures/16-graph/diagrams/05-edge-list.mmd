@@ -1,0 +1,6 @@
+%% Graph — Edge List
+%% Filename: 05-edge-list.mmd
+%% Concept: An edge list stores each edge once as a pair or triple; simple to store and sort, slow to query by vertex.
+flowchart TB
+    E["(A, B, 4) · (A, C, 1) · (B, C, 2)<br/>(B, D, 1) · (C, D, 5) · (D, E, 3)"] --> U1["sort by weight → Kruskal"]
+    E --> U2["neighbors of v → scan all · O(E)"]

@@ -1,0 +1,10 @@
+%% Graph — Weighted Example
+%% Filename: 09-dijkstra-graph.mmd
+%% Concept: A small weighted graph used for Dijkstra's algorithm: walking minutes between campus buildings.
+flowchart TB
+    A["A · Gate"] ---|"4"| B["B · Library"]
+    A ---|"1"| C["C · Canteen"]
+    C ---|"2"| B
+    B ---|"1"| D["D · Lab"]
+    C ---|"5"| D
+    D ---|"3"| E["E · Hostel"]

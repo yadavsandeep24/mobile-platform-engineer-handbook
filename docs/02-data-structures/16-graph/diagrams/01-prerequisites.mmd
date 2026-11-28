@@ -1,0 +1,9 @@
+%% Graph — Course Prerequisites
+%% Filename: 01-prerequisites.mmd
+%% Concept: Courses and their prerequisites form a directed graph; questions about order and reachability become graph questions.
+flowchart TB
+    Alg["Algebra"] --> Calc1["Calculus I"]
+    Trig["Trigonometry"] --> Calc1
+    Calc1 --> Calc2["Calculus II"]
+    Calc1 --> Phys["Physics I"]
+    Calc2 --> DE["Differential<br/>Equations"]

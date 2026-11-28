@@ -1,0 +1,12 @@
+%% Graph — Adjacency Matrix
+%% Filename: 04-adjacency-matrix.mmd
+%% Concept: A V by V grid answers 'is there an edge?' in O(1) but always uses V squared space.
+flowchart TB
+    subgraph G["matrix · rows = from, columns = to"]
+        direction TB
+        h["·  A  B  C  D  E"]
+        r1["A  0  4  1  0  0"]
+        r2["B  4  0  2  1  0"]
+        r3["C  1  2  0  5  0"]
+    end
+    G --> M["edge check O(1)<br/>memory O(V²)"]

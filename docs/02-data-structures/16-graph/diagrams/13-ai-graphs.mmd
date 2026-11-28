@@ -1,0 +1,8 @@
+%% Graph — Graphs in AI
+%% Filename: 13-ai-graphs.mmd
+%% Concept: Models, knowledge, and agent workflows are all graphs.
+flowchart TB
+    AI["AI systems"] --> M["model = DAG of operations<br/>conv → relu → pool"]
+    AI --> K["knowledge graph<br/>entities and relations for retrieval"]
+    AI --> A["agent workflow = DAG of steps"]
+    AI --> V["vector index graph<br/>HNSW neighbors"]

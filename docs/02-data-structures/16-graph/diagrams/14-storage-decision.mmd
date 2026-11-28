@@ -1,0 +1,14 @@
+%% Graph — Graph Storage Decision
+%% Filename: 14-storage-decision.mmd
+%% Concept: Comparing an adjacency matrix with an adjacency list for a sparse study-buddy graph.
+flowchart TB
+    Start["100,000 students<br/>~50 buddies each"] --> A
+    Start --> B
+    subgraph A["Option A — matrix"]
+        A1["10¹⁰ cells"] --> A2["≈ 1.25 GB even as bits"]
+    end
+    subgraph B["Option B — adjacency list"]
+        B1["~5 M directed entries"] --> B2["≈ 20 MB as Int arrays"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

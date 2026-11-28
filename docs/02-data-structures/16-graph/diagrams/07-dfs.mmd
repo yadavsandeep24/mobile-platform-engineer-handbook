@@ -1,0 +1,9 @@
+%% Graph — Depth-First Search
+%% Filename: 07-dfs.mmd
+%% Concept: DFS follows one path as deep as possible before backtracking; a stack or recursion drives it.
+flowchart TB
+    A["visit Algebra"] --> B["go deep: Calculus I"]
+    B --> C["go deep: Calculus II"]
+    C --> D["go deep: Differential Equations<br/>dead end"]
+    D --> Back["backtrack to Calculus I"]
+    Back --> P["visit Physics I"]

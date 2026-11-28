@@ -1,0 +1,10 @@
+%% Graph — Dijkstra Trace
+%% Filename: 10-dijkstra-trace.mmd
+%% Concept: Dijkstra settles vertices in order of distance, relaxing edges with a min-heap.
+flowchart TB
+    S1["settle A · 0 → B 4, C 1"] --> S2["settle C · 1 → B 3, D 6"]
+    S2 --> S3["settle B · 3 → D 4"]
+    S3 --> S4["skip stale B 4"]
+    S4 --> S5["settle D · 4 → E 7"]
+    S5 --> S6["skip stale D 6 · settle E · 7"]
+    S6 --> R["path A → C → B → D → E = 7"]

@@ -1,0 +1,13 @@
+%% Graph — Adjacency List
+%% Filename: 03-adjacency-list.mmd
+%% Concept: Each vertex stores the list of its neighbors; memory grows with vertices plus edges.
+flowchart TB
+    subgraph L["adjacency list"]
+        direction TB
+        a["A → B(4), C(1)"]
+        b["B → A(4), C(2), D(1)"]
+        c["C → A(1), B(2), D(5)"]
+        d["D → B(1), C(5), E(3)"]
+        e["E → D(3)"]
+    end
+    L --> M["memory O(V + E)<br/>neighbors of v: O(deg v)"]

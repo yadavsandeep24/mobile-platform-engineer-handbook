@@ -1,0 +1,15 @@
+%% Graph — Kinds of Graphs
+%% Filename: 02-kinds.mmd
+%% Concept: Graphs can be undirected or directed, and edges can carry weights.
+flowchart TB
+    subgraph U["Undirected · study buddies"]
+        u1["Asha"] --- u2["Ravi"]
+        u2 --- u3["Meera"]
+    end
+    subgraph D["Directed · prerequisites"]
+        d1["Algebra"] --> d2["Calculus"]
+    end
+    subgraph W["Weighted · walking minutes"]
+        w1["Library"] ---|"4"| w2["Lab"]
+    end
+    U ~~~ D ~~~ W

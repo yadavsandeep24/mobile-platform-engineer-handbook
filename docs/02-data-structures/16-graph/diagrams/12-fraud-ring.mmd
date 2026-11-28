@@ -1,0 +1,13 @@
+%% Graph — Fraud Ring
+%% Filename: 12-fraud-ring.mmd
+%% Concept: Accounts linked by shared devices or cards form connected components; a large component can reveal a fraud ring.
+flowchart TB
+    subgraph Ring["one component"]
+        a1["acct 1"] ---|"device X"| a2["acct 2"]
+        a2 ---|"card Y"| a3["acct 3"]
+        a3 ---|"device Z"| a4["acct 4"]
+    end
+    subgraph Solo["separate component"]
+        a5["acct 5"]
+    end
+    Ring ~~~ Solo
