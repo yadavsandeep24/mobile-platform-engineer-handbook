@@ -1,0 +1,8 @@
+%% Reliability — Timeouts
+%% Filename: 05-timeouts.mmd
+%% Concept: A timeout bounds how long a caller waits, so a slow dependency costs a bounded amount of capacity.
+flowchart TB
+    R["call fraud check"] --> W{"answer within 800 ms?"}
+    W -->|"yes"| U["use answer"]
+    W -->|"no"| F["stop waiting · free the thread"]
+    F --> D["fallback decision"]

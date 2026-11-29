@@ -1,0 +1,8 @@
+%% Reliability — Graceful Degradation
+%% Filename: 11-degradation.mmd
+%% Concept: When a dependency fails, the app keeps its core job working with reduced features.
+flowchart TB
+    D["recommendation service down"] --> H["home screen shows<br/>popular courses from cache"]
+    V["video CDN slow"] --> L["lower bitrate"]
+    A["AI tutor down"] --> M["show saved notes and FAQs"]
+    H ~~~ K["core flows keep working"]

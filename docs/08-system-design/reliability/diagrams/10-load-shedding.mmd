@@ -1,0 +1,9 @@
+%% Reliability — Load Shedding
+%% Filename: 10-load-shedding.mmd
+%% Concept: Under overload, reject low-priority work early so high-priority work still succeeds.
+flowchart TB
+    In["incoming requests"] --> Q{"server overloaded?"}
+    Q -->|"no"| All["serve everything"]
+    Q -->|"yes"| P{"priority"}
+    P -->|"payment, login"| Serve["serve"]
+    P -->|"history, analytics"| Rej["429 + Retry-After"]

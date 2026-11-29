@@ -1,0 +1,14 @@
+%% Reliability — Slow Dependency Decision
+%% Filename: 13-fraud-decision.mmd
+%% Concept: Comparing long timeouts with retries against short timeouts, a circuit breaker, and a fallback.
+flowchart TB
+    Start["fraud vendor latency<br/>spikes during a sale"] --> A
+    Start --> B
+    subgraph A["Option A — 10 s timeout, 3 retries"]
+        A1["up to 30 s per payment"] --> A2["threads exhausted<br/>checkout down"]
+    end
+    subgraph B["Option B — 800 ms timeout + breaker + fallback"]
+        B1["fail fast when vendor is down"] --> B2["rules decide · high-risk held<br/>checkout stays up"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

@@ -1,0 +1,8 @@
+%% Reliability — Circuit Breaker States
+%% Filename: 07-breaker-states.mmd
+%% Concept: A circuit breaker stops calling a failing dependency, then cautiously tests it before resuming.
+flowchart TB
+    C["CLOSED<br/>calls pass through"] -->|"failures ≥ threshold"| O["OPEN<br/>fail fast · use fallback"]
+    O -->|"after cool-down"| H["HALF-OPEN<br/>allow a trial call"]
+    H -->|"trial succeeds"| C
+    H -->|"trial fails"| O

@@ -1,0 +1,9 @@
+%% Reliability — Bulkheads
+%% Filename: 09-bulkheads.mmd
+%% Concept: Separate resource pools per dependency keep one slow dependency from exhausting capacity for everything.
+flowchart TB
+    API["payment API"] --> P1["pool A · 20 threads<br/>fraud vendor"]
+    API --> P2["pool B · 40 threads<br/>bank gateway"]
+    API --> P3["pool C · 10 threads<br/>receipts"]
+    P1 --> X["fraud slow → only pool A fills"]
+    P2 --> OK["payments still reach the bank"]

@@ -1,0 +1,9 @@
+%% Reliability — Safe Retries
+%% Filename: 06-safe-retries.mmd
+%% Concept: Retry only transient failures, only for idempotent operations, with backoff, jitter, and a cap.
+flowchart TB
+    E["request failed"] --> T{"transient?<br/>timeout · 503 · reset"}
+    T -->|"no · 400, 401, 422"| X["don't retry"]
+    T -->|"yes"| I{"idempotent?<br/>GET or idempotency key"}
+    I -->|"no"| X
+    I -->|"yes"| B["retry with backoff + jitter<br/>max 3 attempts"]

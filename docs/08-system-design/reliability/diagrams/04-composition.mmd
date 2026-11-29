@@ -1,0 +1,13 @@
+%% Reliability — Serial and Parallel Availability
+%% Filename: 04-composition.mmd
+%% Concept: Dependencies in series multiply availability down; redundant copies in parallel multiply unavailability down.
+flowchart TB
+    subgraph S["in series · all must work"]
+        s1["API 99.95%"] --> s2["DB 99.99%"] --> s3["fraud 99.9%"]
+        s3 --> s4["total ≈ 99.84%"]
+    end
+    subgraph P["in parallel · any one works"]
+        p1["replica 99%"] ~~~ p2["replica 99%"]
+        p2 --> p3["total = 1 − 0.01² = 99.99%"]
+    end
+    S ~~~ P

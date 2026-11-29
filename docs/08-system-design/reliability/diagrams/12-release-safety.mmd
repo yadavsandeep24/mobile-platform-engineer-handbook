@@ -1,0 +1,9 @@
+%% Reliability — Mobile Release Safety
+%% Filename: 12-release-safety.mmd
+%% Concept: Shipped app versions can't be rolled back, so mobile releases rely on staged rollouts, flags, and forced updates.
+flowchart TB
+    B["new build"] --> S["staged rollout<br/>1% → 10% → 50% → 100%"]
+    S --> W{"crash-free rate<br/>and key metrics OK?"}
+    W -->|"no"| H["halt rollout · flag off feature"]
+    W -->|"yes"| N["continue"]
+    H --> U["broken versions already installed:<br/>kill switch or forced update"]

@@ -1,0 +1,8 @@
+%% Reliability — The Nines
+%% Filename: 03-nines.mmd
+%% Concept: Each extra nine of availability cuts allowed downtime tenfold.
+flowchart TB
+    A["99% · 7.2 h per 30 days"] --> B["99.9% · 43 min"]
+    B --> C["99.99% · 4.3 min"]
+    C --> D["99.999% · 26 s"]
+    D --> N["each nine costs<br/>far more engineering"]

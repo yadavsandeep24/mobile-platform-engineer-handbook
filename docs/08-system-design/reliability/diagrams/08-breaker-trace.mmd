@@ -1,0 +1,8 @@
+%% Reliability — Circuit Breaker Trace
+%% Filename: 08-breaker-trace.mmd
+%% Concept: A breaker with threshold 3 and a 30-second cool-down handling a vendor outage.
+flowchart TB
+    T1["10:00:00 · 3 timeouts in a row → OPEN"] --> T2["10:00:01–29 · calls fail fast<br/>fallback rules decide"]
+    T2 --> T3["10:00:30 · HALF-OPEN · trial call times out → OPEN"]
+    T3 --> T4["10:01:00 · HALF-OPEN · trial succeeds → CLOSED"]
+    T4 --> T5["normal traffic resumes"]

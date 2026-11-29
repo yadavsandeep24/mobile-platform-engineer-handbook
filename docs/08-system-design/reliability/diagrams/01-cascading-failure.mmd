@@ -1,0 +1,8 @@
+%% Reliability — Cascading Failure
+%% Filename: 01-cascading-failure.mmd
+%% Concept: One slow dependency ties up every thread in its caller, and the failure spreads to features that never used it.
+flowchart TB
+    F["fraud vendor slows<br/>200 ms → 10 s"] --> T["payment API threads<br/>all waiting on it"]
+    T --> P["no threads left for<br/>any request"]
+    P --> C["checkout, history, login<br/>all time out"]
+    C --> R["apps retry →<br/>more load"]

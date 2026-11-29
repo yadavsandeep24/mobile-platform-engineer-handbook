@@ -1,0 +1,7 @@
+%% Reliability — SLI, SLO, SLA
+%% Filename: 02-sli-slo-sla.mmd
+%% Concept: An SLI measures behavior, an SLO sets the internal target, and an SLA is the external promise with consequences.
+flowchart TB
+    SLI["SLI · measurement<br/>share of payments confirmed in < 2 s"] --> SLO["SLO · internal target<br/>99.9% over 30 days"]
+    SLO --> EB["error budget<br/>0.1% = 43 minutes of failure"]
+    SLO --> SLA["SLA · contract<br/>99.5% or service credits"]
