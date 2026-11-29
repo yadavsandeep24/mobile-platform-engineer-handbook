@@ -1,0 +1,8 @@
+%% Payment System — Tokenization and PCI Scope
+%% Filename: 10-tokenization.mmd
+%% Concept: Card details go straight from the device to the PSP; the merchant only ever handles a token.
+flowchart TB
+    C["card number entered in<br/>PSP SDK / hosted fields"] --> P["PSP vault"]
+    P --> T["token tok_8Hq…"]
+    T --> M["merchant backend charges the token"]
+    M ~~~ S["merchant never stores card numbers<br/>→ much smaller PCI DSS scope"]

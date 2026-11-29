@@ -1,0 +1,9 @@
+%% Payment System — Reconciliation
+%% Filename: 08-reconciliation.mmd
+%% Concept: Daily settlement files from banks and PSPs are matched against the internal ledger to find mismatches.
+flowchart TB
+    L["internal ledger · 1,204,323 payments"] --> M["match by reference + amount"]
+    F["bank / PSP settlement file"] --> M
+    M --> OK["matched · 1,204,312"]
+    M --> A["only in ledger · 11<br/>investigate missing settlement"]
+    M --> B["only in file · 8<br/>money received, status not updated"]

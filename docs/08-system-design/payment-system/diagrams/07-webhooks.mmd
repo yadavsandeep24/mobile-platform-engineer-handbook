@@ -1,0 +1,10 @@
+%% Payment System — Webhook Handling
+%% Filename: 07-webhooks.mmd
+%% Concept: Webhooks are delivered at least once and must be verified and processed idempotently.
+flowchart TB
+    W["webhook: payment.succeeded"] --> V{"signature valid<br/>and timestamp fresh?"}
+    V -->|"no"| X["reject 401"]
+    V -->|"yes"| D{"event id processed?"}
+    D -->|"yes"| A["return 200 · do nothing"]
+    D -->|"no"| T["apply transition in a transaction<br/>record event id"]
+    T --> A2["return 200 quickly · heavy work queued"]

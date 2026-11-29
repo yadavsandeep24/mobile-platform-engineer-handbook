@@ -1,0 +1,10 @@
+%% Payment System — The Core Problem
+%% Filename: 01-the-problem.mmd
+%% Concept: The bank debits the customer but the response is lost, so the system must neither charge again nor lose the payment.
+flowchart TB
+    T["user taps Pay ₹1,250"] --> B["bank debits the account"]
+    B --> L["response lost · network drops"]
+    L --> Q{"what now?"}
+    Q --> X["retry blindly → charged twice"]
+    Q --> Y["give up → money taken,<br/>order never fulfilled"]
+    Q --> Z["idempotency + status check<br/>→ exactly one payment"]

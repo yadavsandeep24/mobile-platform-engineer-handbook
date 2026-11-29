@@ -1,0 +1,18 @@
+%% Payment System — UPI Payment Flow
+%% Filename: 03-upi-flow.mmd
+%% Concept: In a UPI intent flow, the customer approves in their UPI app and the result returns through NPCI to the PSP.
+sequenceDiagram
+    participant App as Merchant app
+    participant BE as PayFlow backend
+    participant UPI as Customer UPI app
+    participant NPCI as NPCI switch
+    participant Bank as Customer bank
+    App->>BE: create payment · idempotency key
+    BE-->>App: payment id + UPI intent
+    App->>UPI: open upi://pay
+    UPI->>NPCI: approve with UPI PIN
+    NPCI->>Bank: debit
+    Bank-->>NPCI: success
+    NPCI-->>BE: callback · success
+    App->>BE: fetch status
+    BE-->>App: succeeded

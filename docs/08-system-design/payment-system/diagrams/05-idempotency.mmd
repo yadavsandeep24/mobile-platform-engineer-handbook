@@ -1,0 +1,8 @@
+%% Payment System — Idempotency Key
+%% Filename: 05-idempotency.mmd
+%% Concept: The first request with a key creates the payment; repeats with the same key return the same payment.
+flowchart TB
+    R1["POST /payments · key K1"] --> L{"K1 seen before?"}
+    L -->|"no"| C["create payment p-91 · store K1 → p-91"]
+    L -->|"yes · same request"| S["return p-91 again"]
+    L -->|"yes · different body"| E["422 · key reused"]

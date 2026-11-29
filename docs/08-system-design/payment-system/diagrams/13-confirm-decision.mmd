@@ -1,0 +1,14 @@
+%% Payment System — Order Fulfillment Decision
+%% Filename: 13-confirm-decision.mmd
+%% Concept: Comparing fulfillment on the client's success callback with fulfillment on server-verified status.
+flowchart TB
+    Start["UPI app returns to merchant app<br/>with 'SUCCESS'"] --> A
+    Start --> B
+    subgraph A["Option A — trust the client callback"]
+        A1["fulfill immediately"] --> A2["spoofable, lost callbacks,<br/>pending shown as success"]
+    end
+    subgraph B["Option B — server-verified status"]
+        B1["callback triggers status check<br/>webhook confirms"] --> B2["fulfill only on verified success"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

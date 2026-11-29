@@ -1,0 +1,11 @@
+%% Payment System — Resolving Unknown Outcomes
+%% Filename: 09-unknown.mmd
+%% Concept: A timed-out payment is resolved by status checks and callbacks, never by charging again.
+flowchart TB
+    T["bank call timed out"] --> U["mark payment UNKNOWN"]
+    U --> A["app shows 'confirming payment…'"]
+    U --> P["poll bank status API<br/>with backoff"]
+    U --> W["or wait for callback"]
+    P --> R["final: succeeded or failed"]
+    W --> R
+    R --> N["notify app · fulfill or release"]

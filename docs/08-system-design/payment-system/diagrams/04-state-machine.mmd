@@ -1,0 +1,13 @@
+%% Payment System — Payment State Machine
+%% Filename: 04-state-machine.mmd
+%% Concept: A payment moves through explicit states, and only allowed transitions are accepted.
+flowchart TB
+    Cr["created"] --> P["pending<br/>customer approving"]
+    P --> Au["authorized"]
+    P --> F["failed"]
+    P --> U["unknown · timed out"]
+    U --> Au
+    U --> F
+    Au --> Ca["captured"]
+    Ca --> S["settled"]
+    Ca --> R["refunded"]

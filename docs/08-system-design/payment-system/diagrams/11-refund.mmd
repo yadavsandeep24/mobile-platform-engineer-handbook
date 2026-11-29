@@ -1,0 +1,7 @@
+%% Payment System — Refunds as New Entries
+%% Filename: 11-refund.mmd
+%% Concept: A refund never edits the original payment; it adds new ledger entries that reverse it.
+flowchart TB
+    O["original: debit customer 1,250 ·<br/>credit merchant 1,225 · credit fee 25"] --> R["refund ₹1,250"]
+    R --> N["new entries: debit merchant 1,225 ·<br/>debit fee 25 · credit customer 1,250"]
+    N --> H["history preserved<br/>balances correct"]

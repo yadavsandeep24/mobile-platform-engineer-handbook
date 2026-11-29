@@ -1,0 +1,10 @@
+%% Payment System — Double-Entry Ledger
+%% Filename: 06-double-entry.mmd
+%% Concept: Every money movement is recorded as balanced debits and credits, so the ledger always sums to zero.
+flowchart TB
+    P["payment ₹1,250 · fee ₹25"] --> E1["debit customer funds 1,250"]
+    P --> E2["credit merchant payable 1,225"]
+    P --> E3["credit fee revenue 25"]
+    E1 --> Z["debits = credits<br/>sum of entries = 0"]
+    E2 --> Z
+    E3 --> Z

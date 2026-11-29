@@ -1,0 +1,10 @@
+%% Payment System — Card Payment Actors
+%% Filename: 02-card-actors.mmd
+%% Concept: A card payment passes through the merchant, payment gateway, acquirer, card network, and issuing bank.
+flowchart TB
+    C["customer app"] --> M["merchant backend"]
+    M --> G["payment gateway / PSP"]
+    G --> A["acquirer · merchant's bank"]
+    A --> N["card network"]
+    N --> I["issuer · customer's bank"]
+    I -->|"approve / decline"| N

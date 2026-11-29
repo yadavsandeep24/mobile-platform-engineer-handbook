@@ -1,0 +1,7 @@
+%% Payment System — Representing Money
+%% Filename: 12-money-type.mmd
+%% Concept: Floating-point numbers can't represent most decimal amounts exactly; store integer minor units.
+flowchart TB
+    F["Double: 0.1 + 0.2"] --> X["0.30000000000000004"]
+    I["Long paise: 10 + 20"] --> Y["30 paise · exact"]
+    Y --> R["store amount_minor + currency<br/>format only for display"]
