@@ -1,0 +1,8 @@
+%% Topological Sort — What Makes a Valid Order
+%% Filename: 02-dag.mmd
+%% Concept: A topological order exists exactly when the dependency graph has no cycle
+
+flowchart TB
+    G{"Does the graph have a cycle?"}
+    G -->|"no · a DAG"| O["At least one order where<br/>every task follows its dependencies"]
+    G -->|"yes"| X["No valid order<br/>some task waits on itself"]

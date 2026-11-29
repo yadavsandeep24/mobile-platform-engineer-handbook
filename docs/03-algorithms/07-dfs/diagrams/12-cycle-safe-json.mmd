@@ -1,0 +1,9 @@
+%% DFS — Cycle-Safe Serialization
+%% Filename: 12-cycle-safe-json.mmd
+%% Concept: Tracking objects on the current path detects a cycle before serializing
+
+flowchart TB
+    O["Object to serialize"] --> V["DFS into its properties"]
+    V --> Q{"Already on the current path?"}
+    Q -->|"yes"| X["Cycle · replace or reject"]
+    Q -->|"no"| C["Recurse into children"]

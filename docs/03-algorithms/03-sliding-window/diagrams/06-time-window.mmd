@@ -1,0 +1,10 @@
+%% Sliding Window — Time-Based Window
+%% Filename: 06-time-window.mmd
+%% Concept: Events older than the window length are dropped from the front of a queue
+
+flowchart TB
+    E["New payment attempt at t = 61 s"]
+    E --> D["Drop timestamps ≤ 61 − 60 = 1 s<br/>from the front of the queue"]
+    D --> C{"Attempts left in window #lt; 5?"}
+    C -->|"yes"| A["Allow · push 61"]
+    C -->|"no"| B["Block · retry later"]

@@ -1,0 +1,10 @@
+%% Binary Search — Cue Lookup Decision
+%% Filename: 17-cue-index-decision.mmd
+%% Concept: Comparing a precomputed bucket map with binary search over start times
+
+flowchart TB
+    S["Find the active cue<br/>on every player tick"] --> D{"Which index?"}
+    D -->|"Option A"| A["Bucket map<br/>every 100 ms → cue"]
+    D -->|"Option B"| B["Sorted start times<br/>+ binary search"]
+    A --> AR["1 lookup · 36,000 entries per hour<br/>rebuild on every edit"]
+    B --> BR["≤ 12 probes for 3,600 cues<br/>no extra memory · exact boundaries"]

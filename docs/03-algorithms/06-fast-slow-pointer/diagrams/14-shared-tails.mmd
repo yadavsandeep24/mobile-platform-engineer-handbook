@@ -1,0 +1,9 @@
+%% Fast & Slow Pointer — Shared Tails
+%% Filename: 14-shared-tails.mmd
+%% Concept: Walking from every head re-walks the same suffix many times
+
+flowchart TB
+    H1["Head 1"] --> X["Shared main chain<br/>25,000 lessons"]
+    H2["Head 2"] --> X
+    H3["… 25,000 heads"] --> X
+    X --> R["Per-head Floyd: ~314 million steps<br/>Coloring once: 50,000 steps"]

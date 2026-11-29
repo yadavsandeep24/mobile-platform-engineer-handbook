@@ -1,0 +1,16 @@
+%% DFS — DFS over Time
+%% Filename: 06-sequence.mmd
+%% Concept: A sequence view of entering and finishing nodes
+
+sequenceDiagram
+    participant S as Stack
+    participant V as Visited
+    S->>V: enter A (gray)
+    S->>V: enter B (gray)
+    S->>V: enter D (gray)
+    S->>V: enter E (gray)
+    Note over S,V: E → B is gray: cycle
+    S->>V: finish E, D, B (black)
+    S->>V: enter C (gray)
+    Note over S,V: C → D is black: skip
+    S->>V: finish C, A

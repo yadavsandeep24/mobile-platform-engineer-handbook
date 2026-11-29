@@ -1,0 +1,10 @@
+%% Topological Sort — SDK Startup Decision
+%% Filename: 17-startup-decision.mmd
+%% Concept: Comparing a hand-written init sequence with declared dependencies and parallel levels
+
+flowchart TB
+    S["Initialize 7 SDK components"] --> D{"Approach?"}
+    D -->|"Option A"| A["Hand-written sequence"]
+    D -->|"Option B"| B["Declared dependencies<br/>topological levels in parallel"]
+    A --> AR["240 ms sequential<br/>order breaks silently when deps change"]
+    B --> BR["190 ms, the critical path<br/>cycles fail the build"]

@@ -1,0 +1,10 @@
+%% Prefix Sum — Range Sum by Subtraction
+%% Filename: 03-range-subtract.mmd
+%% Concept: The sum of values l until r is prefix[r] minus prefix[l]
+
+flowchart TB
+    R["prefix[5] = 155<br/>sum of values 0..4"]
+    L["prefix[1] = 30<br/>sum of value 0"]
+    R --> S["155 − 30 = 125"]
+    L --> S
+    S --> A["sum of values 1..4<br/>45 + 0 + 60 + 20 = 125 ✓"]

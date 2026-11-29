@@ -1,0 +1,9 @@
+%% Topological Sort — Repeated Scanning vs Kahn
+%% Filename: 10-repeated-scan.mmd
+%% Concept: Scanning for ready tasks again and again is quadratic on deep graphs
+
+flowchart TB
+    Q["Order 20,000 tasks"] --> N["Rescan all tasks until done"]
+    Q --> K["Kahn's algorithm"]
+    N --> NR["Shallow graph: ~1.8 ms<br/>deep chain: ~1.1 s, 10,082 passes"]
+    K --> KR["~3 ms for both<br/>O(V + E)"]

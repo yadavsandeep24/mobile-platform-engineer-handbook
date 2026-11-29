@@ -1,0 +1,14 @@
+%% DFS — Depth Limits Measured
+%% Filename: 10-stack-overflow.mmd
+%% Concept: Recursive DFS on a 200,000-level chain-shaped tree overflowed; iterative DFS did not
+
+flowchart TB
+    T["Tree shaped like a chain<br/>200,000 levels deep"]
+    subgraph R["Results on a laptop"]
+        direction TB
+        J["Recursive · JVM thread, 1 MB stack<br/>StackOverflowError near depth 6,700"]
+        N["Recursive · Node default stack<br/>RangeError near depth 4,400"]
+        I["Iterative, explicit stack<br/>all 200,000 nodes visited"]
+        J ~~~ N ~~~ I
+    end
+    T --> R

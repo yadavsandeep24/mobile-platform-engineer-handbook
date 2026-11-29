@@ -1,0 +1,9 @@
+%% DFS — Round-Tripping Funds
+%% Filename: 13-round-trip.mmd
+%% Concept: A cycle in a money-flow graph returns funds to where they started
+
+flowchart TB
+    A["Merchant A"] -->|"₹9.5 lakh"| B["Merchant B"]
+    B -->|"₹9.3 lakh"| C["Merchant C"]
+    C -->|"₹9.1 lakh"| A
+    A --> F["DFS finds the back edge C → A<br/>flag for review"]

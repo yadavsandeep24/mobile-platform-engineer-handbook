@@ -1,0 +1,8 @@
+%% Topological Sort — Deterministic Ties
+%% Filename: 15-deterministic.mmd
+%% Concept: When several tasks are ready, a fixed tie-break keeps the order reproducible
+
+flowchart TB
+    R["Several tasks ready"] --> Q{"Tie-break?"}
+    Q -->|"insertion order"| A["Depends on map iteration order"]
+    Q -->|"priority or name"| B["Same order on every run<br/>reproducible bugs and logs"]

@@ -1,0 +1,9 @@
+%% Sorting — Counting Sort
+%% Filename: 10-counting-sort.mmd
+%% Concept: For small integer keys, count occurrences instead of comparing
+
+flowchart TB
+    I["Quiz scores 0–10<br/>7 · 3 · 7 · 10 · 3 · 0"]
+    I --> C["Count each score<br/>0:1 · 3:2 · 7:2 · 10:1"]
+    C --> P["Running totals give<br/>each score's output position"]
+    P --> O["0 · 3 · 3 · 7 · 7 · 10<br/>O(n + k) · no comparisons"]

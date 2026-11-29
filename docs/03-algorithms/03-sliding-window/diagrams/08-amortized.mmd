@@ -1,0 +1,9 @@
+%% Sliding Window — Why It Is Linear
+%% Filename: 08-amortized.mmd
+%% Concept: Each element enters the window once and leaves at most once
+
+flowchart TB
+    I["n elements"] --> E["right pointer: n moves<br/>each element added once"]
+    I --> X["left pointer: at most n moves<br/>each element removed once"]
+    E --> T["At most 2n window updates<br/>O(n) even with a nested while loop"]
+    X --> T

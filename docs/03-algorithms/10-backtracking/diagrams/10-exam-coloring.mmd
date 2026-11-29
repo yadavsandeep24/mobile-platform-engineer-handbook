@@ -1,0 +1,10 @@
+%% Backtracking — Exam Scheduling as Graph Coloring
+%% Filename: 10-exam-coloring.mmd
+%% Concept: Exams sharing a student can't share a slot
+
+flowchart TB
+    M["Maths"] ---|"shared students"| P["Physics"]
+    P --- C["Chemistry"]
+    M --- C
+    C --- B["Biology"]
+    B --> R["Slots: Maths 1, Physics 2,<br/>Chemistry 3, Biology 1"]

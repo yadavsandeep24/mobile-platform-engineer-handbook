@@ -1,0 +1,9 @@
+%% Prefix Sum — Precompute or Compute on Demand?
+%% Filename: 16-precompute-tradeoff.mmd
+%% Concept: Prefix sums trade O(n) memory and rebuild cost for O(1) queries
+
+flowchart TB
+    Q{"Many queries,<br/>few changes?"}
+    Q -->|"yes"| P["Prefix array"]
+    Q -->|"many changes too"| F["Fenwick or segment tree"]
+    Q -->|"one query"| L["Just loop over the range"]

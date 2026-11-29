@@ -1,0 +1,15 @@
+%% Sliding Window — Window Updates over Time
+%% Filename: 05-sequence.mmd
+%% Concept: A sequence view of the right edge adding and the left edge removing
+
+sequenceDiagram
+    participant R as Right edge
+    participant W as Window summary
+    participant L as Left edge
+    R->>W: add 900, sum 1,700
+    Note over W: valid, length 4
+    L->>W: remove 200, sum 1,500
+    Note over W: still valid, length 3
+    L->>W: remove 500, sum 1,000
+    Note over W: invalid, grow again
+    R->>W: add 300, sum 1,300

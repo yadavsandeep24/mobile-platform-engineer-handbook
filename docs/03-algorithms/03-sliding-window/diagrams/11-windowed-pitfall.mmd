@@ -1,0 +1,9 @@
+%% Sliding Window — windowed() Is Not Sliding
+%% Filename: 11-windowed-pitfall.mmd
+%% Concept: Kotlin's windowed re-reads every window in full, so averaging with it is O(n·k)
+
+flowchart TB
+    C["minutes.windowed(7) { it.average() }"]
+    C --> P["Re-reads all 7 values<br/>at every position"]
+    P --> Cost["O(n·k) work<br/>plus a list per window without a transform"]
+    C --> Alt["Running sum loop<br/>O(n) · no per-window work"]

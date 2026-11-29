@@ -1,0 +1,9 @@
+%% Two Pointers — Merging Two Sorted Lists
+%% Filename: 06-merge.mmd
+%% Concept: Take the smaller front element each step; each element is moved once
+
+flowchart TB
+    A["Local: 10:01 · 10:04 · 10:09"] --> C{"Compare fronts"}
+    B["Server: 10:02 · 10:04 · 10:07"] --> C
+    C --> T["Take the earlier one<br/>advance that pointer"]
+    T --> O["10:01 · 10:02 · 10:04 · 10:04 · 10:07 · 10:09<br/>O(n + m)"]

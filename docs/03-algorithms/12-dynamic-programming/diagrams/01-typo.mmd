@@ -1,0 +1,7 @@
+%% Dynamic Programming — Accepting a Typo
+%% Filename: 01-typo.mmd
+%% Concept: Edit distance measures how many single-letter changes turn one word into another
+
+flowchart TB
+    S["Student types 'fotosynthesis'"] --> D["Edit distance to 'photosynthesis' = 2<br/>replace f with p · insert h"]
+    D --> A["Within the allowed 2 edits<br/>accept, and show the correct spelling"]

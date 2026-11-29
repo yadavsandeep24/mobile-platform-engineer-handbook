@@ -1,0 +1,10 @@
+%% Two Pointers — Removing Inside a Loop vs Compaction
+%% Filename: 11-compaction-vs-remove.mmd
+%% Concept: remove(i) shifts the tail every time; compaction moves each kept element once
+
+flowchart TB
+    Q["Remove 50,000 of 100,000 items"]
+    Q --> R["remove(i) in a loop<br/>each removal shifts the tail"]
+    Q --> C["Reader and writer compaction<br/>removeIf · removeAll · removeWhere"]
+    R --> RR["O(n²) · ~110 ms measured"]
+    C --> CR["O(n) · ~0.3 ms measured"]

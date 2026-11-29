@@ -1,0 +1,9 @@
+%% Fast & Slow Pointer — Redirect and Fallback Loops
+%% Filename: 13-redirect-loop.mmd
+%% Concept: Configuration with one successor per entry can loop
+
+flowchart TB
+    A["Gateway A fails"] --> B["fallback → B"]
+    B --> C["fallback → C"]
+    C -->|"misconfigured"| B
+    B --> D["Validate at load time<br/>reject the config"]

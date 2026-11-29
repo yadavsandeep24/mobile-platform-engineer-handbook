@@ -1,0 +1,12 @@
+%% Sorting — Merge Sort: Split, Then Merge
+%% Filename: 04-merge-sort-tree.mmd
+%% Concept: Halving gives log2 n levels, and each level does O(n) merging work
+
+flowchart TB
+    A["8 items"] --> B1["4 items"]
+    A --> B2["4 items"]
+    B1 --> C1["2 · 2"]
+    B2 --> C2["2 · 2"]
+    C1 --> D["Single items are already sorted"]
+    C2 --> D
+    D --> M["Merge back up: 3 levels<br/>each level touches all 8 items"]

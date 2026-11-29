@@ -1,0 +1,8 @@
+%% Backtracking — Pruning
+%% Filename: 04-pruning.mmd
+%% Concept: Abandon a branch as soon as it can't lead to a solution
+
+flowchart TB
+    B["Partial solution"] --> Q{"Can it still succeed?"}
+    Q -->|"no · constraint broken<br/>or bound exceeded"| X["Cut the whole subtree"]
+    Q -->|"yes"| K["Keep exploring"]

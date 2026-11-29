@@ -1,0 +1,10 @@
+%% Dynamic Programming — Typo-Tolerant Search Decision
+%% Filename: 17-search-decision.mmd
+%% Concept: Full edit distance versus a bounded, banded check
+
+flowchart TB
+    S["Search 5,000 lesson titles<br/>on every keystroke, up to 2 typos"] --> D{"Approach?"}
+    D -->|"Option A"| A["Full edit distance per word"]
+    D -->|"Option B"| B["Length filter + banded DP<br/>stop when a row exceeds 2"]
+    A --> AR["~8 ms per keystroke measured"]
+    B --> BR["~1.4 ms · identical matches"]

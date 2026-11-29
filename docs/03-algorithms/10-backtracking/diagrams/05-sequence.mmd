@@ -1,0 +1,15 @@
+%% Backtracking — Backtracking over Time
+%% Filename: 05-sequence.mmd
+%% Concept: A sequence view of choosing, failing and undoing
+
+sequenceDiagram
+    participant S as Search
+    participant P as Partial solution
+    S->>P: choose 700 (rem 300)
+    S->>P: 500 too big, skip
+    S->>P: choose 300 (rem 0)
+    Note over P: solution 700 + 300
+    S->>P: unchoose 300
+    S->>P: choose 200 (rem 100)
+    S->>P: choose 100 (rem 0)
+    Note over P: solution 700 + 200 + 100

@@ -1,0 +1,9 @@
+%% Sliding Window — Floating-Point Drift
+%% Filename: 10-float-drift.mmd
+%% Concept: Adding and subtracting doubles can lose small values permanently
+
+flowchart TB
+    A["Window of 1.5s · sum 6"] --> S["Spike enters: 1e17<br/>sum ≈ 1e17 · small values lost"]
+    S --> L["Spike leaves<br/>sum = 1e17 − 1e17 = 0"]
+    L --> W["Running sum 0 · true sum 6<br/>error never recovers"]
+    W --> F["Fix: integer units, or<br/>recompute the sum periodically"]

@@ -1,0 +1,8 @@
+%% Topological Sort — AndroidX App Startup
+%% Filename: 11-app-startup.mmd
+%% Concept: Initializers declare dependencies; the library runs them in dependency order
+
+flowchart TB
+    M["Manifest lists PaymentSheetInitializer"] --> D["dependencies(): Auth, Analytics"]
+    D --> R["Library initializes dependencies first<br/>recursively, once each"]
+    R --> C["Then create() on PaymentSheet"]

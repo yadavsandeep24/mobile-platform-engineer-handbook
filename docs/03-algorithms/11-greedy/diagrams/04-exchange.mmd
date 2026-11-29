@@ -1,0 +1,8 @@
+%% Greedy — The Exchange Argument
+%% Filename: 04-exchange.mmd
+%% Concept: Swapping the first class of any optimal schedule for the earliest-finishing one keeps it valid
+
+flowchart TB
+    O["Any optimal schedule<br/>first class X"] --> S["Replace X with E,<br/>the earliest-finishing class"]
+    S --> W["E ends no later than X<br/>so nothing after it clashes"]
+    W --> R["Still valid, same size<br/>so taking E first is safe"]

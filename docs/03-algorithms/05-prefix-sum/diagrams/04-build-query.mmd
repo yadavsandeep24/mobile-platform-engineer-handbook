@@ -1,0 +1,14 @@
+%% Prefix Sum — Build Once, Query Many
+%% Filename: 04-build-query.mmd
+%% Concept: A one-time linear build pays for unlimited constant-time queries
+
+sequenceDiagram
+    participant D as Data
+    participant P as Prefix array
+    participant U as UI
+    D->>P: build, one pass, O(n)
+    U->>P: sum of days 10 until 40?
+    P-->>U: prefix[40] − prefix[10]
+    U->>P: sum of days 3 until 300?
+    P-->>U: prefix[300] − prefix[3]
+    Note over P: each query O(1)

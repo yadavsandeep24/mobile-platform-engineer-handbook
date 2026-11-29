@@ -1,0 +1,13 @@
+%% Topological Sort — Kahn's Algorithm
+%% Filename: 04-kahn-loop.mmd
+%% Concept: Repeatedly take a ready task and release the tasks that were waiting on it
+
+flowchart TB
+    I["Queue every node with in-degree 0"] --> T["Take a ready node · append to the order"]
+    T --> Dec["Decrease the in-degree of each dependant"]
+    Dec --> Z["Enqueue dependants that reach 0"]
+    Z --> Q{"Queue empty?"}
+    Q -->|"no"| T
+    Q -->|"yes"| C{"All nodes ordered?"}
+    C -->|"yes"| OK["Valid order"]
+    C -->|"no"| Cy["The rest are in or behind a cycle"]

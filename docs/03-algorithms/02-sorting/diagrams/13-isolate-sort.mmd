@@ -1,0 +1,9 @@
+%% Sorting — Sorting Off the UI Thread
+%% Filename: 13-isolate-sort.mmd
+%% Concept: Large sorts in Flutter can run in a background isolate
+
+flowchart TB
+    UI["UI isolate<br/>user taps Sort by amount"] --> R["Isolate.run(sort)"]
+    R --> W["Worker isolate<br/>copies list in · sorts"]
+    W --> B["Result copied back"]
+    B --> UI2["UI isolate<br/>notifyListeners · rebuild"]

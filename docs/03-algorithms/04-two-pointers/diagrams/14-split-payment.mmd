@@ -1,0 +1,9 @@
+%% Two Pointers — Matching a Split Payment
+%% Filename: 14-split-payment.mmd
+%% Concept: Find two captured payments that together equal a disputed amount
+
+flowchart TB
+    D["Dispute: charged ₹1,000 in two parts"] --> S["Sort the day's payments by amount"]
+    S --> P["Converging pointers"]
+    P --> F["Pair found: ₹400 + ₹600"]
+    F --> V["Verify the same card and time window"]

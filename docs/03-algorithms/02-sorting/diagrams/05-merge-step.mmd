@@ -1,0 +1,11 @@
+%% Sorting — Merging Two Sorted Halves
+%% Filename: 05-merge-step.mmd
+%% Concept: Compare the two fronts and take the smaller; take from the left on ties to stay stable
+
+flowchart TB
+    L["Left: 100D · 200B · 500A · 500C"]
+    R["Right: 100G · 200E · 300F · 400H"]
+    L --> C{"Compare fronts"}
+    R --> C
+    C --> T["Take the smaller<br/>tie → take from the left"]
+    T --> O["100D · 100G · 200B · 200E · 300F · 400H · 500A · 500C<br/>6 comparisons"]

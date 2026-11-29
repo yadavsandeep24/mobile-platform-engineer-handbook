@@ -1,0 +1,9 @@
+%% Prefix Sum — Difference Array
+%% Filename: 08-difference-array.mmd
+%% Concept: Range updates become two point updates; a prefix sum turns them back into values
+
+flowchart TB
+    B["Booking 10:00–12:00"] --> D["diff[10] += 1 · diff[12] −= 1"]
+    D --> More["Repeat for every booking · O(1) each"]
+    More --> P["Prefix sum of diff"]
+    P --> O["Rooms in use at each hour<br/>peak = maximum"]

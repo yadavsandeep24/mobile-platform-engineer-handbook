@@ -1,0 +1,15 @@
+%% Backtracking — Guardrails for Exponential Work
+%% Filename: 15-guardrails.mmd
+%% Concept: Exponential algorithms ship safely only with limits
+
+flowchart TB
+    G["Guardrails"]
+    subgraph L["Limits"]
+        direction TB
+        A["Cap input size"]
+        B["Node and time budget"]
+        C["Background thread, cancellable"]
+        D["Return best so far"]
+        A ~~~ B ~~~ C ~~~ D
+    end
+    G --> L

@@ -1,0 +1,10 @@
+%% Two Pointers — Checking Pairs vs Moving Pointers
+%% Filename: 01-pairs-vs-pointers.mmd
+%% Concept: On sorted data, two pointers rule out a whole row of pairs with each step
+
+flowchart TB
+    Q["Two payments that add up to ₹1,000<br/>7 sorted amounts"]
+    Q --> B["Check every pair<br/>21 pairs"]
+    Q --> T["Pointers at both ends<br/>move one per step"]
+    B --> BR["O(n²)"]
+    T --> TR["6 steps · O(n)"]

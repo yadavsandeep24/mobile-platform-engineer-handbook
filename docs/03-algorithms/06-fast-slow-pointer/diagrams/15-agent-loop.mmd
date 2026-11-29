@@ -1,0 +1,11 @@
+%% Fast & Slow Pointer — Agent Loop Guard
+%% Filename: 15-agent-loop.mmd
+%% Concept: An AI agent repeating the same state should stop instead of spinning
+
+flowchart TB
+    S["Agent step: plan → tool → observe"] --> H["Hash the state"]
+    H --> Q{"State seen before?"}
+    Q -->|"yes"| X["Stop · report a loop"]
+    Q -->|"no"| B{"Step budget left?"}
+    B -->|"yes"| S
+    B -->|"no"| X

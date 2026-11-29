@@ -1,0 +1,11 @@
+%% Greedy — Trust Greedy Only with Evidence
+%% Filename: 16-prove-or-test.mmd
+%% Concept: Prove the greedy-choice property or test against an exact solver
+
+flowchart TB
+    G["Candidate greedy rule"] --> P{"Proof by exchange argument?"}
+    P -->|"yes"| U["Use it"]
+    P -->|"no"| T["Compare with brute force<br/>on thousands of small inputs"]
+    T --> D{"Any mismatch?"}
+    D -->|"no"| U2["Use it, documented as tested"]
+    D -->|"yes"| X["Use DP, search, or accept as a heuristic"]

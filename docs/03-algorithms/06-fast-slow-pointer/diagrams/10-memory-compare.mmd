@@ -1,0 +1,10 @@
+%% Fast & Slow Pointer — Visited Set vs Two Pointers
+%% Filename: 10-memory-compare.mmd
+%% Concept: A visited set needs memory per node; Floyd needs two references
+
+flowchart TB
+    Q["Detect a cycle in a chain<br/>of 1,000,000 nodes"]
+    Q --> S["Visited Set<br/>~20 MB in Node · ~68 ms"]
+    Q --> F["Floyd<br/>2 indexes · ~2.5 ms"]
+    S --> SR["Also gives the entrance directly"]
+    F --> FR["Entrance needs phase 2"]

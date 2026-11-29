@@ -1,0 +1,10 @@
+%% Sliding Window — Recompute vs Slide
+%% Filename: 01-naive-vs-sliding.mmd
+%% Concept: Sliding reuses the previous window's answer instead of starting over
+
+flowchart TB
+    Q["7-day average for each day of a year"]
+    Q --> N["Recompute each window<br/>add 7 values, 359 times"]
+    Q --> S["Slide the window<br/>add the new day, subtract the old one"]
+    N --> NR["2,513 additions · O(n·k)"]
+    S --> SR["723 operations · O(n)"]

@@ -1,0 +1,10 @@
+%% Backtracking — Backtracking or Something Else?
+%% Filename: 16-alternatives.mmd
+%% Concept: Choosing an approach by input size and structure
+
+flowchart TB
+    Q{"Overlapping subproblems?"}
+    Q -->|"yes"| DP["Dynamic programming"]
+    Q -->|"no"| G{"Greedy choice provably safe?"}
+    G -->|"yes"| GR["Greedy"]
+    G -->|"no"| BT["Backtracking with pruning<br/>or a constraint solver"]

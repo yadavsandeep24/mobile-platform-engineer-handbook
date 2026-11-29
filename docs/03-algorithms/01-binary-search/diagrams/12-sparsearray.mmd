@@ -1,0 +1,10 @@
+%% Binary Search — SparseArray Lookup
+%% Filename: 12-sparsearray.mmd
+%% Concept: Android's SparseArray keeps keys sorted and finds them with binary search
+
+flowchart TB
+    SA["SparseArray#lt;Lesson#gt;"]
+    SA --> K["mKeys: sorted IntArray<br/>3, 17, 42, 108, 900"]
+    SA --> V["mValues: Object array<br/>same order as keys"]
+    K --> G["get(42) → binary search keys<br/>→ index 2 → mValues[2]"]
+    G --> T["O(log n) lookup · no boxing<br/>insert shifts · best for small maps"]

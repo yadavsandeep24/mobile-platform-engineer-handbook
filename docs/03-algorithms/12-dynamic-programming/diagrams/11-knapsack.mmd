@@ -1,0 +1,8 @@
+%% Dynamic Programming — 0/1 Knapsack
+%% Filename: 11-knapsack.mmd
+%% Concept: best[w] = the most value achievable within capacity w
+
+flowchart TB
+    I["For each lesson (size s, value v)"] --> W["For w from capacity down to s"]
+    W --> U["best[w] = max(best[w], best[w − s] + v)"]
+    U --> R["Going downwards uses each lesson once<br/>O(n × capacity)"]

@@ -1,0 +1,8 @@
+%% Backtracking — Exponential Growth
+%% Filename: 07-growth.mmd
+%% Concept: Each extra item doubles the number of subsets
+
+flowchart TB
+    N16["16 items · 131,071 nodes"] --> N20["20 items · 2,097,151 nodes"]
+    N20 --> N24["24 items · 33,554,431 nodes"]
+    N24 --> P["Pruning: 3,155 · 39,510 · 138,591 nodes<br/>still exponential in the worst case"]

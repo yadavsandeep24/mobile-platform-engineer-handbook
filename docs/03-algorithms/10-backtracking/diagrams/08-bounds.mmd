@@ -1,0 +1,9 @@
+%% Backtracking — Two Kinds of Pruning
+%% Filename: 08-bounds.mmd
+%% Concept: Constraint checks reject invalid partial solutions; bounds reject hopeless ones
+
+flowchart TB
+    P["Pruning"] --> C["Feasibility<br/>next item exceeds what remains"]
+    P --> B["Bound<br/>everything left can't reach the target"]
+    C --> S["Sort input so cuts happen early"]
+    B --> S

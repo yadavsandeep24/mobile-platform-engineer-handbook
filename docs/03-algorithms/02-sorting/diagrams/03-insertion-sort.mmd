@@ -1,0 +1,10 @@
+%% Sorting — Insertion Sort
+%% Filename: 03-insertion-sort.mmd
+%% Concept: Each new element slides left past larger ones into the sorted prefix
+
+flowchart TB
+    P["Sorted prefix: 3 · 8 · 12 · 17<br/>next element: 9"]
+    P --> S1["17 #gt; 9 → shift right"]
+    S1 --> S2["12 #gt; 9 → shift right"]
+    S2 --> S3["8 #lt;= 9 → stop"]
+    S3 --> R["3 · 8 · 9 · 12 · 17<br/>3 comparisons, 2 shifts"]

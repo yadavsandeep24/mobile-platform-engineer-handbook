@@ -1,0 +1,11 @@
+%% Sorting — Why n log n Is the Limit
+%% Filename: 08-decision-tree.mmd
+%% Concept: Comparison sorts must distinguish n! orderings, so they need about log2 n! comparisons
+
+flowchart TB
+    Q["Sort 3 items: a, b, c"] --> C1{"a #lt; b?"}
+    C1 -->|"yes"| C2{"b #lt; c?"}
+    C1 -->|"no"| C3{"a #lt; c?"}
+    C2 --> L["Each leaf is one of 3! = 6 orderings"]
+    C3 --> L
+    L --> B["Tree height ≥ log2 n!<br/>≈ n log2 n comparisons"]

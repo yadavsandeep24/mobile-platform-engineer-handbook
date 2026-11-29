@@ -1,0 +1,10 @@
+%% Prefix Sum — Counting Runs with a Hash Map
+%% Filename: 06-hashmap-count.mmd
+%% Concept: Store how often each prefix value has appeared, and look up prefix minus k
+
+flowchart TB
+    S["seen = {0: 1}"] --> L["For each value:<br/>prefix += value"]
+    L --> Q["count += seen[prefix − k]"]
+    Q --> U["seen[prefix] += 1"]
+    U --> L
+    U --> R["O(n) time · O(n) space<br/>works with negative values"]

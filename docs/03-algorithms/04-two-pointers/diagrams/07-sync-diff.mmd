@@ -1,0 +1,10 @@
+%% Two Pointers — Sorted Diff for Sync
+%% Filename: 07-sync-diff.mmd
+%% Concept: Walking two sorted ID lists classifies every ID in one pass
+
+flowchart TB
+    L["Local IDs: 2 · 4 · 5 · 9"] --> W["Walk both lists"]
+    S["Server IDs: 1 · 2 · 5 · 7 · 9"] --> W
+    W --> B["In both: 2 · 5 · 9"]
+    W --> LO["Local only: 4"]
+    W --> SO["Server only: 1 · 7"]

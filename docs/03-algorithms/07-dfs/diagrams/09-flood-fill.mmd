@@ -1,0 +1,10 @@
+%% DFS — Flood Fill
+%% Filename: 09-flood-fill.mmd
+%% Concept: DFS on a grid marks every connected cell of the same kind
+
+flowchart TB
+    S["Start at a filled cell"] --> M["Mark it visited"]
+    M --> N["Push its up, down, left, right<br/>neighbours that are filled"]
+    N --> L{"Stack empty?"}
+    L -->|"no"| M
+    L -->|"yes"| R["One connected region done"]

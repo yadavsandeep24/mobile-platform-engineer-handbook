@@ -1,0 +1,9 @@
+%% BFS — Shortest Reference Path
+%% Filename: 11-leakcanary.mmd
+%% Concept: Leak analysis reports the shortest chain of references keeping an object alive
+
+flowchart TB
+    G["GC root · static field"] --> S["PaymentManager singleton"]
+    S --> L["listeners list"]
+    L --> A["CheckoutActivity · destroyed but retained"]
+    A --> R["BFS from GC roots finds<br/>the shortest chain to fix"]

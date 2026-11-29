@@ -1,0 +1,13 @@
+%% Dynamic Programming — Filling a DP Table
+%% Filename: 07-sequence.mmd
+%% Concept: A sequence view of computing cells from earlier cells
+
+sequenceDiagram
+    participant B as Base cases
+    participant T as Table
+    participant A as Answer
+    B->>T: row 0 and column 0
+    T->>T: fill row 1, left to right
+    T->>T: fill row 2, using row 1
+    T->>T: … each row uses the previous one
+    T->>A: bottom-right cell = distance 2

@@ -1,0 +1,9 @@
+%% Fast & Slow Pointer — Cycles in Repeated Functions
+%% Filename: 11-function-iteration.mmd
+%% Concept: Any function from a finite set to itself eventually repeats
+
+flowchart TB
+    X["x0"] --> F1["f(x0)"]
+    F1 --> F2["f(f(x0))"]
+    F2 --> F3["… finitely many states …"]
+    F3 --> R["A state repeats<br/>the sequence is a rho"]

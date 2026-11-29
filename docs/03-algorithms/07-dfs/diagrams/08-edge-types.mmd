@@ -1,0 +1,8 @@
+%% DFS — Edge Types in a Directed DFS
+%% Filename: 08-edge-types.mmd
+%% Concept: Only back edges (to a gray node) indicate a cycle
+
+flowchart TB
+    E["Edge u → v"] --> T["v white · tree edge<br/>DFS goes down it"]
+    E --> Bk["v gray · back edge<br/>cycle"]
+    E --> F["v black · forward or cross edge<br/>already finished, skip"]

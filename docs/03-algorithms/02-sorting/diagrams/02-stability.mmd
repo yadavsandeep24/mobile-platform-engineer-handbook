@@ -1,0 +1,10 @@
+%% Sorting — Stable vs Unstable
+%% Filename: 02-stability.mmd
+%% Concept: A stable sort keeps equal elements in their original relative order
+
+flowchart TB
+    I["By date: ₹500 A · ₹200 B · ₹500 C · ₹200 D"]
+    I --> St["Stable sort by amount"]
+    I --> Un["Unstable sort by amount"]
+    St --> SR["₹200 B · ₹200 D · ₹500 A · ₹500 C<br/>ties still in date order"]
+    Un --> UR["₹200 D · ₹200 B · ₹500 A · ₹500 C<br/>ties may swap"]

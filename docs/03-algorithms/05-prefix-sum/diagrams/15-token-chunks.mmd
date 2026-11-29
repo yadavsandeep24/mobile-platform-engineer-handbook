@@ -1,0 +1,9 @@
+%% Prefix Sum — Chunking a Document by Tokens
+%% Filename: 15-token-chunks.mmd
+%% Concept: Prefix sums of paragraph token counts find chunk boundaries with binary search
+
+flowchart TB
+    T["Paragraph tokens: 120 · 80 · 200 · 150 · 90 · 300 …"]
+    T --> P["Prefix: 0 · 120 · 200 · 400 · 550 · 640 · 940 …"]
+    P --> B["Chunk end = last prefix ≤ start + 500"]
+    B --> C["Chunks of 400 · 240 · 400 · 220 tokens"]

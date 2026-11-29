@@ -1,0 +1,10 @@
+%% Topological Sort — Executing an Agent Plan
+%% Filename: 14-agent-plan.mmd
+%% Concept: Tool calls with dependencies run level by level, in parallel within a level
+
+flowchart TB
+    A["Fetch timetable"] --> C["Find free slots"]
+    B["Fetch weak topics"] --> D["Generate practice quiz"]
+    C --> E["Book revision session"]
+    D --> E
+    A ~~~ B

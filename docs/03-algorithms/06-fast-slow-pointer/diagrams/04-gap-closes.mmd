@@ -1,0 +1,8 @@
+%% Fast & Slow Pointer — Why They Must Meet
+%% Filename: 04-gap-closes.mmd
+%% Concept: Inside the loop the gap between the pointers shrinks by one each step
+
+flowchart TB
+    I["Both pointers inside the loop"] --> G["Fast is g steps behind slow"]
+    G --> S["Each step: slow +1, fast +2<br/>gap shrinks by 1"]
+    S --> M["Gap reaches 0 within λ steps<br/>fast can't jump over slow"]

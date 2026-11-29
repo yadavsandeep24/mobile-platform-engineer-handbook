@@ -1,0 +1,15 @@
+%% Sorting — The Comparator Contract
+%% Filename: 11-comparator-contract.mmd
+%% Concept: A comparator must be consistent, or sorts can fail or throw
+
+flowchart TB
+    C["compare(a, b)"]
+    subgraph Rules["Rules"]
+        direction TB
+        R1["Antisymmetric<br/>sign of compare(a,b) = −sign of compare(b,a)"]
+        R2["Transitive<br/>a #lt; b and b #lt; c → a #lt; c"]
+        R3["Returns 0 for equal items"]
+        R1 ~~~ R2 ~~~ R3
+    end
+    C --> Rules
+    Rules --> B["Broken → wrong order, or JVM TimSort throws<br/>Comparison method violates its general contract"]

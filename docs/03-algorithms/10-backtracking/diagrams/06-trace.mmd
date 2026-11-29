@@ -1,0 +1,11 @@
+%% Backtracking — Worked Trace
+%% Filename: 06-trace.mmd
+%% Concept: Eleven nodes find all three matching combinations
+
+flowchart TB
+    R["rem 1000"] --> A["take 700 · rem 300"]
+    A --> A1["skip 500, take 300 · rem 0 ✓"]
+    A1 --> A2["back: take 200, 100 · rem 0 ✓"]
+    A2 --> B["back to root: skip 700"]
+    B --> B1["take 500, 300, 200 · rem 0 ✓"]
+    B1 --> B2["skip 500: the rest sums to 600 · pruned"]

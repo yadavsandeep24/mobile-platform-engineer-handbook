@@ -1,0 +1,10 @@
+%% Sliding Window — Conversation Context Window
+%% Filename: 15-context-window.mmd
+%% Concept: Older turns slide out so the prompt stays within the model's token limit
+
+flowchart TB
+    H["System prompt · always kept"]
+    H --> W["Recent turns that fit the budget"]
+    W --> N["New student question"]
+    O["Oldest turns"] --> Sum["Dropped or summarized"]
+    N --> M["Send to the model"]

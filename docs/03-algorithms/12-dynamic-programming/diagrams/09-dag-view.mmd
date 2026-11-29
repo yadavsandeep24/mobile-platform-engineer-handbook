@@ -1,0 +1,8 @@
+%% Dynamic Programming — DP as a Graph
+%% Filename: 09-dag-view.mmd
+%% Concept: States are nodes, dependencies are edges, and the table is filled in topological order
+
+flowchart TB
+    S["Each state = a node"] --> E["Each 'uses' relation = an edge"]
+    E --> D["The graph must be acyclic"]
+    D --> O["Evaluate in topological order<br/>each state after the states it uses"]

@@ -1,0 +1,9 @@
+%% Greedy — Greedy Decoding
+%% Filename: 14-greedy-decoding.mmd
+%% Concept: Always picking the most likely next token is fast but can miss better sentences
+
+flowchart TB
+    P["Prompt"] --> T1["Most likely token"]
+    T1 --> T2["Most likely next token"]
+    T2 --> R["Fast and deterministic<br/>can repeat itself or miss a better overall answer"]
+    R --> A["Alternatives: sampling, beam search"]

@@ -1,0 +1,10 @@
+%% Binary Search — Sampling a Token
+%% Filename: 15-sampling-cdf.mmd
+%% Concept: Cumulative probabilities are sorted, so a random draw maps to a token with binary search
+
+flowchart TB
+    P["Token probabilities<br/>0.50 · 0.30 · 0.15 · 0.05"]
+    P --> C["Prefix sums<br/>0.50 · 0.80 · 0.95 · 1.00"]
+    C --> R["Random draw u = 0.87"]
+    R --> S["First prefix sum #gt; u<br/>→ index 2 → third token"]
+    S --> O["O(log V) per draw<br/>instead of O(V)"]

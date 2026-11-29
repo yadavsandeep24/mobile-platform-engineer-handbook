@@ -1,0 +1,8 @@
+%% Topological Sort — DFS-Based Ordering
+%% Filename: 05-dfs-order.mmd
+%% Concept: Reversing the DFS finish order also gives a topological order
+
+flowchart TB
+    D["DFS over the dependants graph"] --> F["Record each node when it finishes"]
+    F --> R["Reverse the finish list"]
+    R --> O["Every node appears before<br/>the nodes that depend on it"]

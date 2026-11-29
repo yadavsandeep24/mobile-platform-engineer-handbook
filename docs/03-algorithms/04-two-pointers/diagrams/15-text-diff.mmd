@@ -1,0 +1,9 @@
+%% Two Pointers — Finding the Changed Span
+%% Filename: 15-text-diff.mmd
+%% Concept: Common prefix from the left and common suffix from the right isolate an edit
+
+flowchart TB
+    A["Old: … mitochondria is …"] --> P["Scan matching prefix from the left"]
+    B["New: … mitochondrion is …"] --> P
+    P --> S["Scan matching suffix from the right"]
+    S --> R["Changed: 'a' → 'on'<br/>update only that span"]

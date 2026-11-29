@@ -1,0 +1,10 @@
+%% Binary Search — Halving the Search Space
+%% Filename: 02-halving.mmd
+%% Concept: Each probe halves the candidates, so n shrinks to 1 in about log2 n steps
+
+flowchart TB
+    N0["1,000,000 candidates"] --> N1["500,000"]
+    N1 --> N2["250,000"]
+    N2 --> N3["… halving every probe …"]
+    N3 --> N4["2"]
+    N4 --> N5["1 · at most 20 probes"]

@@ -1,0 +1,15 @@
+%% Sliding Window — What a Window Remembers
+%% Filename: 04-window-state.mmd
+%% Concept: A sliding window keeps two indexes and a summary that can be updated in O(1)
+
+flowchart TB
+    W["Window state"]
+    subgraph Parts["Parts"]
+        direction TB
+        L["left · first index inside"]
+        R["right · last index inside"]
+        A["Summary · sum, counts,<br/>deque or set"]
+        L ~~~ R ~~~ A
+    end
+    W --> Parts
+    Parts --> U["add(x) and remove(x)<br/>must both be cheap"]

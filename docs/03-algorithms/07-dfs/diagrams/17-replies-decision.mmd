@@ -1,0 +1,10 @@
+%% DFS — Nested Replies Decision
+%% Filename: 17-replies-decision.mmd
+%% Concept: Comparing recursive and iterative traversal for unbounded reply depth
+
+flowchart TB
+    S["Flatten nested discussion replies<br/>depth unbounded"] --> D{"Traversal?"}
+    D -->|"Option A"| A["Recursive DFS"]
+    D -->|"Option B"| B["Iterative DFS<br/>explicit stack"]
+    A --> AR["Short and clear<br/>overflows on deep threads"]
+    B --> BR["A few more lines<br/>depth limited only by memory"]

@@ -1,0 +1,9 @@
+%% Prefix Sum — When Values Change
+%% Filename: 10-update-cost.mmd
+%% Concept: A prefix array must be rebuilt after an update; a Fenwick tree updates in O(log n)
+
+flowchart TB
+    U["Value at index i changes"] --> PA["Prefix array<br/>every prefix after i changes"]
+    U --> FT["Fenwick tree<br/>about log2 n nodes change"]
+    PA --> PR["Update O(n) · query O(1)"]
+    FT --> FR["Update O(log n) · query O(log n)"]

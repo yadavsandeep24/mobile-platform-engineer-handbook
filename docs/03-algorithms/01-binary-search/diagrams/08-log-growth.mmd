@@ -1,0 +1,9 @@
+%% Binary Search — Logarithmic Growth
+%% Filename: 08-log-growth.mmd
+%% Concept: Multiplying n by 1,000 adds only about 10 probes
+
+flowchart TB
+    A["n = 1,000 → 10 probes"]
+    A -->|"× 1,000"| B["n = 1,000,000 → 20 probes"]
+    B -->|"× 1,000"| C["n = 1,000,000,000 → 30 probes"]
+    C --> R["Linear scan grows 1,000× per step<br/>binary search grows by about 10"]

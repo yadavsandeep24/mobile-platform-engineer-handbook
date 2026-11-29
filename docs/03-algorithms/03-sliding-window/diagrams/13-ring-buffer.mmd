@@ -1,0 +1,11 @@
+%% Sliding Window — Ring Buffer Window
+%% Filename: 13-ring-buffer.mmd
+%% Concept: A fixed-size array with a moving head stores the last N samples without shifting
+
+flowchart TB
+    subgraph Ring["capacity 4 · head = 2"]
+        direction LR
+        S0["s4"] --- S1["s5"] --- S2["s2"] --- S3["s3"]
+    end
+    Ring --> W["write s6 at head · head = 3<br/>overwrites the oldest sample s2"]
+    W --> O["O(1) per sample · no allocation"]

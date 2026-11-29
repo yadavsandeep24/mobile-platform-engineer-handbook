@@ -1,0 +1,9 @@
+%% BFS — Expanding a Knowledge Graph
+%% Filename: 14-graph-rag.mmd
+%% Concept: Depth-limited BFS collects related facts nearest-first within a budget
+
+flowchart TB
+    Q["Question mentions 'photosynthesis'"] --> L0["Hop 0: photosynthesis"]
+    L0 --> L1["Hop 1: chlorophyll · light reactions"]
+    L1 --> L2["Hop 2: thylakoid · ATP"]
+    L2 --> S["Stop at the token budget<br/>nearest facts first"]

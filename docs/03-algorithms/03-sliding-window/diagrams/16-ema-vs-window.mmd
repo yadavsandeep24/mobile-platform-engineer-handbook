@@ -1,0 +1,9 @@
+%% Sliding Window — Window or Exponential Average?
+%% Filename: 16-ema-vs-window.mmd
+%% Concept: A window forgets abruptly; an exponential moving average forgets gradually in O(1) memory
+
+flowchart TB
+    Q["Smooth a noisy signal"] --> W["Sliding window average<br/>O(k) memory · exact last k"]
+    Q --> E["Exponential moving average<br/>avg = α·x + (1 − α)·avg"]
+    W --> WR["Old samples drop out all at once"]
+    E --> ER["O(1) memory · old samples fade"]

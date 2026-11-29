@@ -1,0 +1,10 @@
+%% Binary Search — Linear Scan vs Binary Search
+%% Filename: 01-linear-vs-binary.mmd
+%% Concept: Sorted data lets each probe discard half of what is left
+
+flowchart TB
+    Q["Find the subtitle cue at 41:07<br/>3,600 cues sorted by start time"]
+    Q --> L["Linear scan<br/>check cue 1, 2, 3 …"]
+    Q --> B["Binary search<br/>check the middle, keep one half"]
+    L --> LR["Up to 3,600 checks"]
+    B --> BR["At most 12 checks"]

@@ -1,0 +1,10 @@
+%% Binary Search — Fee Slab Lookup
+%% Filename: 14-fee-slabs.mmd
+%% Concept: Tiered pricing boundaries are sorted, so the slab is found with an upper-bound search
+
+flowchart TB
+    B["Slab lower bounds in ₹<br/>0 · 2,000 · 10,000 · 50,000"]
+    B --> A1["₹1,999 → slab 0"]
+    B --> A2["₹2,000 → slab 1"]
+    B --> A3["₹75,000 → slab 3"]
+    A2 --> R["slab = upperBound(amount) − 1<br/>boundaries belong to the higher slab"]

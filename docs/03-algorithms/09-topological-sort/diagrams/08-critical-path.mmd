@@ -1,0 +1,10 @@
+%% Topological Sort — The Critical Path
+%% Filename: 08-critical-path.mmd
+%% Concept: The longest chain of durations is the fastest possible startup
+
+flowchart TB
+    A["Logger 10 ms"] --> B["Crypto 40 ms"]
+    B --> C["Network 60 ms"]
+    C --> D["Auth 50 ms"]
+    D --> E["PaymentSheet 30 ms"]
+    E --> T["190 ms · no amount of parallelism<br/>can start faster than this"]

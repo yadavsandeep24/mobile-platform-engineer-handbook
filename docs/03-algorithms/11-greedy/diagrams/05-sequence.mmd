@@ -1,0 +1,15 @@
+%% Greedy — Greedy Choices over Time
+%% Filename: 05-sequence.mmd
+%% Concept: A sequence view of accepting and rejecting class requests
+
+sequenceDiagram
+    participant G as Greedy
+    participant S as Schedule
+    G->>S: Maths ends 10:00 · accept
+    G->>S: Physics starts 9:00 · reject
+    G->>S: Chemistry 10:00–11:00 · accept
+    G->>S: Biology starts 10:15 · reject
+    G->>S: English 11:00–12:00 · accept
+    G->>S: History starts 11:30 · reject
+    G->>S: Art 12:00–13:00 · accept
+    G->>S: Music starts 12:30 · reject

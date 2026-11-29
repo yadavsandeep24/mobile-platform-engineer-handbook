@@ -1,0 +1,11 @@
+%% Two Pointers — Converging Pointers
+%% Filename: 03-converging.mmd
+%% Concept: Too small moves left inwards, too big moves right inwards
+
+flowchart TB
+    S["sum = a[left] + a[right]"] --> Q{"Compare with target"}
+    Q -->|"sum #lt; target"| L["left++<br/>a[left] can't pair with anything"]
+    Q -->|"sum #gt; target"| R["right--<br/>a[right] can't pair with anything"]
+    Q -->|"equal"| F["Found the pair"]
+    L --> S
+    R --> S

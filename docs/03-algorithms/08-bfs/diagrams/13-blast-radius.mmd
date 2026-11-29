@@ -1,0 +1,9 @@
+%% BFS — Blast Radius of a Compromised Device
+%% Filename: 13-blast-radius.mmd
+%% Concept: Accounts within two hops of a flagged device are reviewed first
+
+flowchart TB
+    Dv["Flagged device"] --> A1["Account 1 · hop 1"]
+    Dv --> A2["Account 2 · hop 1"]
+    A1 --> C1["Card X · hop 2"]
+    C1 --> A3["Account 3 · hop 3: outside the limit"]

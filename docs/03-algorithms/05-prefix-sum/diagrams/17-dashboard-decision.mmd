@@ -1,0 +1,10 @@
+%% Prefix Sum — Dashboard Range Query Decision
+%% Filename: 17-dashboard-decision.mmd
+%% Concept: Comparing a rebuilt prefix array with a Fenwick tree for daily totals
+
+flowchart TB
+    S["730 daily totals<br/>range queries on every drag<br/>a few late corrections per day"] --> D{"Structure?"}
+    D -->|"Option A"| A["Prefix array<br/>rebuild on correction"]
+    D -->|"Option B"| B["Fenwick tree"]
+    A --> AR["Query O(1)<br/>rebuild 730 additions, rarely"]
+    B --> BR["Query and update O(log n)<br/>more code to get right"]

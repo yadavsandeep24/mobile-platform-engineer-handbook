@@ -1,0 +1,8 @@
+%% Fast & Slow Pointer — Finding the Entrance
+%% Filename: 05-find-entrance.mmd
+%% Concept: After meeting, a pointer from the head and one from the meeting point reach the entrance together
+
+flowchart TB
+    M["Pointers met inside the loop"] --> R["Reset a to head<br/>leave b at the meeting point"]
+    R --> W["Move both one step at a time"]
+    W --> E["They meet at the cycle entrance<br/>after μ steps"]

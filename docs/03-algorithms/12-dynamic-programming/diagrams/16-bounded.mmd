@@ -1,0 +1,8 @@
+%% Dynamic Programming — Bounded Edit Distance
+%% Filename: 16-bounded.mmd
+%% Concept: Only cells within k of the diagonal can give a distance of at most k
+
+flowchart TB
+    F["Full table: every cell"] --> B["Band of width 2k + 1 around the diagonal"]
+    B --> E["Stop early when a whole row exceeds k"]
+    E --> S["Same answers for 'is it within k?'<br/>far less work"]

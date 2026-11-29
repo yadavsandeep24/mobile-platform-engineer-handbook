@@ -1,0 +1,11 @@
+%% Sorting — Quicksort's Worst Case
+%% Filename: 07-quicksort-worst.mmd
+%% Concept: A pivot that is always the smallest or largest item makes quicksort quadratic
+
+flowchart TB
+    S["Already sorted input<br/>pivot = last element"]
+    S --> P1["Split n → n−1 and 0"]
+    P1 --> P2["Split n−1 → n−2 and 0"]
+    P2 --> P3["… n levels deep …"]
+    P3 --> W["n + (n−1) + … + 1 ≈ n²/2<br/>comparisons"]
+    W --> F["Fix: random or median-of-three pivot<br/>introsort falls back to heap sort"]

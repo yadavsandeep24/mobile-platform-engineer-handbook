@@ -1,0 +1,9 @@
+%% Binary Search — Which Section Is on Screen?
+%% Filename: 13-sticky-header.mmd
+%% Concept: Cumulative offsets are sorted, so the current section is an upper-bound search
+
+flowchart TB
+    O["Section start offsets in pixels<br/>0, 480, 1,320, 2,100, 3,060"]
+    O --> Q["Scroll offset = 1,500"]
+    Q --> S["Upper bound: first start #gt; 1,500<br/>→ index 3"]
+    S --> H["Current section = 3 − 1 = 2<br/>sticky header shows section 2"]

@@ -1,0 +1,13 @@
+%% Greedy — When Greedy Is Correct
+%% Filename: 03-two-properties.mmd
+%% Concept: A greedy algorithm is optimal only if both properties hold
+
+flowchart TB
+    G["Greedy is optimal when"]
+    subgraph P["both hold"]
+        direction TB
+        A["Greedy-choice property<br/>some optimal solution starts<br/>with the greedy choice"]
+        B["Optimal substructure<br/>the rest is an optimal solution<br/>of the smaller problem"]
+        A ~~~ B
+    end
+    G --> P

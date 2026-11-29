@@ -1,0 +1,15 @@
+%% Prefix Sum — The Prefix Array
+%% Filename: 02-prefix-array.mmd
+%% Concept: prefix[i] holds the sum of the first i values, with prefix[0] = 0
+
+flowchart TB
+    subgraph V["values"]
+        direction LR
+        v0["30"] --- v1["45"] --- v2["0"] --- v3["60"] --- v4["20"]
+    end
+    V --> B["Running total, starting from 0"]
+    subgraph P["prefix · one longer"]
+        direction LR
+        p0["0"] --- p1["30"] --- p2["75"] --- p3["75"] --- p4["135"] --- p5["155"]
+    end
+    B --> P

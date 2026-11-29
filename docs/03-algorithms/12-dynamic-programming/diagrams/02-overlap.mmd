@@ -1,0 +1,10 @@
+%% Dynamic Programming — Overlapping Subproblems
+%% Filename: 02-overlap.mmd
+%% Concept: Plain recursion solves the same subproblem again and again
+
+flowchart TB
+    F5["fib(5)"] --> F4["fib(4)"]
+    F5 --> F3a["fib(3)"]
+    F4 --> F3b["fib(3) again"]
+    F4 --> F2a["fib(2)"]
+    F3a --> X["fib(30) by plain recursion:<br/>2,692,537 calls for 31 distinct values"]

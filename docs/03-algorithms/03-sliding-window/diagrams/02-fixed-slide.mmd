@@ -1,0 +1,15 @@
+%% Sliding Window — Sliding a Fixed Window
+%% Filename: 02-fixed-slide.mmd
+%% Concept: Moving the window one step adds one element on the right and removes one on the left
+
+flowchart TB
+    subgraph W1["Window at day 1–7"]
+        direction LR
+        A1["d1"] --- A2["d2 … d7"]
+    end
+    W1 --> Op["+ d8 · − d1"]
+    Op --> W2
+    subgraph W2["Window at day 2–8"]
+        direction LR
+        B1["d2 … d7"] --- B2["d8"]
+    end

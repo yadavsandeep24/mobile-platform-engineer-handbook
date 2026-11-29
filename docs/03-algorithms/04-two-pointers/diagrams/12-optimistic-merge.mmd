@@ -1,0 +1,9 @@
+%% Two Pointers — Merging Pending and Confirmed Messages
+%% Filename: 12-optimistic-merge.mmd
+%% Concept: Two sorted sources become one list without re-sorting
+
+flowchart TB
+    P["Pending sends<br/>sorted by local time"] --> M["Two-pointer merge"]
+    C["Confirmed from server<br/>sorted by server time"] --> M
+    M --> D["Skip duplicates by client ID"]
+    D --> UI["One ordered list for the UI"]

@@ -1,0 +1,12 @@
+%% Sorting — Quicksort Partition
+%% Filename: 06-quicksort-partition.mmd
+%% Concept: Pick a pivot, move smaller items left and larger items right, then recurse on each side
+
+flowchart TB
+    A["7 · 2 · 9 · 4 · 1 · 8 · 5<br/>pivot = 5"]
+    A --> P["Partition around 5"]
+    P --> L["2 · 4 · 1"]
+    P --> M["5 · in final position"]
+    P --> R["9 · 8 · 7"]
+    L --> Rec["Recurse on both sides"]
+    R --> Rec

@@ -1,0 +1,9 @@
+%% Two Pointers — Why Skipping Is Safe
+%% Filename: 04-why-safe.mmd
+%% Concept: When the sum is too small, the left element is too small even with the largest partner
+
+flowchart TB
+    A["150 + 900 = 1,050 #gt; 1,000"]
+    A --> B["900 with the smallest partner is too big"]
+    B --> C["So 900 is too big with every partner"]
+    C --> D["Discard 900: right--<br/>one step rules out a whole row of pairs"]

@@ -1,0 +1,12 @@
+%% Backtracking — The Decision Tree
+%% Filename: 02-decision-tree.mmd
+%% Concept: Each level decides one item: include it or leave it out
+
+flowchart TB
+    R["Start"] --> I1["Include 700"]
+    R --> E1["Skip 700"]
+    I1 --> I2["Include 500"]
+    I1 --> E2["Skip 500"]
+    E1 --> I3["Include 500"]
+    E1 --> E3["Skip 500"]
+    I2 --> X["… 2ⁿ leaves in total"]

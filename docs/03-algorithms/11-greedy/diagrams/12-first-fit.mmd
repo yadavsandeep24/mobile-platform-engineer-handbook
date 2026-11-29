@@ -1,0 +1,8 @@
+%% Greedy — First-Fit Batching
+%% Filename: 12-first-fit.mmd
+%% Concept: Packing uploads into size-limited batches greedily is fast but not always optimal
+
+flowchart TB
+    F["Files: 6 · 5 · 4 · 3 · 2 MB<br/>batch limit 10 MB"] --> FF["First fit, largest first"]
+    FF --> B["Batch 1: 6 + 4 · Batch 2: 5 + 3 + 2"]
+    B --> N["Good in practice; bin packing<br/>in general is NP-hard"]

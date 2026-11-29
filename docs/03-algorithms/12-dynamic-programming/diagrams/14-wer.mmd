@@ -1,0 +1,8 @@
+%% Dynamic Programming — Word Error Rate
+%% Filename: 14-wer.mmd
+%% Concept: Speech recognition is scored by edit distance over words
+
+flowchart TB
+    R["Reference<br/>the mitochondria is the<br/>powerhouse of the cell"] --> E["Word-level edit distance"]
+    H["Heard<br/>the mitochondria is a<br/>powerhouse of cell"] --> E
+    E --> W["2 edits ÷ 8 words<br/>= 25% word error rate"]

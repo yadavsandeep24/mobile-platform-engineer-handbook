@@ -1,0 +1,14 @@
+%% Topological Sort — Startup Dependencies
+%% Filename: 01-startup-graph.mmd
+%% Concept: SDK components that must start after the components they depend on
+
+flowchart TB
+    L["Logger"] --> Cr["Crypto"]
+    L --> Cf["Config"]
+    Cr --> N["Network"]
+    Cf --> N
+    N --> Au["Auth"]
+    N --> An["Analytics"]
+    Cf --> An
+    Au --> P["PaymentSheet"]
+    An --> P

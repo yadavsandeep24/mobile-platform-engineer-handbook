@@ -1,0 +1,8 @@
+%% Two Pointers — Sorted Order as a Protocol
+%% Filename: 16-sorted-protocols.mmd
+%% Concept: When both sides send data sorted by ID, merges and diffs stream in O(1) memory
+
+flowchart TB
+    S["Server streams IDs in sorted order"] --> W["Client walks its sorted<br/>local index alongside"]
+    W --> O["Diff, merge or intersect<br/>without loading either side"]
+    O --> Rq["Requires: same ordering rule<br/>on both sides"]

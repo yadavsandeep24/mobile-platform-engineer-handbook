@@ -1,0 +1,10 @@
+%% DFS — A Course as a Tree
+%% Filename: 01-content-tree.mmd
+%% Concept: A course's content is a tree, and its download size is the sum over every branch
+
+flowchart TB
+    C["Course · 400 MB"] --> U1["Unit 1 · 200 MB"]
+    C --> U2["Unit 2 · 200 MB"]
+    U1 --> L1["Lesson 1 · 120 MB"]
+    U1 --> L2["Lesson 2 · 80 MB"]
+    U2 --> L3["Lesson 3 · 200 MB"]

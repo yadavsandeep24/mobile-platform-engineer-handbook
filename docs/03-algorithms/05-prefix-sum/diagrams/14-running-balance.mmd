@@ -1,0 +1,9 @@
+%% Prefix Sum — Running Balance
+%% Filename: 14-running-balance.mmd
+%% Concept: A merchant's balance after each transaction is the prefix sum of signed amounts
+
+flowchart TB
+    T["Credits and debits in time order"]
+    T --> P["Running balance = prefix sum"]
+    P --> Q1["Balance at any moment: one lookup"]
+    P --> Q2["Net change between two moments:<br/>one subtraction"]
