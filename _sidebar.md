@@ -127,18 +127,66 @@
     - [Cheat Sheet](/docs/02-data-structures/17-union-find/cheatsheet.md)
 
 - **Volume 3 · Algorithms**
-  - <span class="soon">1. Binary Search · coming soon</span>
-  - <span class="soon">2. Sorting · coming soon</span>
-  - <span class="soon">3. Sliding Window · coming soon</span>
-  - <span class="soon">4. Two Pointers · coming soon</span>
-  - <span class="soon">5. Prefix Sum · coming soon</span>
-  - <span class="soon">6. Fast Slow Pointer · coming soon</span>
-  - <span class="soon">7. DFS · coming soon</span>
-  - <span class="soon">8. BFS · coming soon</span>
-  - <span class="soon">9. Topological Sort · coming soon</span>
-  - <span class="soon">10. Backtracking · coming soon</span>
-  - <span class="soon">11. Greedy · coming soon</span>
-  - <span class="soon">12. Dynamic Programming · coming soon</span>
+  - [1. Binary Search](/docs/03-algorithms/01-binary-search/README.md)
+    - [Interview Questions](/docs/03-algorithms/01-binary-search/interview.md)
+    - [Homework](/docs/03-algorithms/01-binary-search/homework.md)
+    - [Revision Sheet](/docs/03-algorithms/01-binary-search/revision.md)
+    - [Cheat Sheet](/docs/03-algorithms/01-binary-search/cheatsheet.md)
+  - [2. Sorting](/docs/03-algorithms/02-sorting/README.md)
+    - [Interview Questions](/docs/03-algorithms/02-sorting/interview.md)
+    - [Homework](/docs/03-algorithms/02-sorting/homework.md)
+    - [Revision Sheet](/docs/03-algorithms/02-sorting/revision.md)
+    - [Cheat Sheet](/docs/03-algorithms/02-sorting/cheatsheet.md)
+  - [3. Sliding Window](/docs/03-algorithms/03-sliding-window/README.md)
+    - [Interview Questions](/docs/03-algorithms/03-sliding-window/interview.md)
+    - [Homework](/docs/03-algorithms/03-sliding-window/homework.md)
+    - [Revision Sheet](/docs/03-algorithms/03-sliding-window/revision.md)
+    - [Cheat Sheet](/docs/03-algorithms/03-sliding-window/cheatsheet.md)
+  - [4. Two Pointers](/docs/03-algorithms/04-two-pointers/README.md)
+    - [Interview Questions](/docs/03-algorithms/04-two-pointers/interview.md)
+    - [Homework](/docs/03-algorithms/04-two-pointers/homework.md)
+    - [Revision Sheet](/docs/03-algorithms/04-two-pointers/revision.md)
+    - [Cheat Sheet](/docs/03-algorithms/04-two-pointers/cheatsheet.md)
+  - [5. Prefix Sum](/docs/03-algorithms/05-prefix-sum/README.md)
+    - [Interview Questions](/docs/03-algorithms/05-prefix-sum/interview.md)
+    - [Homework](/docs/03-algorithms/05-prefix-sum/homework.md)
+    - [Revision Sheet](/docs/03-algorithms/05-prefix-sum/revision.md)
+    - [Cheat Sheet](/docs/03-algorithms/05-prefix-sum/cheatsheet.md)
+  - [6. Fast & Slow Pointer](/docs/03-algorithms/06-fast-slow-pointer/README.md)
+    - [Interview Questions](/docs/03-algorithms/06-fast-slow-pointer/interview.md)
+    - [Homework](/docs/03-algorithms/06-fast-slow-pointer/homework.md)
+    - [Revision Sheet](/docs/03-algorithms/06-fast-slow-pointer/revision.md)
+    - [Cheat Sheet](/docs/03-algorithms/06-fast-slow-pointer/cheatsheet.md)
+  - [7. DFS](/docs/03-algorithms/07-dfs/README.md)
+    - [Interview Questions](/docs/03-algorithms/07-dfs/interview.md)
+    - [Homework](/docs/03-algorithms/07-dfs/homework.md)
+    - [Revision Sheet](/docs/03-algorithms/07-dfs/revision.md)
+    - [Cheat Sheet](/docs/03-algorithms/07-dfs/cheatsheet.md)
+  - [8. BFS](/docs/03-algorithms/08-bfs/README.md)
+    - [Interview Questions](/docs/03-algorithms/08-bfs/interview.md)
+    - [Homework](/docs/03-algorithms/08-bfs/homework.md)
+    - [Revision Sheet](/docs/03-algorithms/08-bfs/revision.md)
+    - [Cheat Sheet](/docs/03-algorithms/08-bfs/cheatsheet.md)
+  - [9. Topological Sort](/docs/03-algorithms/09-topological-sort/README.md)
+    - [Interview Questions](/docs/03-algorithms/09-topological-sort/interview.md)
+    - [Homework](/docs/03-algorithms/09-topological-sort/homework.md)
+    - [Revision Sheet](/docs/03-algorithms/09-topological-sort/revision.md)
+    - [Cheat Sheet](/docs/03-algorithms/09-topological-sort/cheatsheet.md)
+  - [10. Backtracking](/docs/03-algorithms/10-backtracking/README.md)
+    - [Interview Questions](/docs/03-algorithms/10-backtracking/interview.md)
+    - [Homework](/docs/03-algorithms/10-backtracking/homework.md)
+    - [Revision Sheet](/docs/03-algorithms/10-backtracking/revision.md)
+    - [Cheat Sheet](/docs/03-algorithms/10-backtracking/cheatsheet.md)
+  - [11. Greedy](/docs/03-algorithms/11-greedy/README.md)
+    - [Interview Questions](/docs/03-algorithms/11-greedy/interview.md)
+    - [Homework](/docs/03-algorithms/11-greedy/homework.md)
+    - [Revision Sheet](/docs/03-algorithms/11-greedy/revision.md)
+    - [Cheat Sheet](/docs/03-algorithms/11-greedy/cheatsheet.md)
+  - [12. Dynamic Programming](/docs/03-algorithms/12-dynamic-programming/README.md)
+    - [Interview Questions](/docs/03-algorithms/12-dynamic-programming/interview.md)
+    - [Homework](/docs/03-algorithms/12-dynamic-programming/homework.md)
+    - [Revision Sheet](/docs/03-algorithms/12-dynamic-programming/revision.md)
+    - [Cheat Sheet](/docs/03-algorithms/12-dynamic-programming/cheatsheet.md)
 
 - **Volume 4 · Mobile Platform**
   - <span class="soon">1. Android · coming soon</span>
