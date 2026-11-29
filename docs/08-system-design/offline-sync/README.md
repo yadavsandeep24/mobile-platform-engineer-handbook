@@ -143,10 +143,13 @@ A conflict happens when two replicas change the same data without seeing each ot
 ```mermaid
 flowchart TB
     C["concurrent edits"] --> L["last-writer-wins<br/>simple · loses an edit"]
-    C --> SA["server-authoritative<br/>server decides · e.g. balances"]
-    C --> F["field-level merge<br/>keep edits to different fields"]
-    C --> CR["CRDT<br/>merge always converges"]
-    C --> U["ask the user<br/>for important text"]
+    C --> SA["server-authoritative<br/>e.g. balances"]
+    L ~~~ F["field-level merge<br/>keeps different fields"]
+    SA ~~~ CR["CRDT<br/>always converges"]
+    C --> F
+    C --> CR
+    F ~~~ U["ask the user<br/>important text"]
+    C --> U
 ```
 
 | Strategy | How it works | Good for | Risk |

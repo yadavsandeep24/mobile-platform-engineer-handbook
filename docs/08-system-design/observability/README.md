@@ -120,10 +120,12 @@ For any service, four signals summarize health:
 <!-- diagram: diagrams/03-golden-signals.mmd -->
 ```mermaid
 flowchart TB
-    G["golden signals"] --> L["latency · p50 / p95 / p99"]
-    G --> T["traffic · requests per second"]
-    G --> E["errors · failure rate"]
-    G --> S["saturation · CPU, pools, queues"]
+    G["golden signals"] --> L["latency<br/>p50 / p95 / p99"]
+    G --> T["traffic<br/>requests per second"]
+    L ~~~ E["errors<br/>failure rate"]
+    T ~~~ S["saturation<br/>CPU, pools, queues"]
+    G --> E
+    G --> S
 ```
 
 ### Percentiles, Not Averages
@@ -143,17 +145,11 @@ A trace starts when the user taps "Pay". The app creates a **trace ID** and send
 
 <!-- diagram: diagrams/05-trace.mmd -->
 ```mermaid
-sequenceDiagram
-    participant App as PayFlow app
-    participant API as Payment API
-    participant Fraud as Fraud check
-    participant Bank as Bank gateway
-    App->>API: POST /pay · traceparent abc
-    API->>Fraud: score · abc
-    Fraud-->>API: 120 ms
-    API->>Bank: charge · abc
-    Bank-->>API: 2,400 ms
-    API-->>App: 200 · total 2.7 s
+flowchart TB
+    A["App span · tap Pay<br/>trace abc · 2.7 s total"] -->|"traceparent abc"| P["Payment API span"]
+    P --> F["Fraud check span<br/>120 ms"]
+    P --> B["Bank span<br/>2,400 ms"]
+    B --> R["one trace shows where<br/>the 2.7 s went"]
 ```
 
 ### Structured Logs
@@ -259,10 +255,13 @@ flowchart TB
 ```mermaid
 flowchart TB
     M["mobile signals"] --> S["cold start time"]
-    M --> J["slow and frozen frames"]
-    M --> C["crash-free users"]
-    M --> A["ANRs / hangs"]
-    M --> N["network errors by carrier"]
+    M --> J["slow / frozen frames"]
+    S ~~~ C["crash-free users"]
+    J ~~~ A["ANRs / hangs"]
+    M --> C
+    M --> A
+    C ~~~ N["network errors<br/>by carrier"]
+    M --> N
 ```
 
 | Signal | Why it matters |

@@ -116,21 +116,12 @@ In India, UPI payments run through NPCI's switch. In an **intent flow**, the mer
 
 <!-- diagram: diagrams/03-upi-flow.mmd -->
 ```mermaid
-sequenceDiagram
-    participant App as Merchant app
-    participant BE as PayFlow backend
-    participant UPI as Customer UPI app
-    participant NPCI as NPCI switch
-    participant Bank as Customer bank
-    App->>BE: create payment · idempotency key
-    BE-->>App: payment id + UPI intent
-    App->>UPI: open upi://pay
-    UPI->>NPCI: approve with UPI PIN
-    NPCI->>Bank: debit
-    Bank-->>NPCI: success
-    NPCI-->>BE: callback · success
-    App->>BE: fetch status
-    BE-->>App: succeeded
+flowchart TB
+    S1["1 · app → PayFlow: create payment<br/>idempotency key K1"] --> S2["2 · PayFlow → app: payment id<br/>+ UPI intent"]
+    S2 --> S3["3 · app opens the customer's UPI app"]
+    S3 --> S4["4 · customer approves with UPI PIN<br/>request goes via NPCI to the bank"]
+    S4 --> S5["5 · bank debits · result returns<br/>via NPCI to PayFlow as a callback"]
+    S5 --> S6["6 · app asks PayFlow for status<br/>→ succeeded"]
 ```
 
 ### The Payment State Machine

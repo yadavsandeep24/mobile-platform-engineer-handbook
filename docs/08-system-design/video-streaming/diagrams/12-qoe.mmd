@@ -3,7 +3,10 @@
 %% Concept: Video QoE is measured by startup time, stalls, quality, and failures, segmented by network and device.
 flowchart TB
     Q["QoE"] --> S["startup time"]
-    Q --> R["rebuffer ratio · stall time ÷ watch time"]
-    Q --> B["average bitrate · switches"]
-    Q --> F["playback failures"]
-    Q --> E["exits before start"]
+    Q --> R["rebuffer ratio<br/>stall ÷ watch time"]
+    S ~~~ B["average bitrate<br/>and switches"]
+    R ~~~ F["playback failures"]
+    Q --> B
+    Q --> F
+    B ~~~ E["exits before start"]
+    Q --> E

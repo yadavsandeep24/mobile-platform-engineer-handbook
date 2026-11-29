@@ -136,10 +136,12 @@ Caches are bounded. When full, an eviction policy picks what to drop: **LRU** (l
 <!-- diagram: diagrams/04-eviction.mmd -->
 ```mermaid
 flowchart TB
-    E["cache full"] --> L["LRU · drop least recently used"]
-    E --> F["LFU · drop least frequently used"]
-    E --> S["size-aware · drop by bytes"]
-    T["time passes"] --> X["TTL · drop when expired"]
+    E["cache full"] --> L["LRU<br/>drop least recently used"]
+    E --> F["LFU<br/>drop least frequently used"]
+    L ~~~ S["size-aware<br/>drop by bytes"]
+    F ~~~ X["TTL<br/>drop when expired"]
+    E --> S
+    T["time passes"] --> X
 ```
 
 ### Invalidation
@@ -147,9 +149,13 @@ flowchart TB
 <!-- diagram: diagrams/05-invalidation.mmd -->
 ```mermaid
 flowchart TB
-    Ch["course price changes"] --> T["TTL · stale until expiry<br/>simple, bounded staleness"]
-    Ch --> V["versioned key · catalog:v42 → v43<br/>old entries simply unused"]
-    Ch --> P["event · publish 'course 42 changed'<br/>purge CDN and server cache"]
+    Ch["course price changes"] --> T["TTL<br/>stale until expiry"]
+    Ch --> V["versioned key<br/>catalog:v42 → v43"]
+    T ~~~ P["event purge<br/>'course 42 changed'"]
+    Ch --> P
+    T --> T2["simple · bounded staleness"]
+    V --> V2["old entries never<br/>requested again"]
+    P --> P2["fast · needs reliable events"]
 ```
 
 | Strategy | How | Best for |
@@ -210,11 +216,14 @@ Everything that changes the response must be part of the key. A catalog personal
 <!-- diagram: diagrams/10-key-design.mmd -->
 ```mermaid
 flowchart TB
-    K["cache key"] --> R["resource · /courses/42"]
-    K --> U["user or role · if personalized"]
-    K --> L["locale · hi-IN"]
-    K --> V["schema or app version · v3"]
-    V --> E["courses:42:hi-IN:v3"]
+    K["cache key"] --> R["resource<br/>/courses/42"]
+    K --> U["user or role<br/>if personalized"]
+    R ~~~ L["locale<br/>hi-IN"]
+    U ~~~ V["schema / app version<br/>v3"]
+    K --> L
+    K --> V
+    L --> E["courses:42:hi-IN:v3"]
+    V --> E
 ```
 
 ### Public vs Private

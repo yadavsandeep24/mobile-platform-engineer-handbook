@@ -2,7 +2,9 @@
 %% Filename: 04-eviction.mmd
 %% Concept: When the cache is full or entries expire, a policy decides what to remove.
 flowchart TB
-    E["cache full"] --> L["LRU · drop least recently used"]
-    E --> F["LFU · drop least frequently used"]
-    E --> S["size-aware · drop by bytes"]
-    T["time passes"] --> X["TTL · drop when expired"]
+    E["cache full"] --> L["LRU<br/>drop least recently used"]
+    E --> F["LFU<br/>drop least frequently used"]
+    L ~~~ S["size-aware<br/>drop by bytes"]
+    F ~~~ X["TTL<br/>drop when expired"]
+    E --> S
+    T["time passes"] --> X

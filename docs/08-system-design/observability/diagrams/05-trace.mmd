@@ -1,14 +1,8 @@
 %% Observability — Distributed Trace
 %% Filename: 05-trace.mmd
 %% Concept: A trace ID follows one payment from the tap on the phone through every backend service.
-sequenceDiagram
-    participant App as PayFlow app
-    participant API as Payment API
-    participant Fraud as Fraud check
-    participant Bank as Bank gateway
-    App->>API: POST /pay · traceparent abc
-    API->>Fraud: score · abc
-    Fraud-->>API: 120 ms
-    API->>Bank: charge · abc
-    Bank-->>API: 2,400 ms
-    API-->>App: 200 · total 2.7 s
+flowchart TB
+    A["App span · tap Pay<br/>trace abc · 2.7 s total"] -->|"traceparent abc"| P["Payment API span"]
+    P --> F["Fraud check span<br/>120 ms"]
+    P --> B["Bank span<br/>2,400 ms"]
+    B --> R["one trace shows where<br/>the 2.7 s went"]
