@@ -28,7 +28,7 @@ A payment involves the app (300 ms of on-device work), the API gateway (20 ms), 
 
 Sorted: 110, 118, 120, 122, 125, 128, 130, 135, 140, 2,900.
 
-* Average = 4,128 ÷ 10 = **412.8 ms**
+* Average = 4,028 ÷ 10 = **402.8 ms**
 * p50 (5th value) = **125 ms**
 * p90 (9th value) = **140 ms**; p100 (max) = 2,900 ms
 
