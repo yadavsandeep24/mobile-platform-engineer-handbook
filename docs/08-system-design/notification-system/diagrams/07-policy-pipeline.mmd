@@ -1,0 +1,11 @@
+%% Notification System — Policy Checks
+%% Filename: 07-policy-pipeline.mmd
+%% Concept: Before sending, each notification passes user preferences, permissions, quiet hours, and frequency caps.
+flowchart TB
+    N["candidate notification"] --> O{"user opted in<br/>to this category?"}
+    O -->|"no"| Drop["drop"]
+    O -->|"yes"| Q{"quiet hours?"}
+    Q -->|"yes · not urgent"| Delay["delay until morning"]
+    Q -->|"no"| C{"over daily cap?"}
+    C -->|"yes"| Digest["fold into digest"]
+    C -->|"no"| Send["send"]

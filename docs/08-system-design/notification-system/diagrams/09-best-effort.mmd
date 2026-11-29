@@ -1,0 +1,9 @@
+%% Notification System — Best-Effort Delivery
+%% Filename: 09-best-effort.mmd
+%% Concept: Push delivery is not guaranteed, so the in-app inbox and server state remain the source of truth.
+flowchart TB
+    S["server sends push"] --> P["APNs / FCM"]
+    P -->|"device offline past TTL,<br/>permission off, app killed"| Lost["never shown"]
+    P --> Shown["shown"]
+    S --> Inbox["in-app inbox record"]
+    Inbox --> Open["user opens app → sees it anyway"]

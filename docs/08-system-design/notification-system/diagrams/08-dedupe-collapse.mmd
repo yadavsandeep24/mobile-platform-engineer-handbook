@@ -1,0 +1,6 @@
+%% Notification System — Dedupe and Collapse
+%% Filename: 08-dedupe-collapse.mmd
+%% Concept: A dedupe key prevents sending the same notification twice; a collapse key replaces older undelivered ones.
+flowchart TB
+    D["dedupe key<br/>class-482-reminder-user-17"] --> S["server sends at most once"]
+    C["collapse key · 'live-score'"] --> R["device shows only the latest<br/>of several queued updates"]

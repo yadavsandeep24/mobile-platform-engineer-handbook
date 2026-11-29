@@ -1,0 +1,11 @@
+%% Notification System — Polling versus Push
+%% Filename: 02-polling-vs-push.mmd
+%% Concept: Polling wakes every app repeatedly to ask for news; push uses one OS-managed connection to deliver it.
+flowchart TB
+    subgraph Poll["polling"]
+        p1["each app asks every 5 min"] --> p2["radio wakes ~288×/day<br/>mostly 'nothing new'"]
+    end
+    subgraph Push["push"]
+        q1["OS keeps one connection<br/>to APNs / FCM"] --> q2["server sends only<br/>when there's news"]
+    end
+    Poll ~~~ Push

@@ -1,0 +1,9 @@
+%% Notification System — Permission Flow
+%% Filename: 10-permission.mmd
+%% Concept: Ask for notification permission in context, after the user sees the value, not at first launch.
+flowchart TB
+    L["first launch"] --> X["don't ask yet"]
+    X --> V["user enrolls in a class"]
+    V --> E["explain: 'Get a reminder before class?'"]
+    E -->|"yes"| Sys["system permission prompt"]
+    E -->|"not now"| Later["ask again later in context"]

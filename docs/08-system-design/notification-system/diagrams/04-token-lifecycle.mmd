@@ -1,0 +1,9 @@
+%% Notification System — Device Token Lifecycle
+%% Filename: 04-token-lifecycle.mmd
+%% Concept: Push tokens are issued per app install, change over time, and must be removed when providers report them invalid.
+flowchart TB
+    I["app install / launch"] --> T["get push token"]
+    T --> R["register token with backend<br/>user · platform · app version"]
+    R --> C["token refreshed → re-register"]
+    R --> X["provider says Unregistered / 410"]
+    X --> D["delete token"]

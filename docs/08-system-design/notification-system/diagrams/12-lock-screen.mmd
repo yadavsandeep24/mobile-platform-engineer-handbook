@@ -1,0 +1,6 @@
+%% Notification System — Lock Screen Privacy
+%% Filename: 12-lock-screen.mmd
+%% Concept: Notifications appear on the lock screen, so sensitive details stay out of the payload.
+flowchart TB
+    Bad["'₹12,400 debited from A/c 4521<br/>OTP 482913'"] --> R["visible to anyone<br/>holding the phone"]
+    Good["'A payment was made from your account.<br/>Open PayFlow for details.'"] --> S["details fetched after unlock"]

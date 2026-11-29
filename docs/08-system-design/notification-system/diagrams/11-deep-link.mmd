@@ -1,0 +1,8 @@
+%% Notification System — Tap to Deep Link
+%% Filename: 11-deep-link.mmd
+%% Concept: Tapping a notification opens the exact screen it refers to, even from a cold start.
+flowchart TB
+    T["user taps<br/>'Assignment due tomorrow'"] --> P["payload: eduverse://assignments/913"]
+    P --> A{"app running?"}
+    A -->|"yes"| N["navigate to assignment 913"]
+    A -->|"no · cold start"| S["start app → restore back stack<br/>home → course → assignment 913"]

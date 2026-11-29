@@ -1,0 +1,10 @@
+%% Notification System — Fan-Out
+%% Filename: 06-fan-out.mmd
+%% Concept: A large audience is split into batches processed in parallel by workers that respect provider limits.
+flowchart TB
+    A["audience · 50,000 tokens"] --> B["split into 100 batches of 500"]
+    B --> Q["queue"]
+    Q --> W1["worker"]
+    Q --> W2["worker"]
+    Q --> W3["worker"]
+    W3 --> Res["per-token results:<br/>sent · invalid · retry"]

@@ -1,0 +1,7 @@
+%% Notification System — Notification and Data Messages
+%% Filename: 05-message-types.mmd
+%% Concept: A notification message is displayed by the OS; a data message wakes the app to handle it.
+flowchart TB
+    M["push message"] --> N["notification message<br/>title + body shown by the OS"]
+    M --> D["data / silent message<br/>app code runs, may show nothing"]
+    D --> L["OS limits background wakeups<br/>not guaranteed to run"]

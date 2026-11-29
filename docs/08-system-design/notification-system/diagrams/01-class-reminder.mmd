@@ -1,0 +1,8 @@
+%% Notification System — Class Reminder
+%% Filename: 01-class-reminder.mmd
+%% Concept: A reminder must reach 50,000 students on time, once, respecting their preferences.
+flowchart TB
+    E["09:50 · Physics class at 10:00<br/>50,000 enrolled students"] --> N["notification system"]
+    N --> G["on time · within a minute"]
+    N --> O["once · no duplicates"]
+    N --> P["respect opt-outs, quiet hours,<br/>and permissions"]

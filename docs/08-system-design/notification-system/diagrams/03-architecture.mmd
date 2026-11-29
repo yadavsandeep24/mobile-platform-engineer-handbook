@@ -1,0 +1,11 @@
+%% Notification System — Notification Architecture
+%% Filename: 03-architecture.mmd
+%% Concept: Events flow through preference checks, rendering, and fan-out queues to the platform push services.
+flowchart TB
+    Ev["events · class starting,<br/>payment status, assignment due"] --> NS["notification service"]
+    NS --> Pr["preferences · quiet hours ·<br/>rate limits · dedupe"]
+    Pr --> R["render template<br/>locale · deep link"]
+    R --> Q["fan-out queue"]
+    Q --> A["APNs sender"]
+    Q --> F["FCM sender"]
+    Q --> I["in-app inbox"]

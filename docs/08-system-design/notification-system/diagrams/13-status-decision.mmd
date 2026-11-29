@@ -1,0 +1,14 @@
+%% Notification System — Payment Status Push Decision
+%% Filename: 13-status-decision.mmd
+%% Concept: Comparing trusting the push payload with treating push as a hint and fetching authoritative status.
+flowchart TB
+    Start["payment status changes<br/>user must see the right result"] --> A
+    Start --> B
+    subgraph A["Option A — push carries final status"]
+        A1["app shows payload as truth"] --> A2["lost or late pushes<br/>leave wrong state"]
+    end
+    subgraph B["Option B — push is a hint"]
+        B1["push says 'status changed'<br/>app fetches from server"] --> B2["inbox + polling fallback<br/>always correct"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]
