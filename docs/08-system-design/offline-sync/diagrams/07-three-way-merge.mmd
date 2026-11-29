@@ -1,0 +1,9 @@
+%% Offline Sync — Three-Way Merge
+%% Filename: 07-three-way-merge.mmd
+%% Concept: Comparing both versions with their common base shows which side changed each field.
+flowchart TB
+    B["base v7<br/>title: Cells · body: Notes A"] --> L["phone<br/>title: Cell Biology · body: Notes A"]
+    B --> R["tablet<br/>title: Cells · body: Notes A + B"]
+    L --> M["merge field by field"]
+    R --> M
+    M --> O["title: Cell Biology · body: Notes A + B<br/>no edit lost"]

@@ -1,0 +1,9 @@
+%% Offline Sync — Pulling Changes with a Cursor
+%% Filename: 04-pull-cursor.mmd
+%% Concept: The client asks for changes since its last cursor and stores the new cursor only after applying them.
+flowchart TB
+    C["GET /changes?since=cursor_812"] --> R["server returns changes 813–860<br/>and next cursor 860"]
+    R --> A["apply changes in a transaction"]
+    A --> S["save cursor 860"]
+    S --> M{"more pages?"}
+    M -->|"yes"| C

@@ -1,0 +1,9 @@
+%% Offline Sync — Local-First Architecture
+%% Filename: 02-local-first.mmd
+%% Concept: The UI reads and writes the local database; a sync engine exchanges changes with the server in the background.
+flowchart TB
+    UI["UI"] <-->|"read / write instantly"| DB["local database<br/>source of truth for the UI"]
+    DB --> O["outbox · pending changes"]
+    O -->|"push when online"| SE["sync engine"]
+    SE -->|"pull changes since cursor"| DB
+    SE <--> SRV["server"]

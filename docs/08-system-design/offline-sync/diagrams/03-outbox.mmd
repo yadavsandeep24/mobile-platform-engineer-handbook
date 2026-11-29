@@ -1,0 +1,9 @@
+%% Offline Sync — Outbox
+%% Filename: 03-outbox.mmd
+%% Concept: Each local change is written to the database and an outbox in one transaction; the sync engine sends outbox entries in order.
+flowchart TB
+    E["user edits note"] --> Tx["one transaction:<br/>update note + insert outbox row"]
+    Tx --> W["sync worker · network available"]
+    W --> Send["send mutation with mutationId"]
+    Send -->|"200 or duplicate"| Del["delete outbox row"]
+    Send -->|"error"| Retry["retry with backoff"]

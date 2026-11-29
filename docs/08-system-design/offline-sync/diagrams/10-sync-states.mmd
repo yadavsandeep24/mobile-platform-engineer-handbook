@@ -1,0 +1,10 @@
+%% Offline Sync — Sync State
+%% Filename: 10-sync-states.mmd
+%% Concept: Each record and the app as a whole move through visible sync states.
+flowchart TB
+    S["synced"] -->|"local edit"| P["pending"]
+    P -->|"push succeeds"| S
+    P -->|"push fails"| R["retrying"]
+    R -->|"succeeds"| S
+    P -->|"conflict"| C["needs attention"]
+    C -->|"resolved"| P

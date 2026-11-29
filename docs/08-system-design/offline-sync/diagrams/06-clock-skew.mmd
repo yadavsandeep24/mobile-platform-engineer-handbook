@@ -1,0 +1,8 @@
+%% Offline Sync — Clock Skew and Last-Writer-Wins
+%% Filename: 06-clock-skew.mmd
+%% Concept: Device clocks disagree, so timestamp-based last-writer-wins can keep the older edit.
+flowchart TB
+    A["phone edits at 10:05 real time<br/>clock 3 min fast → stamps 10:08"] --> X["LWW by device time"]
+    B["tablet edits at 10:07 real time<br/>clock correct → stamps 10:07"] --> X
+    X --> W["phone wins although tablet<br/>edited later"]
+    W --> F["use server order, hybrid clocks,<br/>or versions instead"]

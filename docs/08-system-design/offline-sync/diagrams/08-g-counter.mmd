@@ -1,0 +1,8 @@
+%% Offline Sync — G-Counter CRDT
+%% Filename: 08-g-counter.mmd
+%% Concept: Each device counts its own increments; merging takes the maximum per device, so totals never double count.
+flowchart TB
+    P["phone: {phone: 30, tablet: 0}"] --> M["merge = max per device"]
+    T["tablet: {phone: 0, tablet: 45}"] --> M
+    M --> R["{phone: 30, tablet: 45}<br/>total 75 minutes studied"]
+    R --> Rp["merging again changes nothing"]

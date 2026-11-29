@@ -1,0 +1,6 @@
+%% Offline Sync — Delta versus Full Sync
+%% Filename: 11-delta-sync.mmd
+%% Concept: Syncing only changes since the last cursor transfers a tiny fraction of the data.
+flowchart TB
+    F["full sync · 2,000 notes × 2 KB<br/>= 4 MB every time"] --> X["slow · data-hungry"]
+    D["delta sync · 20 changed notes × 2 KB<br/>= 40 KB"] --> Y["100× less data"]

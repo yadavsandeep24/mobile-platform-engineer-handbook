@@ -1,0 +1,8 @@
+%% Offline Sync — Tombstones
+%% Filename: 09-tombstones.mmd
+%% Concept: Deletes are recorded as markers so that other devices learn about them instead of resurrecting the item.
+flowchart TB
+    D["phone deletes note 9"] --> T["store tombstone<br/>id 9 · deleted · version 12"]
+    T --> S["sync to server"]
+    S --> O["tablet pulls tombstone → deletes note 9"]
+    S --> G["purge tombstones after<br/>all devices have synced"]

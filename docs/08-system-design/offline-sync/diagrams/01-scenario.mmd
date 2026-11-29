@@ -1,0 +1,7 @@
+%% Offline Sync — Offline Scenario
+%% Filename: 01-scenario.mmd
+%% Concept: A student edits on two devices with patchy connectivity; changes must sync without loss and conflicts must resolve sensibly.
+flowchart TB
+    P["phone · offline on the bus<br/>edits note title, answers quiz"] --> S["server"]
+    T["tablet · offline at home<br/>edits the same note's body"] --> S
+    S --> Q["when both reconnect:<br/>keep both edits? which wins?"]

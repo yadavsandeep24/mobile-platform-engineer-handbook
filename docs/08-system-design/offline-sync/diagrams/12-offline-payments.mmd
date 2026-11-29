@@ -1,0 +1,9 @@
+%% Offline Sync — Offline Payments
+%% Filename: 12-offline-payments.mmd
+%% Concept: Money can't be merged like notes: offline payments are intents that the server accepts or rejects.
+flowchart TB
+    I["user pays offline"] --> Q["store payment intent<br/>with idempotency key"]
+    Q --> L["show 'pending' · apply offline limits"]
+    L --> S["server ledger decides<br/>when online"]
+    S --> A["accepted → confirmed"]
+    S --> R["rejected → clear message"]

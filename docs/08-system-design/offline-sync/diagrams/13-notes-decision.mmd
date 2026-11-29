@@ -1,0 +1,14 @@
+%% Offline Sync — Notes Conflict Decision
+%% Filename: 13-notes-decision.mmd
+%% Concept: Comparing whole-document last-writer-wins with field-level three-way merge.
+flowchart TB
+    Start["same note edited on<br/>two devices offline"] --> A
+    Start --> B
+    subgraph A["Option A — whole-note LWW"]
+        A1["later save replaces the note"] --> A2["the other device's edit<br/>silently lost"]
+    end
+    subgraph B["Option B — field-level 3-way merge"]
+        B1["merge fields against base"] --> B2["keep both · flag true<br/>same-field conflicts"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

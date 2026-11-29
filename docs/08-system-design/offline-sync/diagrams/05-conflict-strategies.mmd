@@ -1,0 +1,9 @@
+%% Offline Sync — Conflict Strategies
+%% Filename: 05-conflict-strategies.mmd
+%% Concept: Different data needs different conflict rules.
+flowchart TB
+    C["concurrent edits"] --> L["last-writer-wins<br/>simple · loses an edit"]
+    C --> SA["server-authoritative<br/>server decides · e.g. balances"]
+    C --> F["field-level merge<br/>keep edits to different fields"]
+    C --> CR["CRDT<br/>merge always converges"]
+    C --> U["ask the user<br/>for important text"]
