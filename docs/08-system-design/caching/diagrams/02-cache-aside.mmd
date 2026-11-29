@@ -1,0 +1,9 @@
+%% Caching — Cache-Aside
+%% Filename: 02-cache-aside.mmd
+%% Concept: The application checks the cache first, loads from the source on a miss, and stores the result.
+flowchart TB
+    R["get course 42"] --> C{"in cache?"}
+    C -->|"hit"| H["return cached value"]
+    C -->|"miss"| L["load from database"]
+    L --> P["put in cache with TTL"]
+    P --> H2["return value"]

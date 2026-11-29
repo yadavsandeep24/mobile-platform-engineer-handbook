@@ -1,0 +1,8 @@
+%% Caching — Cache Stampede
+%% Filename: 08-stampede.mmd
+%% Concept: When a popular entry expires, many simultaneous misses can overwhelm the source; coalescing lets one request refresh it.
+flowchart TB
+    X["popular key expires"] --> M["10,000 requests miss<br/>at the same moment"]
+    M --> Bad["all query the database"]
+    X --> Co["coalesce: first miss refreshes<br/>others wait or get stale value"]
+    Co --> Good["1 database query"]

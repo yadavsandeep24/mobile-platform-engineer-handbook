@@ -1,0 +1,9 @@
+%% Caching — Cache Layers
+%% Filename: 01-layers.mmd
+%% Concept: A request can be answered at many layers; each layer closer to the user is faster and absorbs load from the ones behind it.
+flowchart TB
+    U["screen asks for courses"] --> M["in-memory cache · ~µs"]
+    M -->|"miss"| D["on-device disk / HTTP cache · ~ms"]
+    D -->|"miss"| C["CDN edge · ~20 ms"]
+    C -->|"miss"| S["server cache · Redis"]
+    S -->|"miss"| DB["database"]

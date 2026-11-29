@@ -1,0 +1,8 @@
+%% Caching — Stale-While-Revalidate Timeline
+%% Filename: 07-swr-timeline.mmd
+%% Concept: The app shows cached data instantly and refreshes it in the background when it's stale.
+flowchart TB
+    t0["0 min · miss → fetch 200 · cache v42"] --> t1["3 min · fresh hit · no request"]
+    t1 --> t2["10 min · stale → show v42 instantly<br/>revalidate → 304 · still v42"]
+    t2 --> t3["2 h · stale → show v42<br/>revalidate → 200 v43 · UI updates"]
+    t3 --> t4["2 days · beyond stale window<br/>must fetch before showing"]

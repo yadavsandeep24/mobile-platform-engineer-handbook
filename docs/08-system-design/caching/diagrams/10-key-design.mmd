@@ -1,0 +1,9 @@
+%% Caching — Cache Key Design
+%% Filename: 10-key-design.mmd
+%% Concept: Everything that changes the response must be in the cache key, or users get each other's data.
+flowchart TB
+    K["cache key"] --> R["resource · /courses/42"]
+    K --> U["user or role · if personalized"]
+    K --> L["locale · hi-IN"]
+    K --> V["schema or app version · v3"]
+    V --> E["courses:42:hi-IN:v3"]

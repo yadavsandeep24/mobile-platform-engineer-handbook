@@ -1,0 +1,7 @@
+%% Caching — Invalidation
+%% Filename: 05-invalidation.mmd
+%% Concept: Cached data goes stale; TTLs, versioned keys, and change events decide when it's replaced.
+flowchart TB
+    Ch["course price changes"] --> T["TTL · stale until expiry<br/>simple, bounded staleness"]
+    Ch --> V["versioned key · catalog:v42 → v43<br/>old entries simply unused"]
+    Ch --> P["event · publish 'course 42 changed'<br/>purge CDN and server cache"]

@@ -1,0 +1,8 @@
+%% Caching — HTTP Caching Headers
+%% Filename: 06-http-headers.mmd
+%% Concept: Cache-Control and validators tell every cache how long a response is fresh and how to revalidate it.
+flowchart TB
+    R["response headers"] --> CC["Cache-Control: public, max-age=300,<br/>stale-while-revalidate=86400"]
+    R --> ET["ETag: catalog-v42"]
+    CC --> F["fresh for 5 min · serve stale up to a day<br/>while revalidating"]
+    ET --> V["If-None-Match → 304 Not Modified"]

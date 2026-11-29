@@ -1,0 +1,14 @@
+%% Caching — Catalog Caching Decision
+%% Filename: 13-catalog-decision.mmd
+%% Concept: Comparing always-fetch with stale-while-revalidate and ETags for a slowly changing catalog.
+flowchart TB
+    Start["course catalog<br/>changes a few times a day"] --> A
+    Start --> B
+    subgraph A["Option A — fetch on every open"]
+        A1["always fresh"] --> A2["800 ms spinner<br/>full payload each time"]
+    end
+    subgraph B["Option B — stale-while-revalidate + ETag"]
+        B1["instant from cache"] --> B2["background 304s<br/>update within seconds"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

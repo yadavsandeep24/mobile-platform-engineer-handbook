@@ -1,0 +1,7 @@
+%% Caching — Write Strategies
+%% Filename: 03-write-strategies.mmd
+%% Concept: Write-through, write-back, and write-around trade consistency against write speed.
+flowchart TB
+    W["write"] --> T["write-through<br/>cache + store together<br/>consistent, slower writes"]
+    W --> B["write-back<br/>cache now, store later<br/>fast, risk of loss"]
+    W --> A["write-around<br/>store only, evict cache entry<br/>avoids caching cold data"]

@@ -1,0 +1,8 @@
+%% Caching — Semantic Cache
+%% Filename: 12-semantic-cache.mmd
+%% Concept: An AI semantic cache reuses answers for questions whose embeddings are very similar, with a similarity threshold.
+flowchart TB
+    Q["What is photosynthesis?"] --> E["embed question"]
+    E --> S{"similar cached question<br/>cosine ≥ 0.95?"}
+    S -->|"yes"| A["return cached answer"]
+    S -->|"no"| L["call the model<br/>store question + answer"]

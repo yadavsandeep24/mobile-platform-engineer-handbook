@@ -1,0 +1,7 @@
+%% Caching — Public and Private Responses
+%% Filename: 11-public-private.mmd
+%% Concept: Shared caches must only store responses that are identical for everyone.
+flowchart TB
+    R["response"] --> Q{"same for every user?"}
+    Q -->|"yes · catalog, images"| P["Cache-Control: public<br/>CDN may cache"]
+    Q -->|"no · balance, profile"| Pr["Cache-Control: private or no-store<br/>never in a shared cache"]
