@@ -1,0 +1,9 @@
+%% Analytics — Client Batching
+%% Filename: 06-client-batching.mmd
+%% Concept: The SDK writes events to a bounded local queue and uploads them in compressed batches.
+flowchart TB
+    E["track(event)"] --> Q["persisted queue · max 1,000"]
+    Q --> T{"50 events or<br/>30 s or background?"}
+    T -->|"yes"| U["gzip batch upload"]
+    U -->|"200"| D["delete sent events"]
+    U -->|"fail"| R["keep · retry with backoff"]

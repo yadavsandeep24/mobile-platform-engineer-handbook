@@ -1,0 +1,9 @@
+%% Analytics — Tracking Plan
+%% Filename: 04-tracking-plan.mmd
+%% Concept: A tracking plan defines each event's name, properties, and owner before code ships.
+flowchart TB
+    T["tracking plan"] --> E["event · quiz_submitted"]
+    E --> P["properties · quiz_id, question_count,<br/>duration_s, offline: bool"]
+    E --> O["owner · learning team"]
+    E --> V["schema version · 3"]
+    P --> G["generated, typed SDK functions"]

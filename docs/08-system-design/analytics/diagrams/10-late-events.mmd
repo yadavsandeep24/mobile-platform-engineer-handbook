@@ -1,0 +1,8 @@
+%% Analytics — Late and Duplicate Events
+%% Filename: 10-late-events.mmd
+%% Concept: Offline devices upload events hours later and retries resend them, so the pipeline dedupes and uses event time.
+flowchart TB
+    O["offline on Monday<br/>events queued"] --> U["uploaded Tuesday"]
+    U --> E["event_time Monday · received Tuesday"]
+    E --> P["partition by event time<br/>reprocess Monday's metrics"]
+    U --> D["retry resends batch → dedupe by event_id"]

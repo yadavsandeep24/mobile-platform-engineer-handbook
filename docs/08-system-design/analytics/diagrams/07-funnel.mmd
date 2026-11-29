@@ -1,0 +1,8 @@
+%% Analytics — Quiz Funnel
+%% Filename: 07-funnel.mmd
+%% Concept: A funnel counts users reaching each step in order and shows where they drop off.
+flowchart TB
+    S1["quiz_started · 10,000"] --> S2["question_answered · 8,500 · 85%"]
+    S2 --> S3["quiz_submitted · 6,000 · 70.6%"]
+    S3 --> S4["results_viewed · 5,400 · 90%"]
+    S4 --> O["overall 54% · biggest drop<br/>between answering and submitting"]

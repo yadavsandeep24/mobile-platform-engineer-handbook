@@ -1,0 +1,9 @@
+%% Analytics — A/B Experiment
+%% Filename: 09-experiment.mmd
+%% Concept: Random assignment and a pre-registered metric let the team attribute a change to the new flow.
+flowchart TB
+    U["eligible students"] --> R["random assignment by user ID hash"]
+    R --> C["control · 10,000 · 60% submit"]
+    R --> T["new flow · 10,000 · 63% submit"]
+    C --> Z["two-proportion test<br/>z ≈ 4.4 · p < 0.001"]
+    T --> Z

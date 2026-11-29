@@ -1,0 +1,8 @@
+%% Analytics — Event Volume
+%% Filename: 12-volume.mmd
+%% Concept: Daily active users times events per user sets ingestion and storage costs.
+flowchart TB
+    U["2 million daily users × 150 events"] --> E["300 million events per day"]
+    E --> R["≈ 3,500 events/s on average"]
+    E --> B["× 500 bytes ≈ 150 GB/day raw"]
+    B --> C["columnar compression shrinks<br/>storage several-fold"]

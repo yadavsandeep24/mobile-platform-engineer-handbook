@@ -1,0 +1,14 @@
+%% Analytics — Tracking Discipline Decision
+%% Filename: 13-plan-decision.mmd
+%% Concept: Comparing free-form event strings with a typed tracking plan validated in the pipeline.
+flowchart TB
+    Start["5 teams adding events<br/>dashboards disagree"] --> A
+    Start --> B
+    subgraph A["Option A — free-form track(name, map)"]
+        A1["fast to add"] --> A2["QuizSubmit, quiz_submitted,<br/>quizSubmitted · broken funnels"]
+    end
+    subgraph B["Option B — typed tracking plan"]
+        B1["schema registry + generated SDK"] --> B2["invalid events rejected in CI<br/>and at ingestion"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

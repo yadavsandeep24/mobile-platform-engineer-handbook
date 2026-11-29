@@ -1,0 +1,8 @@
+%% Analytics — Identity Stitching
+%% Filename: 05-identity.mmd
+%% Concept: Events start under an anonymous ID and are linked to a user ID after sign-in.
+flowchart TB
+    A["install → anonymous_id a-91"] --> B["browse lessons as a-91"]
+    B --> S["sign in → user_id u-17"]
+    S --> L["alias a-91 → u-17"]
+    L --> J["earlier events joined<br/>to the same person"]

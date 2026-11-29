@@ -1,0 +1,10 @@
+%% Analytics — Analytics Pipeline
+%% Filename: 03-pipeline.mmd
+%% Concept: Events flow from app SDKs through collection, validation, and storage into models and dashboards.
+flowchart TB
+    SDK["app SDK · queue + batch"] --> C["collector API"]
+    C --> S["event stream"]
+    S --> V["validate schema · dedupe ·<br/>enrich · drop PII"]
+    V --> W["warehouse · columnar,<br/>partitioned by date"]
+    W --> M["models · sessions, funnels, cohorts"]
+    M --> D["dashboards · experiments"]

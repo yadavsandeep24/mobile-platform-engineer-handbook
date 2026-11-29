@@ -1,0 +1,7 @@
+%% Analytics — Retention Cohorts
+%% Filename: 08-retention.mmd
+%% Concept: Grouping users by start week shows whether each new cohort keeps coming back.
+flowchart TB
+    C1["cohort week 1 · day 7: 42% · day 30: 25%"] --> C2["cohort week 2 · day 7: 45% · day 30: 27%"]
+    C2 --> C3["cohort week 3 · day 7: 48%"]
+    C3 --> I["new onboarding improving<br/>early retention"]

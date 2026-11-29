@@ -1,0 +1,8 @@
+%% Analytics — The Product Question
+%% Filename: 01-question.mmd
+%% Concept: Product decisions need trustworthy answers about what users do, not guesses.
+flowchart TB
+    Q["Did the new quiz flow<br/>improve completion?"] --> D["events from apps"]
+    D --> F["funnel · started → answered<br/>→ submitted → viewed results"]
+    F --> E["experiment: control vs new flow"]
+    E --> A["answer with confidence"]

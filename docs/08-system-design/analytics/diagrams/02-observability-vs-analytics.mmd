@@ -1,0 +1,11 @@
+%% Analytics — Observability versus Analytics
+%% Filename: 02-observability-vs-analytics.mmd
+%% Concept: Observability asks whether the system works; analytics asks what users do and whether the product helps them.
+flowchart TB
+    subgraph O["Observability"]
+        o1["latency, errors, crashes"] --> o2["minutes · on-call"]
+    end
+    subgraph A["Product analytics"]
+        a1["funnels, retention, experiments"] --> a2["days · product decisions"]
+    end
+    O ~~~ A

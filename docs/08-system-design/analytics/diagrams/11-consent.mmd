@@ -1,0 +1,8 @@
+%% Analytics — Consent and Minimization
+%% Filename: 11-consent.mmd
+%% Concept: Analytics collects only what's needed, only with consent, and never raw personal data.
+flowchart TB
+    C{"user consented to analytics?"} -->|"no"| E["essential events only<br/>or none"]
+    C -->|"yes"| M["collect minimal properties"]
+    M --> S["no names, emails, phone numbers,<br/>exact amounts, free text"]
+    S --> R["retention limits · deletion on request"]
