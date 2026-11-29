@@ -1,0 +1,8 @@
+%% Observability — Client Telemetry Pipeline
+%% Filename: 07-client-telemetry.mmd
+%% Concept: The app records events and metrics locally, batches them, and uploads with privacy controls.
+flowchart TB
+    E["app events · spans · crashes"] --> B["local buffer · bounded"]
+    B --> F["scrub PII · sample"]
+    F --> U["batch upload<br/>Wi-Fi or every few minutes"]
+    U --> P["ingestion → metrics, logs, traces"]

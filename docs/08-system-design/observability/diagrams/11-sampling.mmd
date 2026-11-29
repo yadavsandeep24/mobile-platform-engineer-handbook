@@ -1,0 +1,7 @@
+%% Observability — Sampling
+%% Filename: 11-sampling.mmd
+%% Concept: Keeping every trace is expensive; head sampling keeps a fixed share, tail sampling keeps the interesting ones.
+flowchart TB
+    R["all requests"] --> H["head sampling · keep 1%<br/>decided at the start"]
+    R --> Tl["tail sampling · keep all errors<br/>and slow requests, 1% of the rest"]
+    Tl --> V["rare failures always visible"]

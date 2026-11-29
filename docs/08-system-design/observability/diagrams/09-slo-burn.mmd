@@ -1,0 +1,7 @@
+%% Observability — Burn-Rate Alerting
+%% Filename: 09-slo-burn.mmd
+%% Concept: Alert on how fast the error budget is being consumed, with a fast window for outages and a slow one for leaks.
+flowchart TB
+    B["error budget 0.1% over 30 days"] --> F["fast burn: 14× in 1 h<br/>budget gone in ~2 days → page"]
+    B --> S["slow burn: 2× over 6 h<br/>→ ticket for working hours"]
+    F ~~~ N["alerts on user impact,<br/>not on CPU"]

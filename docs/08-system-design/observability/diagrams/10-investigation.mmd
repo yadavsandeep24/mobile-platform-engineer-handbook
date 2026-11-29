@@ -1,0 +1,8 @@
+%% Observability — Investigation Flow
+%% Filename: 10-investigation.mmd
+%% Concept: An alert leads from a metric to segments, then to traces and logs for a root cause.
+flowchart TB
+    A["alert: payment success 99.2%"] --> S["segment: drop only on<br/>Android 3.8.0 + bank HDFX"]
+    S --> T["traces: bank redirect step<br/>timing out at 30 s"]
+    T --> L["logs: WebView callback URL<br/>mismatch in 3.8.0"]
+    L --> Fix["flag off new flow · hotfix"]

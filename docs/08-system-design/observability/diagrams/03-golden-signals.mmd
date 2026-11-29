@@ -1,0 +1,8 @@
+%% Observability — Golden Signals
+%% Filename: 03-golden-signals.mmd
+%% Concept: Latency, traffic, errors, and saturation summarize the health of any service.
+flowchart TB
+    G["golden signals"] --> L["latency · p50 / p95 / p99"]
+    G --> T["traffic · requests per second"]
+    G --> E["errors · failure rate"]
+    G --> S["saturation · CPU, pools, queues"]

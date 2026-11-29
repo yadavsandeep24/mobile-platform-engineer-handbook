@@ -1,0 +1,7 @@
+%% Observability — The Blind Spot
+%% Filename: 01-blind-spot.mmd
+%% Concept: Server dashboards can look healthy while users on one app version, network, or bank fail.
+flowchart TB
+    S["server dashboard<br/>99.95% success · all green"] --> Q["support tickets:<br/>'payment stuck'"]
+    Q --> R["real cause: Android 3.8.0<br/>+ one bank's redirect"]
+    R --> G["only visible with client telemetry<br/>segmented by version and bank"]

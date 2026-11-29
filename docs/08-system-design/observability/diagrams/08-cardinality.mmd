@@ -1,0 +1,7 @@
+%% Observability — Cardinality
+%% Filename: 08-cardinality.mmd
+%% Concept: Each unique label combination is a separate time series, so unbounded labels explode metric cost.
+flowchart TB
+    G["payment_latency labels"] --> Ok["bank × method × app version<br/>≈ 50 × 5 × 10 = 2,500 series"]
+    G --> Bad["+ user_id<br/>× 10,000,000 users"]
+    Bad --> Boom["25 billion series<br/>put IDs in logs and traces instead"]

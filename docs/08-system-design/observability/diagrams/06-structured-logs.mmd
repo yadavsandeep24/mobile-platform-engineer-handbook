@@ -1,0 +1,6 @@
+%% Observability — Structured Logs
+%% Filename: 06-structured-logs.mmd
+%% Concept: Logs as key-value events can be filtered and aggregated; free text cannot.
+flowchart TB
+    U["unstructured:<br/>'payment failed for user 42 bank HDFX'"] --> X["hard to query"]
+    S["structured:<br/>event=payment_failed reason=bank_timeout<br/>bank=HDFX app=3.8.0 trace=abc"] --> Q["count by reason, bank, version"]

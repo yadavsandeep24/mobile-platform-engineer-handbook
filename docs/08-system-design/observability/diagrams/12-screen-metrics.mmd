@@ -1,0 +1,9 @@
+%% Observability — Mobile Performance Signals
+%% Filename: 12-screen-metrics.mmd
+%% Concept: Mobile observability adds startup time, frame drops, crashes, and hangs to server signals.
+flowchart TB
+    M["mobile signals"] --> S["cold start time"]
+    M --> J["slow and frozen frames"]
+    M --> C["crash-free users"]
+    M --> A["ANRs / hangs"]
+    M --> N["network errors by carrier"]

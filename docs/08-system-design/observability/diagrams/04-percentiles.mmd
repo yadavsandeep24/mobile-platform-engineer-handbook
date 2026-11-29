@@ -1,0 +1,6 @@
+%% Observability — Averages Hide Pain
+%% Filename: 04-percentiles.mmd
+%% Concept: An average can look fine while one user in a hundred waits many seconds; percentiles reveal the tail.
+flowchart TB
+    D["100 requests:<br/>98 × 200 ms · 2 × 9,000 ms"] --> A["average = 376 ms<br/>looks acceptable"]
+    D --> P["p50 = 200 ms · p99 = 9,000 ms<br/>1 in 100 users waits 9 s"]

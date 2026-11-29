@@ -1,0 +1,8 @@
+%% Observability — Metrics, Logs, Traces
+%% Filename: 02-three-pillars.mmd
+%% Concept: Metrics say something is wrong, traces show where, and logs explain why.
+flowchart TB
+    M["metrics · numbers over time<br/>success rate, p95 latency"] --> W["what is wrong?"]
+    T["traces · one request across services<br/>spans with timings"] --> Wh["where is it slow?"]
+    L["logs · structured events<br/>with context"] --> Y["why did it fail?"]
+    W ~~~ Wh ~~~ Y
