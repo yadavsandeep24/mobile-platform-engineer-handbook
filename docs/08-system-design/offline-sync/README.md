@@ -508,6 +508,17 @@ class SyncStatusBar extends StatelessWidget {
 * `ValueListenableBuilder` rebuilds only the bar when the counts change, not the whole screen.
 * (`ValueListenable` comes from `package:flutter/foundation.dart`, exported by `material.dart`.)
 
+<!-- diagram: diagrams/10-sync-states.mmd -->
+```mermaid
+flowchart TB
+    S["synced"] -->|"local edit"| P["pending"]
+    P -->|"push succeeds"| S
+    P -->|"push fails"| R["retrying"]
+    R -->|"succeeds"| S
+    P -->|"conflict"| C["needs attention"]
+    C -->|"resolved"| P
+```
+
 ---
 
 ## 14. iOS Example
