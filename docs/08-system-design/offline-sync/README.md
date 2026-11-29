@@ -476,6 +476,7 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
 ## 13. Flutter Example
 
 ```dart
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 /// Shows sync state from the repository: pending count and last error.
@@ -506,7 +507,7 @@ class SyncStatusBar extends StatelessWidget {
 
 * Users trust offline apps when sync state is visible but quiet: nothing when synced, a calm note while pending, and a clear message when changes are waiting for the network.
 * `ValueListenableBuilder` rebuilds only the bar when the counts change, not the whole screen.
-* (`ValueListenable` comes from `package:flutter/foundation.dart`, exported by `material.dart`.)
+* `ValueListenable` comes from `package:flutter/foundation.dart`; a `ValueNotifier` in the sync engine implements it.
 
 <!-- diagram: diagrams/10-sync-states.mmd -->
 ```mermaid
