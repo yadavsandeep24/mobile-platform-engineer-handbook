@@ -1,0 +1,8 @@
+%% Scalability — Capacity Estimate
+%% Filename: 12-capacity-estimate.mmd
+%% Concept: A back-of-the-envelope estimate turns user numbers into requests per second and servers.
+flowchart TB
+    S1["2,000,000 students × 40% in minute one"] --> S2["13,333 app opens per second"]
+    S2 --> S3["× 3 requests per open<br/>= 40,000 requests/s"]
+    S3 --> S4["÷ 500 per instance<br/>= 80 instances at 100%"]
+    S4 --> S5["÷ 0.7 target utilization<br/>≈ 115 instances"]

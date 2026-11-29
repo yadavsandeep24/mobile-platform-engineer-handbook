@@ -1,0 +1,13 @@
+%% Scalability — Vertical versus Horizontal Scaling
+%% Filename: 02-vertical-horizontal.mmd
+%% Concept: Vertical scaling buys a bigger machine; horizontal scaling adds more machines behind a load balancer.
+flowchart TB
+    subgraph V["Vertical · scale up"]
+        v1["4 cores"] --> v2["64 cores"]
+        v2 --> v3["hard ceiling<br/>single point of failure"]
+    end
+    subgraph H["Horizontal · scale out"]
+        h1["1 server"] --> h2["N identical servers"]
+        h2 --> h3["needs stateless design<br/>and a load balancer"]
+    end
+    V ~~~ H

@@ -1,0 +1,9 @@
+%% Scalability — Little's Law
+%% Filename: 09-littles-law.mmd
+%% Concept: Requests in flight equal arrival rate times time in the system; it sizes threads, connections, and servers.
+flowchart TB
+    L["L = λ × W"] --> A["λ = 40,000 requests/s"]
+    L --> B["W = 0.2 s per request"]
+    A --> C["L = 8,000 requests in flight"]
+    B --> C
+    C --> D["size connection pools,<br/>threads, and instances for this"]

@@ -1,0 +1,8 @@
+%% Scalability — Results Day Spike
+%% Filename: 01-results-day.mmd
+%% Concept: A push notification sends millions of students to the app in the same minute, far above normal traffic.
+flowchart TB
+    N["10:00 · push: results are out"] --> S["2 million students<br/>40% open in the first minute"]
+    S --> R["≈ 40,000 requests per second"]
+    R --> X["normal evening: ≈ 1,200 per second"]
+    X ~~~ F["33× the usual load<br/>servers time out · app shows errors"]

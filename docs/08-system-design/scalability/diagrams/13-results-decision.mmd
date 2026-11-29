@@ -1,0 +1,14 @@
+%% Scalability — Results Day Decision
+%% Filename: 13-results-decision.mmd
+%% Concept: Comparing autoscaling compute for every request with precomputed results served from a CDN.
+flowchart TB
+    Start["results day<br/>40,000 requests/s peak"] --> A
+    Start --> B
+    subgraph A["Option A — scale the API"]
+        A1["≈ 115 instances<br/>compute per request"] --> A2["database becomes<br/>the bottleneck"]
+    end
+    subgraph B["Option B — precompute + CDN + jitter"]
+        B1["static result files<br/>at the edge"] --> B2["≈ 6 origin instances"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

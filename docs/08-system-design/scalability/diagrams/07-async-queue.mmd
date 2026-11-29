@@ -1,0 +1,10 @@
+%% Scalability — Asynchronous Work
+%% Filename: 07-async-queue.mmd
+%% Concept: Accepting work into a queue and processing it later absorbs spikes and keeps the request path fast.
+flowchart TB
+    App["app: submit assignment"] --> API["API · validate · enqueue"]
+    API -->|"202 Accepted · 50 ms"| App
+    API --> Q["queue"]
+    Q --> W1["worker"]
+    Q --> W2["worker"]
+    W2 ~~~ Note["workers drain at a steady rate<br/>spikes wait in the queue"]

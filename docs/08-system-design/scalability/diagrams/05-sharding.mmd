@@ -1,0 +1,10 @@
+%% Scalability — Sharding
+%% Filename: 05-sharding.mmd
+%% Concept: Partitioning data by a key spreads both storage and load across independent database shards.
+flowchart TB
+    K["merchantId"] --> H["shard = hash(merchantId) mod 4"]
+    H --> S0["shard 0"]
+    H --> S1["shard 1"]
+    H --> S2["shard 2"]
+    H --> S3["shard 3"]
+    S3 ~~~ Hot["one huge merchant →<br/>hot shard"]

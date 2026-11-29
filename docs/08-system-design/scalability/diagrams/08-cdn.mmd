@@ -1,0 +1,7 @@
+%% Scalability — CDN Offload
+%% Filename: 08-cdn.mmd
+%% Concept: A CDN serves cacheable responses from edge locations, so most requests never reach the origin.
+flowchart TB
+    U["40,000 requests/s"] --> E["CDN edge caches"]
+    E -->|"95% hits"| Done["served at the edge"]
+    E -->|"5% misses<br/>≈ 2,000 requests/s"| O["origin servers"]

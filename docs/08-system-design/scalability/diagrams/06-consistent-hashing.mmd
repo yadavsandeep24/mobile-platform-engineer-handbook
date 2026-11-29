@@ -1,0 +1,9 @@
+%% Scalability — Consistent Hashing
+%% Filename: 06-consistent-hashing.mmd
+%% Concept: Keys and nodes share a hash ring; adding a node moves only the keys between it and its neighbor.
+flowchart TB
+    R["hash ring 0 … 2³²"] --> N1["node A owns arc up to A"]
+    R --> N2["node B owns arc up to B"]
+    R --> N3["node C owns arc up to C"]
+    N3 --> Add["add node D between B and C"]
+    Add --> M["only keys from B to D move<br/>≈ 1/N of keys, not all"]

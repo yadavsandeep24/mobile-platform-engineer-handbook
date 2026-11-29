@@ -1,0 +1,11 @@
+%% Scalability — Thundering Herd and Jitter
+%% Filename: 11-thundering-herd.mmd
+%% Concept: Clients that all act at the same moment overload the server; random jitter spreads them out.
+flowchart TB
+    subgraph Herd["no jitter"]
+        h1["every device syncs<br/>at 00:00:00"] --> h2["one-second spike<br/>errors → retries → bigger spike"]
+    end
+    subgraph Jit["with jitter"]
+        j1["each device waits<br/>random 0–300 s"] --> j2["same total work<br/>spread evenly"]
+    end
+    Herd ~~~ Jit

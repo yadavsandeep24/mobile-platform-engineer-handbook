@@ -1,0 +1,10 @@
+%% Scalability — Read Replicas
+%% Filename: 04-read-replicas.mmd
+%% Concept: Writes go to a primary database; reads spread across replicas that copy it, with a small replication lag.
+flowchart TB
+    W["writes"] --> P["Primary"]
+    P -->|"replicate · lag ~ms to s"| R1["Replica 1"]
+    P --> R2["Replica 2"]
+    Rd["reads"] --> R1
+    Rd --> R2
+    R2 ~~~ L["read-your-own-write:<br/>route the author to the primary"]

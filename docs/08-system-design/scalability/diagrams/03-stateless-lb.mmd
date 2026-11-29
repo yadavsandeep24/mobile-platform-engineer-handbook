@@ -1,0 +1,11 @@
+%% Scalability — Stateless Services Behind a Load Balancer
+%% Filename: 03-stateless-lb.mmd
+%% Concept: When servers keep no session state, any server can handle any request, so capacity grows by adding servers.
+flowchart TB
+    C["Mobile clients"] --> LB["Load balancer"]
+    LB --> A1["API server 1"]
+    LB --> A2["API server 2"]
+    LB --> A3["API server N"]
+    A1 --> S["Shared state<br/>database · cache · token service"]
+    A2 --> S
+    A3 --> S

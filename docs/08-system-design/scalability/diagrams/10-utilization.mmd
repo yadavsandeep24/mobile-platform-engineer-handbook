@@ -1,0 +1,9 @@
+%% Scalability — Utilization and Latency
+%% Filename: 10-utilization.mmd
+%% Concept: As a server approaches full utilization, queueing makes latency grow without bound.
+flowchart TB
+    U["simple queue model:<br/>latency = service time ÷ (1 − utilization)"] --> A["50% busy → 2×"]
+    A --> B["80% busy → 5×"]
+    B --> C["90% busy → 10×"]
+    C --> D["99% busy → 100×"]
+    D --> R["run at ~60–70%<br/>leave headroom"]
