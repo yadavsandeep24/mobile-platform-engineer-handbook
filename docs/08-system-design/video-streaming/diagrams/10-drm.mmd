@@ -1,0 +1,9 @@
+%% Video Streaming — DRM License Flow
+%% Filename: 10-drm.mmd
+%% Concept: Encrypted segments are useless without a license that the player obtains after the server checks entitlement.
+flowchart TB
+    Pl["player loads encrypted segments"] --> L["requests license from DRM server"]
+    L --> A{"student enrolled<br/>and device allowed?"}
+    A -->|"yes"| K["license with keys<br/>stored in secure hardware"]
+    A -->|"no"| D["denied"]
+    K --> Play["decrypt and play"]

@@ -1,0 +1,9 @@
+%% Video Streaming — Quality of Experience Metrics
+%% Filename: 12-qoe.mmd
+%% Concept: Video QoE is measured by startup time, stalls, quality, and failures, segmented by network and device.
+flowchart TB
+    Q["QoE"] --> S["startup time"]
+    Q --> R["rebuffer ratio · stall time ÷ watch time"]
+    Q --> B["average bitrate · switches"]
+    Q --> F["playback failures"]
+    Q --> E["exits before start"]

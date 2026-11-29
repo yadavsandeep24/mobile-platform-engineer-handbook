@@ -1,0 +1,11 @@
+%% Video Streaming — Progressive versus Adaptive
+%% Filename: 02-progressive-vs-adaptive.mmd
+%% Concept: A single file plays at one quality; adaptive streaming switches between qualities segment by segment.
+flowchart TB
+    subgraph P["progressive MP4"]
+        p1["one 720p file"] --> p2["stalls on slow networks<br/>wastes data on small screens"]
+    end
+    subgraph A["adaptive HLS / DASH"]
+        a1["many renditions in<br/>short segments"] --> a2["player picks quality<br/>for each segment"]
+    end
+    P ~~~ A

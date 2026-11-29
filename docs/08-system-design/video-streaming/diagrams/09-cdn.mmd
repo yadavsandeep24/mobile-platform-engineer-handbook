@@ -1,0 +1,8 @@
+%% Video Streaming — CDN Delivery
+%% Filename: 09-cdn.mmd
+%% Concept: Segments are immutable files, so CDNs cache them at the edge with long lifetimes.
+flowchart TB
+    P["player requests seg_042.m4s"] --> E["nearest CDN edge"]
+    E -->|"hit · most requests"| P2["served in milliseconds"]
+    E -->|"miss"| S["origin shield"]
+    S --> O["origin storage"]

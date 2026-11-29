@@ -1,0 +1,10 @@
+%% Video Streaming — Playlists and Segments
+%% Filename: 05-playlists.mmd
+%% Concept: A master playlist lists renditions; each media playlist lists that rendition's segments.
+flowchart TB
+    M["master.m3u8"] --> R1["720p/index.m3u8"]
+    M --> R2["480p/index.m3u8"]
+    M --> R3["360p/index.m3u8"]
+    R2 --> S1["seg_001.m4s · 4 s"]
+    R2 --> S2["seg_002.m4s · 4 s"]
+    R2 --> S3["…"]

@@ -1,0 +1,9 @@
+%% Video Streaming — The Playback Buffer
+%% Filename: 07-buffer.mmd
+%% Concept: Playback drains the buffer in real time while downloads refill it; an empty buffer means a stall.
+flowchart TB
+    Dl["downloads add 4 s per segment"] --> Buf["buffer · seconds of video ready"]
+    Buf --> Play["playback drains 1 s per second"]
+    Buf --> Low{"buffer empty?"}
+    Low -->|"yes"| St["stall · spinner"]
+    Low -->|"no"| Ok["smooth playback"]

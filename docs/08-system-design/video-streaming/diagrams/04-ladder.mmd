@@ -1,0 +1,8 @@
+%% Video Streaming — Bitrate Ladder
+%% Filename: 04-ladder.mmd
+%% Concept: Each rendition trades resolution and bitrate against data use.
+flowchart TB
+    L1["1080p · 5,000 kbps · 2.25 GB/h"] --> L2["720p · 2,800 kbps · 1.26 GB/h"]
+    L2 --> L3["480p · 1,400 kbps · 630 MB/h"]
+    L3 --> L4["360p · 800 kbps · 360 MB/h"]
+    L4 --> L5["240p · 400 kbps · 180 MB/h"]

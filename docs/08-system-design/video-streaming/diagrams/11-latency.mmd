@@ -1,0 +1,6 @@
+%% Video Streaming — Live Latency Spectrum
+%% Filename: 11-latency.mmd
+%% Concept: Live streaming trades latency against scale and cost.
+flowchart TB
+    W["WebRTC · under 1 s<br/>interactive · costly at scale"] --> LL["low-latency HLS / DASH · ~2–5 s<br/>large audiences"]
+    LL --> H["standard HLS · ~10–30 s<br/>cheapest · most compatible"]

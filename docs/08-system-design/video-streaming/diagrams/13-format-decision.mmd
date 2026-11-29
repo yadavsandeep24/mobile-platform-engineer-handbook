@@ -1,0 +1,14 @@
+%% Video Streaming — Delivery Format Decision
+%% Filename: 13-format-decision.mmd
+%% Concept: Comparing a single progressive MP4 with adaptive streaming over a bitrate ladder.
+flowchart TB
+    Start["lessons for students on<br/>2G to Wi-Fi"] --> A
+    Start --> B
+    subgraph A["Option A — one 720p MP4"]
+        A1["simple encode"] --> A2["stalls on slow networks<br/>1.26 GB per hour for everyone"]
+    end
+    subgraph B["Option B — HLS/DASH ladder"]
+        B1["5 renditions · 4 s segments"] --> B2["plays everywhere<br/>quality follows bandwidth"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

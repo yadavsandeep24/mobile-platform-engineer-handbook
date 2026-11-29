@@ -1,0 +1,10 @@
+%% Video Streaming — Video Pipeline
+%% Filename: 03-pipeline.mmd
+%% Concept: Uploaded video is transcoded into a bitrate ladder, segmented, packaged, encrypted, and delivered by CDN.
+flowchart TB
+    U["teacher uploads lesson"] --> T["transcode → bitrate ladder"]
+    T --> S["segment · 4 s chunks"]
+    S --> P["package · HLS + DASH (CMAF)"]
+    P --> E["encrypt · DRM for paid courses"]
+    E --> C["origin storage → CDN"]
+    C --> Pl["player on device"]

@@ -1,0 +1,8 @@
+%% Video Streaming — The Problem
+%% Filename: 01-problem.mmd
+%% Concept: One video must play smoothly for students on fast Wi-Fi and on slow, changing mobile networks.
+flowchart TB
+    V["EduVerse lesson · 45 min"] --> W["student A · home Wi-Fi<br/>wants sharp 1080p"]
+    V --> M["student B · 3G on a bus<br/>bandwidth swings 0.5–3 Mbps"]
+    V --> O["student C · offline later<br/>wants a download"]
+    M --> G["goal: start fast, never stall,<br/>best quality the network allows"]

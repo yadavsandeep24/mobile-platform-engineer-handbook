@@ -1,0 +1,9 @@
+%% Video Streaming — Adaptive Bitrate Loop
+%% Filename: 06-abr-loop.mmd
+%% Concept: Before each segment, the player estimates bandwidth and checks its buffer to choose a rendition.
+flowchart TB
+    D["download segment"] --> M["measure throughput"]
+    M --> E["update estimate · EWMA"]
+    E --> B["check buffer level"]
+    B --> C["choose next rendition<br/>≤ 80% of estimate · step down if buffer low"]
+    C --> D
