@@ -1,0 +1,8 @@
+%% Video Learning — Resume vs Completion
+%% Filename: 07-resume-vs-complete.mmd
+%% Concept: Resume position moves with the student; completion only grows with unique coverage.
+flowchart TB
+    E["student exits at 20:00"] --> R["resume point<br/>last position 20:00"]
+    E --> C["coverage stays 85%"]
+    R --> X["next open: offer<br/>resume or fill gap"]
+    C --> X

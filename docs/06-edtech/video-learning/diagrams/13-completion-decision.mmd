@@ -1,0 +1,14 @@
+%% Video Learning — Completion Rule Decision
+%% Filename: 13-completion-decision.mmd
+%% Concept: Comparing reaching the end with unique coverage as the completion rule.
+flowchart TB
+    Start["compliance course<br/>must prove watching"] --> A
+    Start --> B
+    subgraph A["Option A — reached the end"]
+        A1["seek to 19:59"] --> A2["marked complete<br/>without watching"]
+    end
+    subgraph B["Option B — unique coverage ≥ 90%"]
+        B1["merge watched<br/>intervals"] --> B2["skips visible,<br/>gaps shown"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

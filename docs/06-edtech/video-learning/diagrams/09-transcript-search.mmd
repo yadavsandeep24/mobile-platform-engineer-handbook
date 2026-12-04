@@ -1,0 +1,8 @@
+%% Video Learning — Transcript and Search
+%% Filename: 09-transcript-search.mmd
+%% Concept: Timed captions become a searchable transcript that jumps to the moment a word was said.
+flowchart TB
+    V["lecture audio"] --> T["speech-to-text<br/>reviewed captions"]
+    T --> W["WebVTT cues<br/>start · end · text"]
+    W --> C["captions on screen"]
+    W --> S["search 'acceleration'<br/>→ jump to 06:42"]

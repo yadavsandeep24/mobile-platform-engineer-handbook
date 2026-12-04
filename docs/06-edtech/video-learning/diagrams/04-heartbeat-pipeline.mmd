@@ -1,0 +1,9 @@
+%% Video Learning — Heartbeat Pipeline
+%% Filename: 04-heartbeat-pipeline.mmd
+%% Concept: The player reports watched ranges in periodic heartbeats; the server merges them into per-student intervals.
+flowchart TB
+    P["player position ticks"] --> R["collect watched range<br/>start → end"]
+    R --> H["heartbeat every 30 s<br/>or on pause, seek, exit"]
+    H --> O["local outbox"]
+    O --> S["server merges<br/>into intervals"]
+    S --> C["coverage %<br/>and resume point"]

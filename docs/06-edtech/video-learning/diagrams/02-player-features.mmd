@@ -1,0 +1,13 @@
+%% Video Learning — Lesson Player Features
+%% Filename: 02-player-features.mmd
+%% Concept: A learning player wraps the video player with features that turn watching into studying.
+flowchart TB
+    P["lesson player"] --> C["chapters and<br/>transcript"]
+    P --> S["speed 0.75×–2×<br/>with pitch correction"]
+    P --> Q["in-video quizzes<br/>at cue points"]
+    C ~~~ N["timestamped notes<br/>and doubts"]
+    S ~~~ K["captions<br/>WebVTT"]
+    Q ~~~ O["downloads<br/>for offline"]
+    P --> N
+    P --> K
+    P --> O

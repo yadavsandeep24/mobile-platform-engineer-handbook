@@ -1,0 +1,8 @@
+%% Video Learning — Lecture Night Scenario
+%% Filename: 01-scenario.mmd
+%% Concept: A student watches a recorded lecture with skips, rewinds and speed changes; the product must judge learning, not just playback.
+flowchart TB
+    R["Ravi opens<br/>20-min Motion lecture"] --> W["watches at 1× and 2×<br/>rewinds once, skips 3 min"]
+    W --> Q["in-video quiz<br/>at 08:00"]
+    Q --> N["timestamped note<br/>and a doubt"]
+    N --> D["is the lesson<br/>complete?"]
