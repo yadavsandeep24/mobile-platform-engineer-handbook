@@ -1,0 +1,10 @@
+%% Idempotency — Making Writes Naturally Idempotent
+%% Filename: 10-conditional-update.mmd
+%% Concept: Conditional writes turn increments into safe state transitions.
+
+flowchart TB
+    U1["balance = balance + 500"] --> X["retry adds 500 again"]
+    X ~~~ U2["INSERT ledger entry<br/>unique posting_id"]
+    U2 --> Y["retry hits unique key<br/>no double credit"]
+    Y ~~~ U3["SET status = PAID<br/>WHERE status = PENDING"]
+    U3 --> Z["retry updates 0 rows<br/>harmless"]

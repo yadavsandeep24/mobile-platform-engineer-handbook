@@ -1,0 +1,9 @@
+%% Idempotency — Retention Window vs Retry Window
+%% Filename: 12-retention.mmd
+%% Concept: Clients must stop retrying before the server forgets the key.
+
+flowchart TB
+    S["key K1 stored at t = 0"] --> W["client retry window<br/>e.g. minutes to hours"]
+    W --> R["server retention<br/>e.g. 24 h · illustrative"]
+    R --> F["after retention: K1 forgotten<br/>a retry would execute again"]
+    F --> RULE["rule: retry window <<br/>retention window"]

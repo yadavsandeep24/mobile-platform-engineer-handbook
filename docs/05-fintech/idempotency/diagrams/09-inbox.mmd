@@ -1,0 +1,10 @@
+%% Idempotency — Consumer Inbox
+%% Filename: 09-inbox.mmd
+%% Concept: A consumer records processed message IDs in the same transaction as its effect.
+
+flowchart TB
+    M["message / webhook<br/>event id evt_77"] --> T["BEGIN"]
+    T --> I{"insert evt_77 into<br/>processed_events"}
+    I -->|"duplicate"| SKIP["rollback · ack · do nothing"]
+    I -->|"inserted"| E["apply effect"]
+    E --> C["COMMIT · ack"]

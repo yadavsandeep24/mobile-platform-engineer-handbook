@@ -1,0 +1,12 @@
+%% Idempotency — Handling a Request with a Key
+%% Filename: 04-request-handling.mmd
+%% Concept: The server checks the key, compares fingerprints and only then executes.
+
+flowchart TB
+    R["request + Idempotency-Key"] --> F["fingerprint = hash of<br/>method + path + body"]
+    F --> I{"insert key<br/>IN_PROGRESS"}
+    I -->|"inserted"| X["execute · store response<br/>mark COMPLETED"]
+    I -->|"exists"| M{"same fingerprint?"}
+    M -->|"no"| E422["422 · key reused<br/>with a different request"]
+    M -->|"yes · COMPLETED"| RP["replay stored response"]
+    M -->|"yes · IN_PROGRESS"| C409["409 · still processing<br/>retry later"]

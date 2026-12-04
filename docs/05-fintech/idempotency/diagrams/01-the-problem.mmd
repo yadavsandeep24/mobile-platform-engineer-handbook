@@ -1,0 +1,11 @@
+%% Idempotency — The Retry Problem
+%% Filename: 01-the-problem.mmd
+%% Concept: A retry after a lost response repeats the side effect unless the server recognizes it.
+
+flowchart TB
+    R1["POST /refunds ₹500<br/>attempt 1"] --> S["server refunds ₹500"]
+    S --> L["response lost"]
+    L --> R2["client retries<br/>attempt 2"]
+    R2 --> Q{"does the server know<br/>it's the same request?"}
+    Q -->|"no"| D["second ₹500 refund"]
+    Q -->|"yes · same key"| O["returns the first result"]

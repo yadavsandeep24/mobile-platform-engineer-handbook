@@ -1,0 +1,11 @@
+%% Idempotency — Choosing the Key's Scope
+%% Filename: 11-key-scope.mmd
+%% Concept: One key per user intent: retries share it, new intents get a new one.
+
+flowchart TB
+    T["user taps Pay ₹1,250"] --> K1["key K1 created<br/>and persisted"]
+    K1 --> R1["request · timeout"]
+    R1 --> R2["retry · same K1"]
+    R2 --> OK["one payment"]
+    OK --> T2["user buys another course"]
+    T2 --> K2["new key K2"]

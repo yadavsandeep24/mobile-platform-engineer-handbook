@@ -1,0 +1,10 @@
+%% Idempotency — Recovery Points Around External Calls
+%% Filename: 07-recovery-points.mmd
+%% Concept: When a step calls another system, the key records how far the work got.
+
+flowchart TB
+    S0["started"] --> S1["recovery point 1<br/>attempt row created<br/>bank ref = att_44"]
+    S1 --> EXT["call bank with ref att_44"]
+    EXT --> S2["recovery point 2<br/>bank result stored"]
+    S2 --> S3["completed<br/>response stored"]
+    EXT -.->|"crash or timeout"| RES["retry resumes at point 1:<br/>inquire att_44, never a new ref"]

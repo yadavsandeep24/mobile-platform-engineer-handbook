@@ -1,0 +1,14 @@
+%% Idempotency — Two Requests, One Key
+%% Filename: 05-concurrent.mmd
+%% Concept: A unique constraint lets exactly one of two concurrent requests win.
+
+sequenceDiagram
+    participant A as Request A
+    participant D as Database
+    participant B as Request B
+    A->>D: insert K1
+    B->>D: insert K1
+    D-->>A: ok, A executes
+    D-->>B: unique violation
+    B->>D: read K1
+    D-->>B: IN_PROGRESS, 409
