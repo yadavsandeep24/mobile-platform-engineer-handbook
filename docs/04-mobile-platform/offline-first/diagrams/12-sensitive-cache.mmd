@@ -1,0 +1,8 @@
+%% Offline-First — Caching sensitive data
+%% Filename: 12-sensitive-cache.mmd
+%% Concept: Financial data cached for offline viewing is encrypted, time-stamped, and wiped on logout.
+flowchart TB
+    T["transactions from server"] --> E["encrypted local DB<br/>key in Keystore / Keychain"]
+    E --> V["offline view with<br/>'as of 10:42' label"]
+    V --> L["logout or account switch"]
+    L --> W["wipe DB and key"]

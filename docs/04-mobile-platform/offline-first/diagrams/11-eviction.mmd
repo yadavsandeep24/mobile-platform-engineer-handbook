@@ -1,0 +1,9 @@
+%% Offline-First — Storage eviction policy
+%% Filename: 11-eviction.mmd
+%% Concept: Evict re-creatable data first, least recently used; never silently delete what the user chose to download.
+flowchart TB
+    S["space needed"] --> C["evict caches<br/>thumbnails · responses"]
+    C --> P["evict prefetched<br/>lessons · LRU"]
+    P --> Q{"enough?"}
+    Q -->|"yes"| OK["continue"]
+    Q -->|"no"| ASK["ask the user<br/>never auto-delete pinned"]

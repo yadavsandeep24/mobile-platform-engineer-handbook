@@ -1,0 +1,9 @@
+%% Offline-First — Choosing local storage
+%% Filename: 05-storage-options.mmd
+%% Concept: Key-value stores for small settings, databases for structured records, files for media.
+flowchart TB
+    D["data to keep"] --> Q1{"small settings?"}
+    Q1 -->|"yes"| KV["key-value<br/>DataStore · UserDefaults"]
+    Q1 -->|"no"| Q2{"structured records<br/>to query?"}
+    Q2 -->|"yes"| DB["database<br/>Room · SwiftData · Drift"]
+    Q2 -->|"no"| F["files<br/>lessons · images · models"]

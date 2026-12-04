@@ -1,0 +1,10 @@
+%% Offline-First — The read path
+%% Filename: 03-read-path.mmd
+%% Concept: Reads always come from local storage; a refresh runs in the background if data is stale.
+flowchart TB
+    R["screen opens"] --> L["read local DB · instant"]
+    L --> S{"stale?"}
+    S -->|"no"| D["done"]
+    S -->|"yes, online"| F["refresh in background"]
+    F --> W["write DB → UI updates"]
+    S -->|"yes, offline"| B["show 'last updated' note"]

@@ -1,0 +1,10 @@
+%% Offline-First — Offline session walkthrough
+%% Filename: 09-worked-example.mmd
+%% Concept: From opening the app with no signal to the assignment reaching the server hours later.
+flowchart TB
+    O["open app offline"] --> T["timetable from DB<br/>'updated 5 h ago'"]
+    T --> L["lesson plays from file"]
+    L --> A["assignment → DB + outbox<br/>'will send when online'"]
+    A --> N["validated network returns"]
+    N --> W["sync worker uploads<br/>idempotently"]
+    W --> C["server confirms · UI shows sent"]

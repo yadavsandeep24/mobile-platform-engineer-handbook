@@ -1,0 +1,14 @@
+%% Offline-First — Design decision: where downloaded lessons live
+%% Filename: 13-storage-decision.mmd
+%% Concept: Durable app storage with the app's own eviction beats the OS cache directory for user-requested downloads.
+flowchart TB
+    Start["store downloaded<br/>lessons"] --> A
+    Start --> B
+    subgraph A["Option A — cache directory"]
+        A1["OS manages space"] --> A2["purged when storage is low ·<br/>missing on the bus"]
+    end
+    subgraph B["Option B — app storage"]
+        B1["filesDir · Application Support<br/>+ own eviction rules"] --> B2["stays until the<br/>student removes it"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

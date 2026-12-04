@@ -1,0 +1,10 @@
+%% Offline-First — Offline-first app architecture
+%% Filename: 02-architecture.mmd
+%% Concept: The UI observes the local database; the network only refreshes it; writes go to the database and an outbox.
+flowchart TB
+    UI["UI"] -->|"observe"| DB["local database<br/>single source of truth"]
+    UI -->|"write"| DB
+    REPO["repository"] -->|"refresh"| DB
+    REPO <--> API["server API"]
+    DB --> OUT["outbox → sync worker"]
+    OUT --> API

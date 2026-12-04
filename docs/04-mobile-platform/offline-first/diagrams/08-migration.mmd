@@ -1,0 +1,8 @@
+%% Offline-First — Schema migrations with pending data
+%% Filename: 08-migration.mmd
+%% Concept: An app update migrates the local database in place, keeping unsynced rows and outbox entries.
+flowchart TB
+    U["app updated · DB v3 → v4"] --> M["run migration<br/>ALTER TABLE · copy data"]
+    M --> K["user's rows and<br/>pending outbox kept"]
+    K --> S["sync resumes with<br/>new schema"]
+    M -.->|"never"| X["drop and recreate<br/>loses unsynced work"]

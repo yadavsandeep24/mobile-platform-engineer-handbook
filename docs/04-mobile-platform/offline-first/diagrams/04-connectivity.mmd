@@ -1,0 +1,10 @@
+%% Offline-First — Connected is not online
+%% Filename: 04-connectivity.mmd
+%% Concept: A device can be connected to a network that doesn't reach the internet; apps look for validated, unmetered paths.
+flowchart TB
+    C["connected to Wi-Fi"] --> P{"captive portal<br/>or no internet?"}
+    P -->|"yes"| N["not validated<br/>treat as offline"]
+    P -->|"no"| V["validated"]
+    V --> M{"metered or<br/>Low Data Mode?"}
+    M -->|"yes"| SM["small requests only"]
+    M -->|"no"| BIG["large downloads OK"]

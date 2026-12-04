@@ -1,0 +1,13 @@
+%% Offline-First — Where files live
+%% Filename: 06-storage-locations.mmd
+%% Concept: The OS may purge cache directories; durable app data belongs in app-private files or Application Support.
+flowchart TB
+    subgraph AND["Android"]
+        AF["filesDir · durable"]
+        AC["cacheDir · may be cleared"]
+    end
+    subgraph IOS["iOS"]
+        IA["Application Support · durable"]
+        IC["Caches · purged on low storage"]
+    end
+    AND ~~~ IOS

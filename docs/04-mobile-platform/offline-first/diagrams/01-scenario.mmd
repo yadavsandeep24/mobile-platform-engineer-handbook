@@ -1,0 +1,10 @@
+%% Offline-First — The scenario
+%% Filename: 01-scenario.mmd
+%% Concept: A student in a village with no signal opens EduVerse, studies a downloaded lesson and submits an assignment.
+flowchart TB
+    S["Priya at her grandparents'<br/>village · no signal"] --> T["opens timetable"]
+    S --> L["plays downloaded lesson"]
+    S --> A["submits assignment"]
+    T --> Q["all must work now ·<br/>sync later"]
+    L --> Q
+    A --> Q

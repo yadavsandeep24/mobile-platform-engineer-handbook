@@ -1,0 +1,10 @@
+%% Offline-First — Download state machine
+%% Filename: 10-downloads.mmd
+%% Concept: Each downloadable lesson moves through explicit states that survive app restarts.
+flowchart TB
+    N["not downloaded"] -->|"tap Download"| Q["queued"]
+    Q -->|"Wi-Fi · space OK"| D["downloading · resumable"]
+    D -->|"verified"| R["ready offline"]
+    D -->|"error"| F["failed · retry"]
+    F --> Q
+    R -->|"expired or removed"| N

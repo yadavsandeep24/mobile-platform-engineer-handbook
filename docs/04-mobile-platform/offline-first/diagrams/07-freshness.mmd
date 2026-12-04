@@ -1,0 +1,11 @@
+%% Offline-First — Freshness policy
+%% Filename: 07-freshness.mmd
+%% Concept: Data younger than max-age is shown as is; older data is shown while refreshing, up to max-stale.
+flowchart TB
+    A["cached data age"] --> F{"≤ max-age?"}
+    F -->|"yes"| S["show it"]
+    F -->|"no"| O{"online?"}
+    O -->|"no"| SB["show with stale banner"]
+    O -->|"yes"| MS{"≤ max-stale?"}
+    MS -->|"yes"| SR["show + refresh"]
+    MS -->|"no"| BF["fetch before showing"]
