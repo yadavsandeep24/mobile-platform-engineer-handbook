@@ -1,0 +1,7 @@
+%% Flutter — Flutter's threads
+%% Filename: 03-threads.mmd
+%% Concept: Dart runs on the UI task runner (the platform main thread on mobile since Flutter 3.29), the engine rasterizes on the raster thread, and slow I/O runs on background threads.
+flowchart TB
+    P["platform thread<br/>Android main · iOS main<br/>plugins · input"] --> U["UI task runner · Dart<br/>build · layout · paint<br/>on the main thread since 3.29"]
+    U -->|"layer tree"| R["raster thread<br/>Impeller → GPU commands"]
+    U ~~~ IO["background threads<br/>image decode · file I/O"]

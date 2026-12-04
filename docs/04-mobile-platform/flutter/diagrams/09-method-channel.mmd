@@ -1,0 +1,12 @@
+%% Flutter — A platform channel call
+%% Filename: 09-method-channel.mmd
+%% Concept: Dart sends an encoded message through the engine to a native handler, which replies asynchronously.
+sequenceDiagram
+    participant D as Dart
+    participant E as engine
+    participant N as Kotlin handler
+    D->>E: invokeMethod batteryLevel
+    E->>N: binary message
+    N->>N: read BatteryManager
+    N-->>E: result.success 82
+    E-->>D: Future completes

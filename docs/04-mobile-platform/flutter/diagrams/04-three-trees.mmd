@@ -1,0 +1,6 @@
+%% Flutter — The three trees
+%% Filename: 04-three-trees.mmd
+%% Concept: Immutable widgets describe the UI, long-lived elements hold state and identity, and render objects do layout and painting.
+flowchart TB
+    W["Widget tree<br/>immutable config<br/>rebuilt often"] --> E["Element tree<br/>identity + State<br/>long-lived"]
+    E --> R["RenderObject tree<br/>size · position · paint<br/>updated in place"]

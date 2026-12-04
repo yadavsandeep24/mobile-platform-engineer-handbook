@@ -1,0 +1,9 @@
+%% Flutter — The frame pipeline
+%% Filename: 06-frame-pipeline.mmd
+%% Concept: On each vsync the UI thread builds, lays out and paints dirty parts; the raster thread turns the layer tree into GPU work.
+flowchart TB
+    V["vsync"] --> A["animate · tickers"]
+    A --> B["build dirty elements"]
+    B --> L["layout dirty<br/>render objects"]
+    L --> P["paint → layer tree"]
+    P --> R["raster thread<br/>Impeller draws on GPU"]

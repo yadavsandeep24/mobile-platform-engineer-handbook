@@ -1,0 +1,9 @@
+%% Flutter — Tap to pixels walkthrough
+%% Filename: 10-worked-example.mmd
+%% Concept: A tap on row 7 rebuilds one row, relays out nothing, repaints one tile and rasterizes the frame.
+flowchart TB
+    T["tap on row 7"] --> V["ValueNotifier for<br/>student 7 changes"]
+    V --> B["one ValueListenableBuilder<br/>rebuilds its ListTile"]
+    B --> L["same size · no relayout"]
+    L --> P["repaint one tile layer"]
+    P --> R["raster thread draws frame<br/>well under budget"]

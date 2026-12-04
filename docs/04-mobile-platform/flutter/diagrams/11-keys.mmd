@@ -1,0 +1,8 @@
+%% Flutter — Why lists need keys
+%% Filename: 11-keys.mmd
+%% Concept: Without keys, state stays at a position; with keys, state follows the item when the list changes.
+flowchart TB
+    B["before: Asha · Bilal ✓ · Chen"] --> NK["remove Asha<br/>no keys"]
+    B --> K["remove Asha<br/>ValueKey per student"]
+    NK --> NR["Bilal · Chen ✓<br/>tick moved to Chen"]
+    K --> KR["Bilal ✓ · Chen<br/>tick stays with Bilal"]

@@ -1,0 +1,14 @@
+%% Flutter — Design decision: PayFlow SDK in Flutter
+%% Filename: 13-sdk-decision.mmd
+%% Concept: Wrapping the native SDKs with a typed bridge beats rewriting payments in Dart.
+flowchart TB
+    Start["merchants want PayFlow<br/>in Flutter apps"] --> A
+    Start --> B
+    subgraph A["Option A — rewrite in Dart"]
+        A1["new card form · 3DS ·<br/>UPI intents in Dart"] --> A2["third codebase<br/>to certify and secure"]
+    end
+    subgraph B["Option B — wrap native SDKs"]
+        B1["Pigeon API over<br/>Android + iOS SDKs"] --> B2["one payment core ·<br/>thin Dart layer"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

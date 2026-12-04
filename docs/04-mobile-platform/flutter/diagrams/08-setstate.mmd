@@ -1,0 +1,8 @@
+%% Flutter — What setState does
+%% Filename: 08-setstate.mmd
+%% Concept: setState marks one element dirty; the next frame rebuilds only that element's subtree.
+flowchart TB
+    T["onTap → setState"] --> D["element marked dirty<br/>frame scheduled"]
+    D --> B["next vsync: build()<br/>of that element only"]
+    B --> C["children compared<br/>with canUpdate"]
+    C --> RO["changed render objects<br/>markNeedsLayout / Paint"]

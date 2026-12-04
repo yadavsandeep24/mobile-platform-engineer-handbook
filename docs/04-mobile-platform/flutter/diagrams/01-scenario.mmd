@@ -1,0 +1,7 @@
+%% Flutter — The scenario
+%% Filename: 01-scenario.mmd
+%% Concept: One tap on an attendance row rebuilds a 60-row screen and stutters on a budget phone.
+flowchart TB
+    T["teacher taps 'present'<br/>for student 7"] --> S["setState on the<br/>whole screen"]
+    S --> R["60 rows rebuilt<br/>and relaid out"]
+    R --> J["frame misses 16.7 ms<br/>list stutters"]

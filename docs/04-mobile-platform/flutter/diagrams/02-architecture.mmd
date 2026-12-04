@@ -1,0 +1,8 @@
+%% Flutter — Flutter's architecture
+%% Filename: 02-architecture.mmd
+%% Concept: The Dart framework sits on a C++ engine, which a platform-specific embedder hosts inside an Android Activity or iOS view controller.
+flowchart TB
+    APP["your app · Dart widgets"] --> FW["framework · Dart<br/>widgets · rendering · gestures"]
+    FW --> EN["engine · C++<br/>Dart runtime · Impeller · text"]
+    EN --> EM["embedder<br/>Android Activity · iOS view controller"]
+    EM --> OS["OS · GPU · input · channels"]

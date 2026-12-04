@@ -1,0 +1,7 @@
+%% Flutter — Reusing elements
+%% Filename: 05-can-update.mmd
+%% Concept: An element is reused for a new widget only if runtime type and key match; otherwise it is replaced.
+flowchart TB
+    N["new widget at this slot"] --> Q{"same runtimeType<br/>and same key?"}
+    Q -->|"yes"| U["update element<br/>keep State · patch RenderObject"]
+    Q -->|"no"| X["unmount old element<br/>create new one · State lost"]

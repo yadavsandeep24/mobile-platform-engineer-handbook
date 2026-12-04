@@ -1,0 +1,11 @@
+%% Flutter — Choosing a native interop mechanism
+%% Filename: 12-interop-options.mmd
+%% Concept: MethodChannel for simple async calls, Pigeon for typed APIs, FFI for synchronous C calls, platform views for native UI.
+flowchart TB
+    N["need native code"] --> Q1{"native UI?"}
+    Q1 -->|"yes"| PV["platform view"]
+    Q1 -->|"no"| Q2{"C library ·<br/>sync and fast?"}
+    Q2 -->|"yes"| FFI["dart:ffi"]
+    Q2 -->|"no"| Q3{"API larger than<br/>a few calls?"}
+    Q3 -->|"yes"| PG["Pigeon · typed codegen"]
+    Q3 -->|"no"| MC["MethodChannel"]

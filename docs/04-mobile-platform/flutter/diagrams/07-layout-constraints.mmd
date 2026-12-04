@@ -1,0 +1,7 @@
+%% Flutter — Constraints go down, sizes go up
+%% Filename: 07-layout-constraints.mmd
+%% Concept: A parent passes constraints to each child, the child picks a size within them, and the parent positions it.
+flowchart TB
+    PA["parent · Column<br/>max width 360"] -->|"constraints<br/>w ≤ 360"| CH["child · ListTile"]
+    CH -->|"size<br/>360 × 56"| PA
+    PA --> POS["parent sets child's<br/>offset · y = 112"]
