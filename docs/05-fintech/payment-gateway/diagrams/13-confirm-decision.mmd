@@ -1,0 +1,15 @@
+%% Payment Gateway — Design Decision: Who Confirms the Payment
+%% Filename: 13-confirm-decision.mmd
+%% Concept: Compare confirming payments from the app versus only from the merchant server.
+
+flowchart TB
+    Start["EduVerse checkout<br/>cards + UPI + net banking"] --> A
+    Start --> B
+    subgraph A["Option A — app calls gateway<br/>with merchant secret key"]
+        A1["fast to build"] --> A2["secret key extractable<br/>from the app binary"]
+    end
+    subgraph B["Option B — server creates,<br/>SDK confirms with client token"]
+        B1["amount fixed on server"] --> B2["app holds only a<br/>publishable key + token"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

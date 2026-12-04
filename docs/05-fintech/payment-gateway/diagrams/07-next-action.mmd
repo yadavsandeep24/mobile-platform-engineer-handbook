@@ -1,0 +1,15 @@
+%% Payment Gateway — Next Actions
+%% Filename: 07-next-action.mmd
+%% Concept: Many payments need the customer to do something before the gateway knows the result.
+
+flowchart TB
+    C["confirm attempt"] --> Q{"result"}
+    Q -->|"approved"| OK["done · wait for webhook"]
+    Q -->|"declined"| F["show reason ·<br/>offer another method"]
+    Q -->|"action required"| AR{"which action?"}
+    AR --> R["redirect<br/>3-D Secure · net banking"]
+    AR --> U["UPI intent<br/>open UPI app"]
+    AR --> W["UPI collect<br/>approve in UPI app"]
+    R --> S["customer returns →<br/>app polls status"]
+    U --> S
+    W --> S

@@ -1,0 +1,14 @@
+%% Payment Gateway — Attempt State Machine
+%% Filename: 08-attempt-states.mmd
+%% Concept: An attempt moves forward only, and unknown is a real state.
+
+flowchart TB
+    Cr["created"] --> AA["action required<br/>3DS · UPI · redirect"]
+    Cr --> Pr["processing"]
+    AA --> Pr
+    AA --> Ex["expired"]
+    Pr --> Su["succeeded"]
+    Pr --> De["declined"]
+    Pr --> Un["unknown · timeout"]
+    Un --> Su
+    Un --> De

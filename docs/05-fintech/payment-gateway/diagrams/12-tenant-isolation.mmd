@@ -1,0 +1,12 @@
+%% Payment Gateway — Merchant Isolation
+%% Filename: 12-tenant-isolation.mmd
+%% Concept: One merchant's spike must not slow down every other merchant.
+
+flowchart TB
+    R["incoming requests"] --> K["identify merchant<br/>from API key"]
+    K --> L{"within merchant's<br/>rate limit?"}
+    L -->|"no"| X["429 Too Many Requests<br/>Retry-After"]
+    L -->|"yes"| P["shared pool"]
+    L -->|"flash-sale merchant"| H["dedicated pool<br/>bulkhead"]
+    P --> ORC["orchestrator"]
+    H --> ORC

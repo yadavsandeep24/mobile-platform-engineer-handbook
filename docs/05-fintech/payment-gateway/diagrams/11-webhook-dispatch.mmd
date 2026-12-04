@@ -1,0 +1,12 @@
+%% Payment Gateway — Webhook Dispatch
+%% Filename: 11-webhook-dispatch.mmd
+%% Concept: Webhooks are queued, signed and retried with backoff until the merchant acknowledges.
+
+flowchart TB
+    E["state change<br/>payment.captured"] --> OB["outbox row written<br/>in the same transaction"]
+    OB --> Q["delivery queue"]
+    Q --> D["POST to merchant URL<br/>signed · event id"]
+    D -->|"2xx"| OK["delivered"]
+    D -->|"error / timeout"| RB["retry later with backoff<br/>1 min, 5 min, 30 min…"]
+    RB --> D
+    RB -->|"gives up"| DLQ["dead letter + dashboard<br/>merchant polls status API"]

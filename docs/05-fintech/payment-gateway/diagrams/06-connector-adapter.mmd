@@ -1,0 +1,12 @@
+%% Payment Gateway — Connector Adapter
+%% Filename: 06-connector-adapter.mmd
+%% Concept: Each connector translates one bank's protocol into the gateway's normalized result.
+
+flowchart TB
+    ORC["orchestrator<br/>authorize(attempt)"] --> IF["Connector interface"]
+    IF --> A["Acquirer A adapter<br/>ISO 8583 over a host link"]
+    IF --> B["Acquirer B adapter<br/>REST + JSON"]
+    IF --> U["UPI adapter<br/>bank / PSP API"]
+    A --> N["normalized result<br/>Approved · Declined · Pending · Unknown"]
+    B --> N
+    U --> N
