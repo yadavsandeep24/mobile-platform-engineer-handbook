@@ -1,0 +1,8 @@
+%% Retry — Retry Amplification
+%% Filename: 01-amplification.mmd
+%% Concept: Retries at several layers multiply into a storm of requests.
+
+flowchart TB
+    APP["app: 3 attempts"] --> MB["merchant backend: 3 attempts each"]
+    MB --> GW["gateway: 3 attempts each"]
+    GW --> BANK["struggling bank receives<br/>3 × 3 × 3 = 27 requests<br/>for one user tap"]

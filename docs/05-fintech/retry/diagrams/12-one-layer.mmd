@@ -1,0 +1,8 @@
+%% Retry — Retry at One Layer
+%% Filename: 12-one-layer.mmd
+%% Concept: Choose one layer to own retries; the others fail fast.
+
+flowchart TB
+    APP["app: retries status checks<br/>creates nothing new"] --> MB["merchant backend:<br/>no automatic retry of payments"]
+    MB --> GW["gateway: owns bank retries<br/>budget + breaker + inquiry"]
+    GW --> BANK["bank sees at most<br/>a bounded number of attempts"]

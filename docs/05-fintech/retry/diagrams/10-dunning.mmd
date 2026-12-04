@@ -1,0 +1,11 @@
+%% Retry — Subscription Dunning Schedule
+%% Filename: 10-dunning.mmd
+%% Concept: Failed renewals are retried on a schedule tied to the decline reason, with the customer informed.
+
+flowchart TB
+    F["renewal declined day 0<br/>soft decline"] --> N0["notify: update payment method"]
+    N0 --> R1["retry day 1"]
+    R1 --> R2["retry day 3"]
+    R2 --> R3["retry day 7"]
+    R3 --> END["grace period ends<br/>pause subscription"]
+    F -.->|"hard decline"| ASK["no retries · ask for<br/>a new method now"]

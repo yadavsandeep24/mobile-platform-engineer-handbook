@@ -1,0 +1,10 @@
+%% Retry — Retry Budget
+%% Filename: 06-retry-budget.mmd
+%% Concept: A token bucket caps retries to a fraction of normal traffic.
+
+flowchart TB
+    R["each successful request<br/>adds 0.1 token"] --> BK["bucket · max 10 tokens"]
+    F["request failed"] --> Q{"token available?"}
+    BK --> Q
+    Q -->|"yes · spend 1"| RT["retry"]
+    Q -->|"no"| FF["fail fast<br/>don't add load"]

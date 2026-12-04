@@ -1,0 +1,10 @@
+%% Retry — Where the Failure Happened
+%% Filename: 03-where-it-failed.mmd
+%% Concept: A failure before sending is harmless; a failure after sending is ambiguous.
+
+flowchart TB
+    A["DNS / connect"] --> B["send request bytes"]
+    B --> C["server processing"]
+    C --> D["response bytes"]
+    A -.-> A1["fails here: not sent<br/>retry is safe"]
+    C -.-> C1["fails here or later:<br/>may have taken effect"]

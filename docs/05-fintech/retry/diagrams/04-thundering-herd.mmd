@@ -1,0 +1,9 @@
+%% Retry — Thundering Herd
+%% Filename: 04-thundering-herd.mmd
+%% Concept: Without jitter, clients that failed together retry together.
+
+flowchart TB
+    O["bank recovers at t = 0"] --> N["no jitter: 10,000 clients<br/>retry at exactly 1 s, 2 s, 4 s"]
+    N --> SP["synchronized spikes<br/>bank fails again"]
+    O --> J["full jitter: retries spread<br/>uniformly over each window"]
+    J --> SM["smooth load<br/>bank stays up"]

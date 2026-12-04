@@ -1,0 +1,15 @@
+%% Retry — Design Decision: Retrying Failed Renewals
+%% Filename: 13-dunning-decision.mmd
+%% Concept: Compare hourly blind retries with reason-aware scheduled retries.
+
+flowchart TB
+    Start["EduVerse monthly renewals<br/>8% fail first time"] --> A
+    Start --> B
+    subgraph A["Option A — retry every hour<br/>until it succeeds"]
+        A1["recovers some quickly"] --> A2["hammers issuers · network<br/>rules · angry customers"]
+    end
+    subgraph B["Option B — few retries by<br/>decline reason + notify"]
+        B1["soft: spaced retries<br/>hard: ask for new method"] --> B2["higher recovery,<br/>fewer wasted attempts"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]
