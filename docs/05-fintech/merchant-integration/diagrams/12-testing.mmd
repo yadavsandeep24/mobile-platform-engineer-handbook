@@ -1,0 +1,9 @@
+%% Merchant Integration — Testing a Payment Integration
+%% Filename: 12-testing.mmd
+%% Concept: Most testing happens in the sandbox, with every outcome simulated.
+
+flowchart TB
+    U["unit tests<br/>signature, state transitions"] --> C["contract tests<br/>API and webhook shapes"]
+    C --> SB["sandbox end-to-end<br/>test cards, UPI outcomes"]
+    SB --> CH["failure drills<br/>duplicate, late, missing webhooks"]
+    CH --> LV["small live payment<br/>before launch"]

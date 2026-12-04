@@ -1,0 +1,11 @@
+%% Merchant Integration — Merchant Payment Architecture
+%% Filename: 01-merchant-architecture.mmd
+%% Concept: A merchant's payment integration is a small system of its own.
+
+flowchart TB
+    APP["EduVerse app<br/>PayFlow SDK"] --> OS["order service<br/>prices · coupons · orders"]
+    OS --> PS["payment module<br/>calls PayFlow · secret key"]
+    PS --> PF["PayFlow"]
+    PF --> WH["webhook receiver"]
+    WH --> FU["fulfilment<br/>unlock course · receipts"]
+    PF --> REC["reconciliation job<br/>settlement reports"]

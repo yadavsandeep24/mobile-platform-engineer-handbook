@@ -1,0 +1,10 @@
+%% Merchant Integration — Idempotent Fulfilment
+%% Filename: 09-fulfilment.mmd
+%% Concept: Fulfilment runs once per order, however many triggers arrive.
+
+flowchart TB
+    T1["webhook"] --> F{"UPDATE orders SET status = FULFILLED<br/>WHERE id = 7781 AND status = PAID"}
+    T2["status sync job"] --> F
+    T3["support retry"] --> F
+    F -->|"1 row"| DO["grant access · send receipt"]
+    F -->|"0 rows"| SKIP["already done · skip"]

@@ -1,0 +1,9 @@
+%% Merchant Integration — Events Are Notifications
+%% Filename: 07-refetch.mmd
+%% Concept: Re-fetching the object makes out-of-order events harmless.
+
+flowchart TB
+    E1["event 2: refund.processed<br/>arrives first"] --> F["fetch order from PayFlow API"]
+    E2["event 1: order.paid<br/>arrives late"] --> F
+    F --> S["current truth:<br/>paid, partially refunded"]
+    S --> APPLY["apply forward-only<br/>transitions locally"]

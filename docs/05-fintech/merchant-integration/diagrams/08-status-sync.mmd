@@ -1,0 +1,11 @@
+%% Merchant Integration — Status Sync for Stuck Orders
+%% Filename: 08-status-sync.mmd
+%% Concept: A periodic job catches orders whose webhooks never arrived.
+
+flowchart TB
+    J["every few minutes"] --> Q["find orders awaiting payment<br/>older than 10 minutes"]
+    Q --> API["GET order from PayFlow"]
+    API --> P{"PayFlow status"}
+    P -->|"paid"| FU["mark paid · fulfil"]
+    P -->|"pending"| W["check again later"]
+    P -->|"expired / failed"| EX["mark expired"]

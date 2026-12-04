@@ -1,0 +1,12 @@
+%% Merchant Integration — Verifying a Webhook
+%% Filename: 06-webhook-verify.mmd
+%% Concept: Signature, freshness and deduplication come before any business logic.
+
+flowchart TB
+    R["POST /webhooks/payflow<br/>raw body + headers"] --> SIG{"HMAC over<br/>timestamp.body matches?"}
+    SIG -->|"no"| X["401 · log · alert if frequent"]
+    SIG -->|"yes"| TS{"timestamp within<br/>5 minutes?"}
+    TS -->|"no"| X2["reject · possible replay"]
+    TS -->|"yes"| DD{"event id seen?"}
+    DD -->|"yes"| OK["200 · nothing to do"]
+    DD -->|"no"| Q["store event · enqueue · 200"]

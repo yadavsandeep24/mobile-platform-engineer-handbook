@@ -1,0 +1,10 @@
+%% Merchant Integration — Refunds from a Support Tool
+%% Filename: 10-refund-tool.mmd
+%% Concept: Refunds are server-side, permissioned and idempotent.
+
+flowchart TB
+    AG["support agent<br/>clicks Refund ₹500"] --> PERM{"has refund<br/>permission and limit?"}
+    PERM -->|"no"| ESC["needs approval"]
+    PERM -->|"yes"| KEY["create refund record<br/>+ idempotency key"]
+    KEY --> PF["POST /refunds to PayFlow"]
+    PF --> WH["refund.processed webhook<br/>revoke access if full refund"]

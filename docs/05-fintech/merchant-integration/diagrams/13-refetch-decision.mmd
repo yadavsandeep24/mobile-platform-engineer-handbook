@@ -1,0 +1,15 @@
+%% Merchant Integration — Design Decision: Trust the Payload or Re-fetch
+%% Filename: 13-refetch-decision.mmd
+%% Concept: Compare applying webhook payloads directly with treating them as prompts to fetch current state.
+
+flowchart TB
+    Start["PayFlow webhook arrives<br/>for order 7781"] --> A
+    Start --> B
+    subgraph A["Option A — apply the<br/>payload's state directly"]
+        A1["one less API call"] --> A2["out-of-order events<br/>move state backwards"]
+    end
+    subgraph B["Option B — verify, then<br/>fetch the order from the API"]
+        B1["always current truth"] --> B2["order independent ·<br/>extra call per event"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]
