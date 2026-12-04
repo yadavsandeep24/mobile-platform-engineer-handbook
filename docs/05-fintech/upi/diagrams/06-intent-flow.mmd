@@ -1,0 +1,10 @@
+%% UPI — The Intent Flow
+%% Filename: 06-intent-flow.mmd
+%% Concept: The merchant app hands a payment request to the customer's UPI app and then asks its own server.
+
+flowchart TB
+    A["EduVerse app"] -->|"order id"| B["EduVerse backend<br/>creates order at PayFlow"]
+    B --> C["upi://pay?pa=…&am=1250.00&tr=…"]
+    C --> D["Android opens chosen UPI app<br/>customer enters PIN"]
+    D --> E["UPI app returns<br/>result string = hint only"]
+    E --> F["EduVerse app polls its backend<br/>backend trusts PayFlow callback"]

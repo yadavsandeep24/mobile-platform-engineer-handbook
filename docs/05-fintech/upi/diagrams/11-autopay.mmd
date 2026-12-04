@@ -1,0 +1,9 @@
+%% UPI — UPI AutoPay Mandate
+%% Filename: 11-autopay.mmd
+%% Concept: A mandate authorizes future debits once; each debit is announced before it runs.
+
+flowchart TB
+    C["customer approves mandate<br/>with UPI PIN · amount cap,<br/>frequency, validity"] --> M["mandate registered<br/>with remitter bank"]
+    M --> N["before each debit:<br/>pre-debit notification"]
+    N --> D["merchant executes debit<br/>within the mandate"]
+    D --> R["customer can pause or<br/>revoke from their UPI app"]

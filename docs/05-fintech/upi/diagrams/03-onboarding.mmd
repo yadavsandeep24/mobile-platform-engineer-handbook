@@ -1,0 +1,10 @@
+%% UPI — Onboarding and Device Binding
+%% Filename: 03-onboarding.mmd
+%% Concept: A UPI app ties the customer's account to one phone and SIM before any payment.
+
+flowchart TB
+    I["install UPI app"] --> SMS["app sends an SMS from the<br/>registered mobile number"]
+    SMS --> BIND["PSP confirms number ↔ device<br/>device binding"]
+    BIND --> DISC["discover accounts linked<br/>to that mobile number"]
+    DISC --> PIN["set UPI PIN with debit card<br/>details or other bank-supported method"]
+    PIN --> READY["ready to pay"]

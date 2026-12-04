@@ -1,0 +1,9 @@
+%% UPI — Static and Dynamic QR
+%% Filename: 08-qr.mmd
+%% Concept: A QR code is the same UPI URI, either fixed or generated per order.
+
+flowchart TB
+    Q["UPI QR code<br/>encodes a upi://pay URI"] --> ST["static QR<br/>payee only · customer types amount"]
+    Q --> DY["dynamic QR<br/>amount + order ref per transaction"]
+    ST --> R1["reconcile by amount + time:<br/>error-prone"]
+    DY --> R2["reconcile by tr reference:<br/>exact"]

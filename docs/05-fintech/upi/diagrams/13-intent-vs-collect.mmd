@@ -1,0 +1,15 @@
+%% UPI — Design Decision: Intent or Collect
+%% Filename: 13-intent-vs-collect.mmd
+%% Concept: Compare launching the UPI app with sending a collect request for mobile checkout.
+
+flowchart TB
+    Start["EduVerse Android checkout<br/>UPI is 70% of payments"] --> A
+    Start --> B
+    subgraph A["Option A — collect request<br/>to typed UPI ID"]
+        A1["works without app switch"] --> A2["typing errors · ignored<br/>notifications · phishing pattern"]
+    end
+    subgraph B["Option B — intent / QR<br/>with server-side status"]
+        B1["one tap into UPI app"] --> B2["amount pre-filled ·<br/>higher completion"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B · collect as fallback"]

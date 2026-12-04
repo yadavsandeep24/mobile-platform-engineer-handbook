@@ -1,0 +1,11 @@
+%% UPI — Resolving a Pending UPI Payment
+%% Filename: 10-resolution.mmd
+%% Concept: Status checks, callbacks and reconciliation decide the final state, never a second debit.
+
+flowchart TB
+    T["no final response<br/>from NPCI"] --> CS["PSP check-status<br/>with backoff"]
+    T --> CB["late callback"]
+    CS --> F["final: success / failed"]
+    CB --> F
+    CS -->|"still unresolved"| REC["settlement file +<br/>reconciliation"]
+    REC --> F2["confirmed credit or<br/>reversal to payer"]

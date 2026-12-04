@@ -1,0 +1,10 @@
+%% UPI — A Push Payment
+%% Filename: 05-pay-flow.mmd
+%% Concept: The payer authorizes a debit; NPCI then asks the payee's bank to credit.
+
+flowchart TB
+    S1["1 · payer confirms amount<br/>and enters UPI PIN"] --> S2["2 · payer PSP → NPCI<br/>pay request"]
+    S2 --> S3["3 · NPCI → remitter bank<br/>verify PIN · debit"]
+    S3 --> S4["4 · NPCI → beneficiary bank<br/>credit"]
+    S4 --> S5["5 · NPCI → both PSPs<br/>final status · RRN"]
+    S5 --> S6["6 · payee PSP → merchant<br/>callback / webhook"]

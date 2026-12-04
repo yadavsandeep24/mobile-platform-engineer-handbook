@@ -1,0 +1,9 @@
+%% UPI — Where the UPI PIN Goes
+%% Filename: 04-pin-common-library.mmd
+%% Concept: The PIN is captured by NPCI's common library and only the remitter bank can verify it.
+
+flowchart TB
+    APP["UPI app UI"] --> CL["NPCI common library<br/>secure PIN screen"]
+    CL --> ENC["PIN encrypted for the<br/>remitter bank"]
+    ENC --> SW["passes through PSP<br/>and NPCI unreadable"]
+    SW --> RB["remitter bank decrypts<br/>and verifies"]

@@ -1,0 +1,10 @@
+%% UPI — UPI Parties
+%% Filename: 01-upi-parties.mmd
+%% Concept: A UPI payment passes through PSPs and banks on both sides, joined by NPCI's switch.
+
+flowchart TB
+    PA["payer's UPI app<br/>payer PSP"] --> SW["NPCI UPI switch"]
+    SW --> RB["remitter bank<br/>payer's account · debit"]
+    SW --> BB["beneficiary bank<br/>payee's account · credit"]
+    SW --> PP["payee PSP<br/>merchant's gateway / bank"]
+    PP --> M["merchant · EduVerse"]
