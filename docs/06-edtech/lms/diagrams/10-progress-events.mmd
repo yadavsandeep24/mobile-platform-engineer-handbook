@@ -1,0 +1,9 @@
+%% Learning Management System — Progress Event Pipeline
+%% Filename: 10-progress-events.mmd
+%% Concept: Clients send idempotent progress events; the server folds them into per-student item state that every device reads.
+flowchart TB
+    C["app records event<br/>eventId · itemId · kind"] --> O["local outbox"]
+    O --> API["progress API<br/>dedupe by eventId"]
+    API --> F["fold into item state<br/>monotonic: never un-complete"]
+    F --> DB["progress store"]
+    DB --> X["all devices read<br/>the same rollup"]

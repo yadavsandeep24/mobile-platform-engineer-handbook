@@ -1,0 +1,9 @@
+%% Learning Management System — Versioned Publishing
+%% Filename: 06-versioned-publish.mmd
+%% Concept: Teachers edit a draft; publishing freezes an immutable version that enrolled students read.
+flowchart TB
+    D["draft · editable"] -->|"publish"| V1["version 1 · immutable"]
+    D -->|"publish again"| V2["version 2 · immutable"]
+    V1 --> S1["cohort A pinned to v1"]
+    V2 --> S2["new cohort B on v2"]
+    S1 -.->|"opt-in migrate<br/>progress mapped by item ID"| V2

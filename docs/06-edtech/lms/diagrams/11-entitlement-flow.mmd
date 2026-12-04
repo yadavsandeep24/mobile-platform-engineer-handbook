@@ -1,0 +1,9 @@
+%% Learning Management System — Paid Course Entitlement
+%% Filename: 11-entitlement-flow.mmd
+%% Concept: A paid course grants access only after the payment system confirms, through an idempotent entitlement grant.
+flowchart TB
+    B["student taps Buy"] --> PI["PayFlow payment intent<br/>key: enrol-ravi-c42"]
+    PI --> W["payment succeeded webhook"]
+    W --> G["grant entitlement<br/>upsert by orderId"]
+    G --> E["enrollment → active"]
+    W -.->|"duplicate webhook"| G

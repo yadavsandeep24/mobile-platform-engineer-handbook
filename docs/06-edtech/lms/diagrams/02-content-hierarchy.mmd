@@ -1,0 +1,12 @@
+%% Learning Management System — Content Hierarchy
+%% Filename: 02-content-hierarchy.mmd
+%% Concept: An LMS organises content as a tree from tenant down to individual content items.
+flowchart TB
+    O["tenant · school or institute"] --> C["course · Class 10 Physics"]
+    C --> M1["module · Motion"]
+    C --> M2["module · Electricity"]
+    M1 --> L1["lesson · Speed and velocity"]
+    M1 --> L2["lesson · Acceleration"]
+    L1 --> V["video item"]
+    L1 --> R["reading item"]
+    L1 --> Q["quiz item"]

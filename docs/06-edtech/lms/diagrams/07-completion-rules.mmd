@@ -1,0 +1,13 @@
+%% Learning Management System — Completion Rules
+%% Filename: 07-completion-rules.mmd
+%% Concept: Each content type has its own rule for when it counts as complete; the course rolls these up.
+flowchart TB
+    E["learning event"] --> T{"item type"}
+    T -->|"video"| V["watched ≥ 90%<br/>of unique seconds"]
+    T -->|"reading"| R["opened and<br/>scrolled to end"]
+    T -->|"quiz"| Q["best score ≥ pass mark"]
+    T -->|"assignment"| A["submitted<br/>or graded"]
+    V --> D["item complete"]
+    R --> D
+    Q --> D
+    A --> D

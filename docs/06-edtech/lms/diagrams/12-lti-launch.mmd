@@ -1,0 +1,8 @@
+%% Learning Management System — LTI Tool Launch
+%% Filename: 12-lti-launch.mmd
+%% Concept: LTI lets an LMS launch an external tool with a signed message that says who the user is and which course they came from.
+flowchart TB
+    S["student taps<br/>Virtual Lab"] --> P["LMS platform<br/>builds signed ID token"]
+    P --> T["external tool<br/>verifies signature"]
+    T --> U["tool knows user, role,<br/>course context"]
+    U --> G["tool posts score back<br/>via grade service"]
