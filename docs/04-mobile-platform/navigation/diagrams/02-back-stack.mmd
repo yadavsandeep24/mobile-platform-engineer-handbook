@@ -1,0 +1,9 @@
+%% Navigation — The back stack
+%% Filename: 02-back-stack.mmd
+%% Concept: Navigation is a stack: opening a screen pushes it, Back pops it.
+flowchart TB
+    H["push Home"] --> C["push Course"]
+    C --> L["push Lesson · on top"]
+    L -->|"Back pops"| C2["Course on top again"]
+    C2 -->|"Back pops"| H2["Home"]
+    H2 -->|"Back at root"| X["leave the app"]

@@ -1,0 +1,10 @@
+%% Navigation — Handling a deep link
+%% Filename: 06-deep-link-flow.mmd
+%% Concept: A link is parsed into a typed route, validated, gated by auth, and turned into a back stack.
+flowchart TB
+    U["incoming URL"] --> P["parse into typed route"]
+    P --> V{"valid parameters?"}
+    V -->|"no"| H["open Home"]
+    V -->|"yes"| A{"signed in?"}
+    A -->|"no"| LG["Login, then continue"]
+    A -->|"yes"| ST["build back stack<br/>Home → target"]

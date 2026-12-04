@@ -1,0 +1,14 @@
+%% Navigation — Design decision: payment request links
+%% Filename: 13-link-decision.mmd
+%% Concept: Verified https links beat a custom URL scheme for payment requests.
+flowchart TB
+    Start["share payment requests<br/>as links"] --> A
+    Start --> B
+    subgraph A["Option A — payflow:// scheme"]
+        A1["any app can claim it ·<br/>dead link without app"] --> A2["phishing and<br/>lost payments"]
+    end
+    subgraph B["Option B — verified https"]
+        B1["domain-verified app ·<br/>web fallback"] --> B2["only PayFlow opens it ·<br/>always works"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

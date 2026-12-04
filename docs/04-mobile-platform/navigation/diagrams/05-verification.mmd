@@ -1,0 +1,8 @@
+%% Navigation — How link verification works
+%% Filename: 05-verification.mmd
+%% Concept: The OS fetches a file from the domain and opens links in the app only if the file names that app.
+flowchart TB
+    I["app installed<br/>declares payflow.example"] --> F["OS fetches assetlinks.json /<br/>apple-app-site-association"]
+    F --> M{"file lists this app's<br/>package + signature?"}
+    M -->|"yes"| V["links open in the app"]
+    M -->|"no"| B["links open in the browser"]

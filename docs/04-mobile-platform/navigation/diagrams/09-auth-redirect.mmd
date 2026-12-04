@@ -1,0 +1,9 @@
+%% Navigation — Auth gating with redirects
+%% Filename: 09-auth-redirect.mmd
+%% Concept: Protected routes redirect to login and remember the original destination.
+flowchart TB
+    R["navigate to /pay/inv_8F3k2Q9z"] --> G{"signed in?"}
+    G -->|"no"| L["/login?from=/pay/inv_8F3k2Q9z"]
+    L --> S["sign in succeeds"]
+    S --> T["redirect to the<br/>remembered route"]
+    G -->|"yes"| T

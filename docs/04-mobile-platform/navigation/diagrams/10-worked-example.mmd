@@ -1,0 +1,9 @@
+%% Navigation — Deep link on cold start walkthrough
+%% Filename: 10-worked-example.mmd
+%% Concept: From a tap in another app to the invoice screen, through launch, parsing, login and stack building.
+flowchart TB
+    A["tap verified link"] --> B["OS starts PayFlow<br/>with the URL"]
+    B --> C["parse → Invoice inv_8F3k2Q9z"]
+    C --> D["not signed in → Login<br/>over Home + Invoice"]
+    D --> E["sign in · pop Login"]
+    E --> F["invoice loads from server<br/>Back → Home"]

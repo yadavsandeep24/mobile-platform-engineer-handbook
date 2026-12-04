@@ -1,0 +1,8 @@
+%% Navigation — The scenario
+%% Filename: 01-scenario.mmd
+%% Concept: A payment link tapped in a chat app must open the right PayFlow screen, behind login, with a sensible Back.
+flowchart TB
+    W["Priya taps a link in WhatsApp<br/>payflow.example/pay/inv_8F3k2Q9z"] --> O["PayFlow opens · cold start"]
+    O --> L["not signed in → login"]
+    L --> I["invoice screen"]
+    I --> B["Back → PayFlow home<br/>not out of the app"]

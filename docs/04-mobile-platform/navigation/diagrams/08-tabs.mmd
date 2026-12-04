@@ -1,0 +1,8 @@
+%% Navigation — Tabs with separate back stacks
+%% Filename: 08-tabs.mmd
+%% Concept: Each bottom tab keeps its own history; switching tabs doesn't lose it.
+flowchart TB
+    T["tab bar"] --> L["Learn stack<br/>Learn → Course → Lesson"]
+    T --> Q["Quiz stack<br/>Quiz → Weekly quiz"]
+    T --> P["Profile stack<br/>Profile"]
+    Q -->|"Back at Quiz root"| L

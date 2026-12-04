@@ -1,0 +1,8 @@
+%% Navigation — Restoring navigation after process death
+%% Filename: 11-restoration.mmd
+%% Concept: The back stack is saved as data and rebuilt, so the user returns to the same screen with the same history.
+flowchart TB
+    S["stack: Home → Course → Lesson"] --> SV["saved as routes<br/>in saved state"]
+    SV --> K["process killed"]
+    K --> RB["routes read back"]
+    RB --> RE["stack rebuilt · screens<br/>reload their own data"]

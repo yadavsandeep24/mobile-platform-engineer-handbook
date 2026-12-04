@@ -1,0 +1,8 @@
+%% Navigation — Synthetic back stack
+%% Filename: 07-synthetic-stack.mmd
+%% Concept: A deep-linked screen gets the parents it would normally have, so Back walks up the app instead of leaving it.
+flowchart TB
+    L["link to Lesson 4"] --> S1["Home"]
+    S1 --> S2["Course: Biology"]
+    S2 --> S3["Lesson 4 · shown"]
+    S3 -->|"Back"| S2B["Course: Biology"]

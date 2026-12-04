@@ -1,0 +1,11 @@
+%% Navigation — A navigation graph
+%% Filename: 03-graph.mmd
+%% Concept: Destinations and the allowed routes between them, with a start destination and nested flows.
+flowchart TB
+    subgraph CO["checkout · nested graph"]
+        M["choose method"] --> PIN["confirm"]
+    end
+    S["start: Home"] --> I["Invoice"]
+    S --> P["Payment history"]
+    I --> M
+    PIN --> R["Receipt"]

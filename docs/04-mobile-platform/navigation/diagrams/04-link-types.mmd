@@ -1,0 +1,7 @@
+%% Navigation — Kinds of deep links
+%% Filename: 04-link-types.mmd
+%% Concept: Custom schemes can be claimed by any app; verified https links open only the app the domain approves.
+flowchart TB
+    CS["custom scheme<br/>payflow://pay?inv=…"] --> ANY["any installed app<br/>can register it"]
+    VL["verified https link<br/>App Links · Universal Links"] --> DOM["domain publishes which<br/>app may open it"]
+    VL --> WEB["no app installed?<br/>opens the website"]

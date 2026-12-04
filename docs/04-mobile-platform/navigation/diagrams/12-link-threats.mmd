@@ -1,0 +1,10 @@
+%% Navigation — Deep link threats
+%% Filename: 12-link-threats.mmd
+%% Concept: Links are untrusted input: hijacked schemes, tampered parameters and unauthorized access must all be handled.
+flowchart TB
+    L["incoming link"] --> T1["hijacked custom scheme"]
+    L --> T2["tampered amount<br/>or recipient"]
+    L --> T3["another user's<br/>invoice id"]
+    T1 --> F1["use verified https links"]
+    T2 --> F2["fetch details from server"]
+    T3 --> F3["server checks access"]
