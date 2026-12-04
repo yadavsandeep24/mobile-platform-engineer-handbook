@@ -1,0 +1,9 @@
+%% Performance — The critical path after deferral
+%% Filename: 06-critical-path-after.mmd
+%% Concept: With analytics and remote config after the first frame and the session read in parallel, the first frame arrives at 260 ms.
+flowchart TB
+    CR["crash reporter 30"] --> DI["DI graph 80"]
+    SE["read session 60<br/>I/O thread"] --> FF["first frame 150<br/>at 260 ms"]
+    DI --> FF
+    FF --> AN["analytics 180 · later"]
+    FF --> RC["remote config 400 · later"]

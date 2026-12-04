@@ -1,0 +1,8 @@
+%% Performance — Lab and field measurement
+%% Filename: 08-lab-vs-field.mmd
+%% Concept: Lab benchmarks catch regressions before release; field data shows what real users experience.
+flowchart TB
+    L["lab · before release<br/>Macrobenchmark · XCTest · Perfetto"] --> G["CI gates on<br/>reference devices"]
+    F["field · after release<br/>Android vitals · MetricKit"] --> D["dashboards and alerts<br/>by device and version"]
+    G --> REL["staged release"]
+    REL --> F

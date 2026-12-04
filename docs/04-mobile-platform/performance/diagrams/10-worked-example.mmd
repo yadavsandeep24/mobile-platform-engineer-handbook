@@ -1,0 +1,9 @@
+%% Performance — Fixing EduVerse's cold start
+%% Filename: 10-worked-example.mmd
+%% Concept: A trace shows serial startup work; deferring, parallelizing and Baseline Profiles cut cold start.
+flowchart TB
+    T["trace cold start<br/>on a budget phone"] --> F["find serial work<br/>before first frame"]
+    F --> D["defer analytics · remote config"]
+    D --> P["read session in parallel<br/>lazy DI bindings"]
+    P --> B["add Baseline Profile"]
+    B --> G["gate in CI · watch vitals"]

@@ -1,0 +1,8 @@
+%% Performance — Where app size goes
+%% Filename: 11-app-size.mmd
+%% Concept: Download size is the compressed package for one device; install size is larger once extracted and compiled.
+flowchart TB
+    AAB["App Bundle"] --> SPLIT["store builds per device<br/>ABI · density · language"]
+    SPLIT --> DL["download size<br/>compressed"]
+    DL --> INST["install size<br/>extracted + compiled code"]
+    INST --> DATA["plus data and caches<br/>over time"]

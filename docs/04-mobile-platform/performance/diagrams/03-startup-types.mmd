@@ -1,0 +1,7 @@
+%% Performance — Cold, warm and hot starts
+%% Filename: 03-startup-types.mmd
+%% Concept: A cold start creates the process; warm recreates the screen; hot only brings it forward.
+flowchart TB
+    C["cold<br/>process + app init + first screen"] --> W["warm<br/>process alive · screen recreated"]
+    W --> H["hot<br/>process and screen alive"]
+    C --> M["measure and budget<br/>cold start first"]

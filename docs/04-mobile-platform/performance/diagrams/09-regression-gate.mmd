@@ -1,0 +1,8 @@
+%% Performance — A performance regression gate
+%% Filename: 09-regression-gate.mmd
+%% Concept: Each change is benchmarked against the baseline; regressions beyond a tolerance block the merge.
+flowchart TB
+    PR["pull request"] --> B["benchmark 10 runs<br/>on reference device"]
+    B --> C{"p50 and p90 within<br/>5% of baseline?"}
+    C -->|"yes"| M["merge"]
+    C -->|"no"| X["block · show trace diff"]

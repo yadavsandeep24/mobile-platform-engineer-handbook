@@ -1,0 +1,9 @@
+%% Performance — Where battery goes
+%% Filename: 12-power.mmd
+%% Concept: Radio wake-ups, screen, GPU, CPU and location dominate power; batching work reduces radio wake-ups.
+flowchart TB
+    W["work"] --> R["radio wake-up<br/>stays on after transfer"]
+    W --> C["CPU · wakelocks"]
+    W --> G["GPU · screen"]
+    W --> L["GPS · sensors"]
+    R --> B["batch requests ·<br/>prefetch on Wi-Fi"]

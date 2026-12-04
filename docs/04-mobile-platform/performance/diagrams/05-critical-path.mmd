@@ -1,0 +1,9 @@
+%% Performance — The startup critical path
+%% Filename: 05-critical-path.mmd
+%% Concept: Only work on the chain that ends at the first frame delays it; deferring and parallelizing shortens that chain.
+flowchart TB
+    CR["crash reporter 30"] --> DI["DI graph 120"]
+    DI --> AN["analytics 180"]
+    AN --> RC["remote config 400"]
+    RC --> SE["read session 60"]
+    SE --> FF["first frame 150<br/>at 940 ms"]

@@ -1,0 +1,7 @@
+%% Performance — How Baseline Profiles help
+%% Filename: 07-baseline-profiles.mmd
+%% Concept: Shipping a list of startup-critical code lets ART compile it ahead of time at install, avoiding interpretation and JIT on first launches.
+flowchart TB
+    G["benchmark records code<br/>used on key journeys"] --> BP["baseline-prof.txt<br/>shipped in the app"]
+    BP --> I["install: ART compiles<br/>listed methods to native"]
+    I --> R["first launches run<br/>compiled code · faster"]

@@ -1,0 +1,14 @@
+%% Performance — Design decision: speeding up cold start
+%% Filename: 13-startup-decision.mmd
+%% Concept: Deferring non-critical work and shipping Baseline Profiles beats hiding a slow start behind a longer splash screen.
+flowchart TB
+    Start["cold start too slow<br/>on budget phones"] --> A
+    Start --> B
+    subgraph A["Option A — longer splash"]
+        A1["preload everything<br/>behind branding"] --> A2["same wait · looks<br/>intentional · still slow"]
+    end
+    subgraph B["Option B — shorten the path"]
+        B1["defer · parallelize ·<br/>Baseline Profiles"] --> B2["first screen sooner ·<br/>guarded in CI"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

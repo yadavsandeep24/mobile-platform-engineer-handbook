@@ -1,0 +1,14 @@
+%% Performance — Dimensions of mobile performance
+%% Filename: 02-dimensions.mmd
+%% Concept: Performance is several budgets: startup, responsiveness, memory, size, network and power.
+flowchart TB
+    P["app performance"] --> ST["startup<br/>TTID · TTFD"]
+    P --> RE["responsiveness<br/>jank · hangs · ANRs"]
+    ST ~~~ ME["memory<br/>footprint · leaks"]
+    RE ~~~ SZ["app size<br/>download · install"]
+    P --> ME
+    P --> SZ
+    ME ~~~ NW["network<br/>latency · bytes"]
+    SZ ~~~ PW["power · thermal"]
+    P --> NW
+    P --> PW

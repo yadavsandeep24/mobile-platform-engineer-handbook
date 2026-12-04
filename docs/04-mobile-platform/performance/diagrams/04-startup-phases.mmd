@@ -1,0 +1,10 @@
+%% Performance — Phases of a cold start
+%% Filename: 04-startup-phases.mmd
+%% Concept: Process creation, app initialization, first screen and first data each add to time to initial and full display.
+flowchart TB
+    T["tap icon"] --> P["process start<br/>Zygote fork · dyld"]
+    P --> A["app init<br/>Application.onCreate · didFinishLaunching"]
+    A --> F["first screen<br/>inflate · layout · draw"]
+    F --> ID["time to initial display"]
+    ID --> D["content loaded"]
+    D --> FD["time to full display<br/>reportFullyDrawn"]
