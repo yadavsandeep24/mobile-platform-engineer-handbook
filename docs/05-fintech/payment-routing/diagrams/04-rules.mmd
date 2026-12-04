@@ -1,0 +1,10 @@
+%% Payment Routing — Rule-Based Routing
+%% Filename: 04-rules.mmd
+%% Concept: Static rules route by attributes of the payment.
+
+flowchart TB
+    T["attempt"] --> M{"method?"}
+    M -->|"UPI"| U["UPI partner bank P1"]
+    M -->|"card"| B{"BIN country?"}
+    B -->|"domestic"| D["acquirer A"]
+    B -->|"international"| X["acquirer B<br/>multi-currency"]

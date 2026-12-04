@@ -1,0 +1,9 @@
+%% Payment Routing — Segmenting Statistics
+%% Filename: 11-segments.mmd
+%% Concept: Route performance differs by method, issuer and card type, so stats are kept per segment.
+
+flowchart TB
+    R["route B"] --> S1["Visa debit · issuer X<br/>96%"]
+    R --> S2["Mastercard credit · issuer Y<br/>88%"]
+    R --> S3["RuPay debit · issuer Z<br/>too few samples"]
+    S3 --> FB["fall back to a broader<br/>segment's estimate"]

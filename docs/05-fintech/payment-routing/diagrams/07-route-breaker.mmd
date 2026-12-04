@@ -1,0 +1,9 @@
+%% Payment Routing — Route Circuit Breakers
+%% Filename: 07-route-breaker.mmd
+%% Concept: A failing route is removed quickly and probed before it returns.
+
+flowchart TB
+    H["route healthy"] -->|"success rate drops<br/>below threshold"| O["route OPEN<br/>excluded from routing"]
+    O -->|"cool-down"| P["probe with a small<br/>share of traffic"]
+    P -->|"recovered"| H
+    P -->|"still failing"| O

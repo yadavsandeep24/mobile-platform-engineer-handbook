@@ -1,0 +1,9 @@
+%% Payment Routing — Route Health on the Client
+%% Filename: 12-client-health.mmd
+%% Concept: Apps show method availability from server health, but never choose routes.
+
+flowchart TB
+    SV["routing engine health"] --> CFG["checkout config API<br/>methods + status"]
+    CFG --> APP["app shows: UPI ✓ ·<br/>cards ✓ · net banking<br/>for bank Q degraded"]
+    APP --> PICK["user picks a method"]
+    PICK --> SRV["server routes it"]

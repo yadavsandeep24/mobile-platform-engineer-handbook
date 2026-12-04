@@ -1,0 +1,9 @@
+%% Payment Routing — Routing Goals
+%% Filename: 02-goals.mmd
+%% Concept: A router balances success, cost, latency and constraints.
+
+flowchart TB
+    G["routing decision"] --> S["success rate<br/>more approvals"]
+    G --> C["cost<br/>fees per route"]
+    G --> L["latency<br/>faster checkout"]
+    G --> K["constraints<br/>contracts · regulation ·<br/>method support"]
