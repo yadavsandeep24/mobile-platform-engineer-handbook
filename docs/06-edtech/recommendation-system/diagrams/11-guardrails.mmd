@@ -1,0 +1,11 @@
+%% Recommendation System — Guardrails for Minors
+%% Filename: 11-guardrails.mmd
+%% Concept: Recommendations for children follow rules that put learning and wellbeing above engagement.
+flowchart TB
+    G["guardrails"] --> A["optimise mastery,<br/>not time in app"]
+    G --> B["no autoplay chains<br/>study-time limits"]
+    G --> C["no ad profiling<br/>no sensitive inferences"]
+    A ~~~ D["explain every<br/>suggestion"]
+    B ~~~ E["teacher and parent<br/>can override"]
+    G --> D
+    G --> E

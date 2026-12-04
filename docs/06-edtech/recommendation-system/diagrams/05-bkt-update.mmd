@@ -1,0 +1,10 @@
+%% Recommendation System — Knowledge Tracing Update
+%% Filename: 05-bkt-update.mmd
+%% Concept: Bayesian Knowledge Tracing updates the probability of mastery after each answer, allowing for guesses and slips.
+flowchart TB
+    P["prior P of mastery"] --> A{"answer"}
+    A -->|"correct"| C["posterior: mastered and<br/>didn't slip, or guessed"]
+    A -->|"wrong"| W["posterior: mastered but<br/>slipped, or didn't know"]
+    C --> L["apply learning<br/>chance T"]
+    W --> L
+    L --> N["new P of mastery"]

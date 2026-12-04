@@ -1,0 +1,10 @@
+%% Recommendation System — Forgetting and Review
+%% Filename: 07-forgetting-curve.mmd
+%% Concept: Memory fades over time; well-timed reviews reset the curve and make it fade more slowly.
+flowchart TB
+    L["learned on day 0"] --> F1["recall fades"]
+    F1 --> R1["review on day 1"]
+    R1 --> F2["fades more slowly"]
+    F2 --> R2["review on day 7"]
+    R2 --> F3["fades slower still"]
+    F3 --> R3["review on day 23"]

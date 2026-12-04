@@ -1,0 +1,8 @@
+%% Recommendation System — What Next Scenario
+%% Filename: 01-scenario.mmd
+%% Concept: After each session the app must suggest the most useful next step for this student, and say why.
+flowchart TB
+    R["Ravi finishes a quiz<br/>struggled with graphs"] --> E["recommendation<br/>service"]
+    E --> A["review: v–t graphs<br/>because of 2 wrong answers"]
+    E --> B["next: Equations of motion<br/>prerequisites met"]
+    E --> C["flashcards due: 6"]

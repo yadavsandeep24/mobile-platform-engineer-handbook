@@ -1,0 +1,12 @@
+%% Recommendation System — Ranking Features
+%% Filename: 09-ranking-features.mmd
+%% Concept: Each candidate gets a score from features that describe learning value, not just popularity.
+flowchart TB
+    C["candidate"] --> G["learning gain<br/>low mastery"]
+    C --> Z["difficulty fit<br/>near level"]
+    C --> D["due for<br/>review"]
+    G ~~~ T["teacher<br/>priority"]
+    Z ~~~ N["novelty"]
+    D ~~~ S["weighted score"]
+    C --> T
+    C --> N

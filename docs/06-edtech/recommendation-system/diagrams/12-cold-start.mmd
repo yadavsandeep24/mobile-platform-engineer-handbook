@@ -1,0 +1,9 @@
+%% Recommendation System — Cold Start
+%% Filename: 12-cold-start.mmd
+%% Concept: A new student has no history, so recommendations start from the syllabus and a short diagnostic.
+flowchart TB
+    N["new student"] --> S["school syllabus<br/>and class level"]
+    N --> D["5-minute diagnostic<br/>quiz"]
+    S --> P["initial mastery<br/>priors per skill"]
+    D --> P
+    P --> R["first recommendations"]
