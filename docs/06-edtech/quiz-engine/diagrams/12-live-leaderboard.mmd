@@ -1,0 +1,8 @@
+%% Quiz Engine — Live Quiz Leaderboard
+%% Filename: 12-live-leaderboard.mmd
+%% Concept: A live quiz streams answers in, updates scores, and keeps only the top entries in a small heap.
+flowchart TB
+    A["answers stream in"] --> S["update player score"]
+    S --> H["min-heap of top 10"]
+    H --> B["broadcast leaderboard<br/>once per second"]
+    B --> C["clients render<br/>top 10 + own rank"]

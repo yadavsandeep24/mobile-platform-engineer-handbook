@@ -1,0 +1,8 @@
+%% Quiz Engine — Item Analysis
+%% Filename: 10-item-analysis.mmd
+%% Concept: After a test, each question's difficulty and discrimination show whether it measured learning well.
+flowchart TB
+    R["responses to Q3"] --> P["difficulty p<br/>6 of 10 correct = 0.6"]
+    R --> D["discrimination D<br/>upper 0.8 − lower 0.4 = 0.4"]
+    P --> V["review questions with<br/>p near 0 or 1, or D ≤ 0"]
+    D --> V

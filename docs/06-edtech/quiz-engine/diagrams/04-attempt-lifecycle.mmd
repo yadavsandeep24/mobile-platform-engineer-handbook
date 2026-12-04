@@ -1,0 +1,10 @@
+%% Quiz Engine — Attempt Lifecycle
+%% Filename: 04-attempt-lifecycle.mmd
+%% Concept: An attempt is a state machine; auto-submit at the deadline is a first-class transition.
+flowchart TB
+    N["not started"] -->|"start · deadline fixed"| P["in progress"]
+    P -->|"student submits"| S["submitted"]
+    P -->|"deadline passes"| A["auto-submitted"]
+    S --> G["graded"]
+    A --> G
+    G -->|"results released"| R["visible to student"]

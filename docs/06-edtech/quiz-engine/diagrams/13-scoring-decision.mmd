@@ -1,0 +1,14 @@
+%% Quiz Engine — Scoring Location Decision
+%% Filename: 13-scoring-decision.mmd
+%% Concept: Comparing on-device scoring with server-side scoring for a graded mock test.
+flowchart TB
+    Start["graded mock test<br/>scores affect rankings"] --> A
+    Start --> B
+    subgraph A["Option A — score on device"]
+        A1["answer key ships<br/>in the app"] --> A2["key extractable,<br/>scores forgeable"]
+    end
+    subgraph B["Option B — score on server"]
+        B1["key never leaves<br/>the server"] --> B2["results after submit,<br/>trusted totals"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

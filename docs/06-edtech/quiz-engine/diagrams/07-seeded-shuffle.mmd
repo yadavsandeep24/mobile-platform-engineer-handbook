@@ -1,0 +1,8 @@
+%% Quiz Engine — Seeded Shuffle
+%% Filename: 07-seeded-shuffle.mmd
+%% Concept: Hashing the attempt ID gives a seed; a small deterministic generator drives Fisher–Yates, so every platform produces the same order.
+flowchart TB
+    A["attemptId<br/>attempt-ravi-mock3"] --> H["FNV-1a hash<br/>seed 26007363"]
+    H --> R["xorshift32<br/>random stream"]
+    R --> F["Fisher–Yates shuffle"]
+    F --> O["Q1 Q5 Q3 Q6 Q4 Q8 Q7 Q2<br/>same on every device"]

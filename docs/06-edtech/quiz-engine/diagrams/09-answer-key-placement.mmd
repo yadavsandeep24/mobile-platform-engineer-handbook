@@ -1,0 +1,8 @@
+%% Quiz Engine — Answer Key Placement
+%% Filename: 09-answer-key-placement.mmd
+%% Concept: Graded tests keep the answer key on the server; practice quizzes can score on the device.
+flowchart TB
+    Q{"does the score<br/>matter?"} -->|"graded exam"| S["key stays on server<br/>score after submit"]
+    Q -->|"practice"| D["key shipped to device<br/>instant feedback"]
+    S --> R["release results<br/>after the window closes"]
+    D --> O["works offline"]

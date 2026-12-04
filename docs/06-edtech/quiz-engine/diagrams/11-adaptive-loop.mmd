@@ -1,0 +1,10 @@
+%% Quiz Engine — Adaptive Testing Loop
+%% Filename: 11-adaptive-loop.mmd
+%% Concept: An adaptive test picks the next question to match the current ability estimate, then updates the estimate.
+flowchart TB
+    E["ability estimate θ"] --> P["pick question with<br/>difficulty b near θ"]
+    P --> A["student answers"]
+    A --> U["update θ<br/>up if correct, down if wrong"]
+    U --> S{"precise enough<br/>or max length?"}
+    S -->|"no"| E
+    S -->|"yes"| F["finish"]

@@ -1,0 +1,9 @@
+%% Quiz Engine — Mock Test Scenario
+%% Filename: 01-scenario.mmd
+%% Concept: Thousands of students start the same timed test at once; each must get a fair, consistent attempt.
+flowchart TB
+    S["10:00 · 2,000 students<br/>start Mock Test 3"] --> E["quiz engine"]
+    E --> A["shuffled questions<br/>per attempt"]
+    E --> T["one server-side<br/>deadline each"]
+    E --> G["scores computed<br/>on the server"]
+    A ~~~ T
