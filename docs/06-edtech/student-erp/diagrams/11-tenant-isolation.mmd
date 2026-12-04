@@ -1,0 +1,8 @@
+%% Student ERP — Tenant Isolation
+%% Filename: 11-tenant-isolation.mmd
+%% Concept: Every query is filtered by tenant in the database itself, so one school can never read another's rows.
+flowchart TB
+    Q["API request<br/>token: tenant = school 7"] --> S["session sets<br/>app.tenant_id = 7"]
+    S --> D["row-level security policy<br/>tenant_id = current tenant"]
+    D --> R["only school 7 rows<br/>returned"]
+    D -.-> X["school 9 rows<br/>invisible"]

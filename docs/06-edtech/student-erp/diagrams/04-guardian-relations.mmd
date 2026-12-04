@@ -1,0 +1,9 @@
+%% Student ERP — Guardian Relationships
+%% Filename: 04-guardian-relations.mmd
+%% Concept: A student can have several guardians, each with explicit flags rather than one implicit parent.
+flowchart TB
+    R["student · Ravi"] --> M["guardian · mother<br/>fees · messages · pickup"]
+    R --> F["guardian · father<br/>messages · no pickup"]
+    R --> G["guardian · grandmother<br/>pickup only"]
+    M ~~~ F
+    F ~~~ G

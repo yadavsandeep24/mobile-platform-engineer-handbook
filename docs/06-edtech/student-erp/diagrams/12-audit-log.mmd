@@ -1,0 +1,8 @@
+%% Student ERP — Audit Log
+%% Filename: 12-audit-log.mmd
+%% Concept: Reads and writes of sensitive student records are appended to an audit log that staff cannot edit.
+flowchart TB
+    U["staff opens Ravi's<br/>medical notes"] --> C["permission check"]
+    C --> L["append audit event<br/>who · what · when · why"]
+    L --> V["record shown"]
+    L --> R["weekly review of<br/>unusual access"]

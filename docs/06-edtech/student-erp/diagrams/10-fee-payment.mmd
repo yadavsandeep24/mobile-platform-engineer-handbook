@@ -1,0 +1,9 @@
+%% Student ERP — Fee Payment Flow
+%% Filename: 10-fee-payment.mmd
+%% Concept: A parent pays through PayFlow; the ERP marks the invoice paid only from a verified webhook.
+flowchart TB
+    P["parent taps Pay ₹16,666.67"] --> I["PayFlow intent<br/>key: inv-881-attempt-1"]
+    I --> U["UPI or card<br/>authorisation"]
+    U --> W["verified webhook"]
+    W --> A["allocate to invoice 881"]
+    A --> R["receipt number issued<br/>push to parent"]

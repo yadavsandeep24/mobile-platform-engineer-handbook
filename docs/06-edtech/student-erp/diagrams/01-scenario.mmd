@@ -1,0 +1,9 @@
+%% Student ERP — School Day Scenario
+%% Filename: 01-scenario.mmd
+%% Concept: One ERP serves parents, teachers and administrators, each seeing a different slice of the same school data.
+flowchart TB
+    E["Student ERP<br/>Green Valley School"] --> P["parent app<br/>two children · fees due"]
+    E --> T["teacher app<br/>today's timetable"]
+    E --> A["admin web<br/>admissions · invoices"]
+    P ~~~ T
+    T ~~~ A

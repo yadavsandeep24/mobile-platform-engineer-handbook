@@ -1,0 +1,14 @@
+%% Student ERP — Tenancy Decision
+%% Filename: 13-tenancy-decision.mmd
+%% Concept: Comparing a database per school with one shared database and row-level security.
+flowchart TB
+    Start["ERP grows from 20<br/>to 2,000 schools"] --> A
+    Start --> B
+    subgraph A["Option A — DB per school"]
+        A1["strong isolation"] --> A2["2,000 migrations,<br/>backups, pools"]
+    end
+    subgraph B["Option B — shared DB + RLS"]
+        B1["one schema,<br/>tenant_id everywhere"] --> B2["database enforces<br/>isolation"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B · isolate<br/>very large tenants"]

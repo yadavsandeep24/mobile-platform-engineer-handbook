@@ -1,0 +1,8 @@
+%% Student ERP — Clash Detection
+%% Filename: 07-clash-detection.mmd
+%% Concept: Group entries by teacher and by room, sort each group by start time, and compare neighbours.
+flowchart TB
+    A["all entries for a week"] --> G["group by teacher + day<br/>and by room + day"]
+    G --> S["sort each group<br/>by start time"]
+    S --> C["scan: start < latest end<br/>so far → clash"]
+    C --> R["report clashes to<br/>the timetable editor"]

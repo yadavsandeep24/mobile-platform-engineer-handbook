@@ -1,0 +1,13 @@
+%% Student ERP — ERP Modules
+%% Filename: 02-modules.mmd
+%% Concept: A student ERP is a set of modules around one student information core.
+flowchart TB
+    SIS["student information core<br/>students · guardians · sections"] --> AD["admissions"]
+    SIS --> TT["timetable"]
+    SIS --> FE["fees"]
+    SIS --> EX["exams and report cards"]
+    SIS --> TR["transport"]
+    SIS --> CM["communication"]
+    AD ~~~ TT
+    FE ~~~ EX
+    TR ~~~ CM
