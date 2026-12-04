@@ -1,0 +1,8 @@
+%% Kotlin Multiplatform — Incremental adoption
+%% Filename: 12-adoption.mmd
+%% Concept: Teams start with one pure-logic module, prove it, then grow the shared layer downwards.
+flowchart TB
+    S1["1 · validation rules<br/>pure logic"] --> S2["2 · models + serialization"]
+    S2 --> S3["3 · networking + repositories"]
+    S3 --> S4["4 · persistence · offline sync"]
+    S4 --> S5["5 · optional shared UI"]

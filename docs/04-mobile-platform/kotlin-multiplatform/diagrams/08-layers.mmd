@@ -1,0 +1,8 @@
+%% Kotlin Multiplatform — Architecture of a KMP app
+%% Filename: 08-layers.mmd
+%% Concept: Shared domain, data and networking layers sit under native UI and native ViewModels.
+flowchart TB
+    UIA["Android UI<br/>Compose · ViewModel"] --> D["shared domain<br/>validation · use cases"]
+    UII["iOS UI<br/>SwiftUI · ObservableObject"] --> D
+    D --> DATA["shared data<br/>repositories · SQLDelight · Ktor"]
+    DATA --> PL["platform services<br/>Keystore · Keychain · files"]

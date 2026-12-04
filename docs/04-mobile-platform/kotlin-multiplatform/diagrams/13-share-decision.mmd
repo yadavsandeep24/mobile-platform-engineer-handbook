@@ -1,0 +1,14 @@
+%% Kotlin Multiplatform — Design decision: how much to share
+%% Filename: 13-share-decision.mmd
+%% Concept: Sharing payment logic with KMP while keeping native UI beats a full cross-platform UI rewrite for PayFlow.
+flowchart TB
+    Start["PayFlow rules drift<br/>between platforms"] --> A
+    Start --> B
+    subgraph A["Option A — full rewrite"]
+        A1["Flutter or RN<br/>UI + logic"] --> A2["rewrite certified screens ·<br/>big-bang risk"]
+    end
+    subgraph B["Option B — KMP logic"]
+        B1["share rules · models ·<br/>networking"] --> B2["native UI stays ·<br/>one source of truth"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

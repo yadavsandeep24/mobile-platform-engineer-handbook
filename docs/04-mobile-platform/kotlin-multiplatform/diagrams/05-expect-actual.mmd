@@ -1,0 +1,8 @@
+%% Kotlin Multiplatform — expect and actual
+%% Filename: 05-expect-actual.mmd
+%% Concept: Common code declares what it needs; each platform provides the implementation.
+flowchart TB
+    E["commonMain<br/>expect fun newIdempotencyKey"] --> A["androidMain<br/>actual · UUID.randomUUID"]
+    E --> I["iosMain<br/>actual · NSUUID"]
+    A --> U["shared code calls it<br/>without knowing the platform"]
+    I --> U

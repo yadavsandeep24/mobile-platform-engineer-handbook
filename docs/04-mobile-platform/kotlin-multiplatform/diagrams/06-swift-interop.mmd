@@ -1,0 +1,6 @@
+%% Kotlin Multiplatform — How Swift sees Kotlin
+%% Filename: 06-swift-interop.mmd
+%% Concept: Kotlin/Native exports an Objective-C header; Swift imports it, so some Kotlin features arrive simplified.
+flowchart TB
+    K["Kotlin API<br/>sealed interface · suspend fun<br/>Flow · generics"] --> H["Objective-C header<br/>classes · protocols<br/>completion handlers"]
+    H --> S["Swift view<br/>class hierarchy · async throws<br/>Flow needs a wrapper"]

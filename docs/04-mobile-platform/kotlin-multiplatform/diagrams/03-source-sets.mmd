@@ -1,0 +1,8 @@
+%% Kotlin Multiplatform — Source sets
+%% Filename: 03-source-sets.mmd
+%% Concept: Common code sees only common APIs; platform source sets add Android or iOS APIs and implement expect declarations.
+flowchart TB
+    C["commonMain<br/>pure Kotlin · coroutines<br/>serialization · Ktor"] --> A["androidMain<br/>Android SDK · JVM"]
+    C --> I["iosMain<br/>Foundation · UIKit<br/>via cinterop"]
+    I --> IA["iosArm64"]
+    I --> IS["iosSimulatorArm64"]

@@ -1,0 +1,7 @@
+%% Kotlin Multiplatform — Two memory managers
+%% Filename: 07-memory.mmd
+%% Concept: Kotlin/Native's tracing GC manages Kotlin objects; Swift references to them are ARC references that keep them alive.
+flowchart TB
+    SW["Swift object · ARC"] -->|"strong ref"| KO["Kotlin object<br/>in K/N heap"]
+    KO --> GC["K/N tracing GC<br/>collects cycles"]
+    SW -.->|"ref released"| FREE["Kotlin object collectable<br/>at next GC"]

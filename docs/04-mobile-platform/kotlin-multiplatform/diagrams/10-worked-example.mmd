@@ -1,0 +1,9 @@
+%% Kotlin Multiplatform — Swift calls shared checkout
+%% Filename: 10-worked-example.mmd
+%% Concept: A SwiftUI tap calls a shared suspend function; validation, key generation and the API call run in Kotlin.
+flowchart TB
+    T["SwiftUI tap → Task"] --> C["try await checkout.pay"]
+    C --> V["shared validator<br/>₹19.99 → 1999 paise"]
+    V --> K["actual newIdempotencyKey<br/>NSUUID on iOS"]
+    K --> API["Swift PaymentApi<br/>creates payment"]
+    API --> R["Submitted · back on<br/>MainActor for UI"]

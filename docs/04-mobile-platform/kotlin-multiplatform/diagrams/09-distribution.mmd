@@ -1,0 +1,9 @@
+%% Kotlin Multiplatform — Delivering the shared module to iOS
+%% Filename: 09-distribution.mmd
+%% Concept: The shared module is built as an XCFramework and consumed through Swift Package Manager, CocoaPods or a direct Gradle build step.
+flowchart TB
+    G["Gradle builds<br/>iosArm64 + simulator"] --> X["XCFramework<br/>PayFlowShared"]
+    X --> SPM["Swift Package<br/>binary target"]
+    X --> POD["CocoaPods"]
+    SPM --> APP["Xcode app imports<br/>PayFlowShared"]
+    POD --> APP

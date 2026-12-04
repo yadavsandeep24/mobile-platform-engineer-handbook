@@ -1,0 +1,8 @@
+%% Kotlin Multiplatform — The scenario
+%% Filename: 01-scenario.mmd
+%% Concept: The same payment rules written twice drifted apart: iOS turned ₹19.99 into 1998 paise.
+flowchart TB
+    R["payment rules<br/>UPI ID · amount · limits"] --> A["Android · Kotlin<br/>parses text to paise"]
+    R --> I["iOS · Swift<br/>Double × 100, truncated"]
+    A --> OK["₹19.99 → 1999 paise"]
+    I --> BUG["₹19.99 → 1998 paise"]

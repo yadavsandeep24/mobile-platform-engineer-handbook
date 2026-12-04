@@ -1,0 +1,7 @@
+%% Kotlin Multiplatform — What to share
+%% Filename: 02-sharing-spectrum.mmd
+%% Concept: Approaches range from sharing nothing to sharing everything; KMP shares logic and keeps native UI by default.
+flowchart TB
+    N["share nothing<br/>two native apps"] --> L["share logic · KMP<br/>native UI on each side"]
+    L --> U["share logic + UI<br/>Compose Multiplatform"]
+    U ~~~ F["share everything<br/>Flutter · React Native"]

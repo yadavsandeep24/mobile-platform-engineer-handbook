@@ -1,0 +1,10 @@
+%% Kotlin Multiplatform — Golden test vectors
+%% Filename: 11-golden-vectors.mmd
+%% Concept: One file of test cases runs against every implementation, so shared and non-shared code can't silently diverge.
+flowchart TB
+    V["vectors.json<br/>input → expected"] --> KT["commonTest<br/>runs on JVM and iOS"]
+    V --> DT["Dart tests<br/>Flutter app"]
+    V --> BE["backend tests<br/>server rules"]
+    KT --> SAME["all must agree"]
+    DT --> SAME
+    BE --> SAME

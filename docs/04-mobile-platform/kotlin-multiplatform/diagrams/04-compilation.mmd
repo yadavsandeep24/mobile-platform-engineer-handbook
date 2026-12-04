@@ -1,0 +1,8 @@
+%% Kotlin Multiplatform — Two compilers, one source
+%% Filename: 04-compilation.mmd
+%% Concept: Common code compiles to JVM bytecode for Android and to native machine code through LLVM for iOS.
+flowchart TB
+    SRC["commonMain + androidMain"] --> JVM["Kotlin/JVM<br/>bytecode → D8 → DEX"]
+    SRC2["commonMain + iosMain"] --> KN["Kotlin/Native<br/>IR → LLVM → ARM64"]
+    JVM --> AAR["AAR / module<br/>in the Android app"]
+    KN --> FW["framework + ObjC header<br/>in the iOS app"]
