@@ -1,0 +1,9 @@
+%% Rendering — One scroll frame walkthrough
+%% Filename: 11-worked-frame.mmd
+%% Concept: A 120 Hz scroll frame on Android, from vsync to pixels, with the budget for each stage.
+flowchart TB
+    V["vsync t=0"] --> IN["input: finger moved 14 px"]
+    IN --> BIND["RecyclerView binds 1 new row"]
+    BIND --> LAY["layout + draw record<br/>UI thread · 3.1 ms"]
+    LAY --> RT["RenderThread GPU work · 4.2 ms"]
+    RT --> SF["composited at next vsync<br/>shown at t≈16.7 ms"]

@@ -1,0 +1,14 @@
+%% Rendering — Design decision: fixing feed jank on 120 Hz
+%% Filename: 13-jank-decision.mmd
+%% Concept: Removing the work that misses the budget beats capping the refresh rate at 60 Hz.
+flowchart TB
+    Start["quiz feed janks<br/>at 120 Hz"] --> A
+    Start --> B
+    subgraph A["Option A — cap at 60 Hz"]
+        A1["request 60 Hz<br/>on the feed"] --> A2["fits budget · feels worse<br/>than other apps"]
+    end
+    subgraph B["Option B — fix the frame work"]
+        B1["profile · move decode<br/>off thread · cut overdraw"] --> B2["fits 8.3 ms · helps<br/>60 Hz phones too"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

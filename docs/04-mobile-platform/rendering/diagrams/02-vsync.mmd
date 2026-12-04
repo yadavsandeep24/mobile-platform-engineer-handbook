@@ -1,0 +1,8 @@
+%% Rendering — Refresh and vsync
+%% Filename: 02-vsync.mmd
+%% Concept: The display refreshes at fixed intervals; vsync tells the app when to start the next frame.
+flowchart TB
+    D["display refreshes<br/>every 8.3 ms at 120 Hz"] --> V["vsync signal"]
+    V --> A["app starts frame N"]
+    A -->|"ready before next vsync"| OK["shown on time"]
+    A -->|"late"| L["previous frame shown again<br/>user sees a hitch"]

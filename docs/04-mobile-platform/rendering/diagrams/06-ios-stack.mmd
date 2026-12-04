@@ -1,0 +1,8 @@
+%% Rendering — iOS's rendering path
+%% Filename: 06-ios-stack.mmd
+%% Concept: The app commits a layer tree transaction; the render server renders and composites it out of process.
+flowchart TB
+    RL["main run loop"] --> CT["layout · display<br/>update CALayer tree"]
+    CT -->|"commit transaction"| RS["render server<br/>separate process"]
+    RS --> GPU["GPU renders layers<br/>Metal"]
+    GPU --> DSP["display at next vsync"]

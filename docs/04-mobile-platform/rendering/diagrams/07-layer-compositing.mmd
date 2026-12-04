@@ -1,0 +1,8 @@
+%% Rendering — Layers and compositing
+%% Filename: 07-layer-compositing.mmd
+%% Concept: Content split into layers can be moved, faded and scrolled by the compositor without redrawing it.
+flowchart TB
+    A["card content<br/>drawn once into a layer"] --> C["compositor"]
+    B["header layer"] --> C
+    T["timer layer<br/>redrawn each second"] --> C
+    C --> F["frame: move · fade · clip<br/>without re-recording"]

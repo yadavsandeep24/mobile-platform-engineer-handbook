@@ -1,0 +1,8 @@
+%% Rendering — Matching frame rate to content
+%% Filename: 12-frame-rate.mmd
+%% Concept: Variable refresh lets apps request high rates for motion and low rates for static or video content to save power.
+flowchart TB
+    C["content on screen"] --> S{"what is moving?"}
+    S -->|"scrolling · gestures"| H["request 120 Hz"]
+    S -->|"30 fps video"| V["request 30 or 60 Hz"]
+    S -->|"nothing"| L["let the display drop<br/>to its lowest rate"]

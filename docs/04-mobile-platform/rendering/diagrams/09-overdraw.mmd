@@ -1,0 +1,8 @@
+%% Rendering — Overdraw
+%% Filename: 09-overdraw.mmd
+%% Concept: Each pixel painted more than once wastes GPU fill rate; opaque backgrounds stacked on each other are the usual cause.
+flowchart TB
+    W["window background"] --> L["list background"]
+    L --> C["card background"]
+    C --> T["text"]
+    T --> X["pixel under the text<br/>painted 4 times"]

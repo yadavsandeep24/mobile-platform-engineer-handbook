@@ -1,0 +1,9 @@
+%% Rendering — The frame pipeline
+%% Filename: 04-pipeline.mmd
+%% Concept: Each frame goes from input and animation through layout and drawing on the UI thread to GPU rendering and system composition.
+flowchart TB
+    I["input · animations"] --> L["measure · layout"]
+    L --> R["record draw commands<br/>UI thread"]
+    R --> G["GPU rendering<br/>RenderThread · render server"]
+    G --> C["system compositor<br/>SurfaceFlinger · Core Animation"]
+    C --> P["pixels on the display"]

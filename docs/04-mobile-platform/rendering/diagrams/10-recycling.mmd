@@ -1,0 +1,9 @@
+%% Rendering — List virtualization and recycling
+%% Filename: 10-recycling.mmd
+%% Concept: Only visible rows exist; rows that scroll off are reused for rows scrolling on.
+flowchart TB
+    D["10,000 quiz items in data"] --> V["about 8 rows visible"]
+    V --> OFF["row scrolls off top"]
+    OFF --> POOL["view pool"]
+    POOL --> ON["rebound to the item<br/>scrolling on at the bottom"]
+    ON --> V

@@ -1,0 +1,8 @@
+%% Rendering — Android's rendering path
+%% Filename: 05-android-stack.mmd
+%% Concept: The UI thread records display lists, RenderThread draws them with the GPU, and SurfaceFlinger composites window buffers.
+flowchart TB
+    CH["Choreographer · vsync"] --> UI["UI thread<br/>measure · layout · draw → RenderNodes"]
+    UI -->|"sync"| RT["RenderThread<br/>Skia · Vulkan / GL"]
+    RT -->|"queue buffer"| BQ["BufferQueue"]
+    BQ --> SF["SurfaceFlinger + HWC<br/>composite all windows"]

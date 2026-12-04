@@ -1,0 +1,7 @@
+%% Rendering — Why buffers and vsync exist
+%% Filename: 03-tearing.mmd
+%% Concept: Writing to the buffer being scanned out shows two frames at once; double buffering swaps only at vsync.
+flowchart TB
+    S["single buffer<br/>app draws while display reads"] --> T["tearing: top half old,<br/>bottom half new"]
+    D["double buffering<br/>draw into back buffer"] --> W["swap at vsync"]
+    W --> C["display always shows<br/>a complete frame"]

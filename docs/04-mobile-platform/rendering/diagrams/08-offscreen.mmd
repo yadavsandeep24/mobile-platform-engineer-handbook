@@ -1,0 +1,8 @@
+%% Rendering — Offscreen rendering
+%% Filename: 08-offscreen.mmd
+%% Concept: Some effects need the GPU to render content into a separate buffer first, which costs extra passes.
+flowchart TB
+    E["effect: mask · shadow without path<br/>group opacity · blur"] --> O["render subtree into<br/>offscreen buffer"]
+    O --> A["apply the effect"]
+    A --> M["composite back<br/>into the frame"]
+    M --> X["extra GPU passes<br/>and memory per frame"]

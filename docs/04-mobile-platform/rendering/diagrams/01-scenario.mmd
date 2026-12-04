@@ -1,0 +1,7 @@
+%% Rendering — The scenario
+%% Filename: 01-scenario.mmd
+%% Concept: A quiz feed that looked smooth at 60 Hz stutters on a 120 Hz phone, where each frame has half the time.
+flowchart TB
+    F["EduVerse quiz feed<br/>images · timers · cards"] --> S["60 Hz phone<br/>16.7 ms per frame · smooth"]
+    F --> T["120 Hz phone<br/>8.3 ms per frame"]
+    T --> J["same work no longer fits<br/>visible stutter"]
