@@ -1,0 +1,8 @@
+%% iOS — Jetsam and memory pressure
+%% Filename: 08-jetsam.mmd
+%% Concept: Under pressure iOS sends memory warnings, then jetsam terminates suspended and background apps, largest footprints first among equals.
+flowchart TB
+    P["free memory falls"] --> W["memory warning<br/>to running apps"]
+    W --> J["jetsam terminates<br/>suspended apps"]
+    J --> B["then background apps"]
+    B --> F["foreground app over<br/>its limit · terminated"]

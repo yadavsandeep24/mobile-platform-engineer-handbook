@@ -1,0 +1,7 @@
+%% iOS — Breaking the cycle
+%% Filename: 07-weak-capture.mmd
+%% Concept: Capturing self weakly lets the screen's count reach zero, which frees the player too.
+flowchart TB
+    S["LessonScreen<br/>count 1 → 0"] -->|"strong"| P["LessonPlayer"]
+    P -.->|"weak self<br/>no count"| S
+    S --> F["screen freed<br/>then player freed"]

@@ -1,0 +1,9 @@
+%% iOS — Background download walkthrough
+%% Filename: 10-download-timeline.mmd
+%% Concept: nsurlsessiond finishes the download while EduVerse is gone, then relaunches it in the background to collect the file.
+flowchart TB
+    A["download task resumed<br/>with taskDescription"] --> B["app suspended<br/>nsurlsessiond keeps going"]
+    B --> C["jetsam terminates app"]
+    C --> D["transfer completes"]
+    D --> E["iOS relaunches app<br/>in background"]
+    E --> F["session recreated · file moved<br/>completion handler called"]

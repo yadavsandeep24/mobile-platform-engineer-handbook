@@ -1,0 +1,8 @@
+%% iOS — A retain cycle
+%% Filename: 06-retain-cycle.mmd
+%% Concept: The screen holds the player and the player's closure holds the screen, so neither count reaches zero.
+flowchart TB
+    N["navigation stack"] -->|"strong"| S["LessonScreen"]
+    S -->|"strong · player"| P["LessonPlayer"]
+    P -->|"strong · closure<br/>captures self"| S
+    N -.->|"screen closed:<br/>reference removed"| X["counts stay at 1<br/>both leak"]

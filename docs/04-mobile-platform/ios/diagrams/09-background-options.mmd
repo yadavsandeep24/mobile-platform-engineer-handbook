@@ -1,0 +1,9 @@
+%% iOS — Choosing background execution
+%% Filename: 09-background-options.mmd
+%% Concept: Pick a background API by what the work is: a transfer, a short finish-up, deferrable maintenance, or a declared mode.
+flowchart TB
+    W["work after the user<br/>leaves the app"] --> Q1{"a network<br/>transfer?"}
+    Q1 -->|"yes"| U["background URLSession"]
+    Q1 -->|"no"| Q2{"finishing something<br/>just started?"}
+    Q2 -->|"yes"| BT["beginBackgroundTask<br/>seconds, not minutes"]
+    Q2 -->|"no"| BGT["BGTaskScheduler<br/>refresh or processing"]

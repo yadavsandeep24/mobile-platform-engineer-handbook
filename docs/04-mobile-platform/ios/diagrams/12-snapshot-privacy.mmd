@@ -1,0 +1,8 @@
+%% iOS — App-switcher privacy
+%% Filename: 12-snapshot-privacy.mmd
+%% Concept: PayFlow covers sensitive content when inactive, so the system snapshot never shows a balance.
+flowchart TB
+    A["balance on screen"] --> I["scene becomes inactive<br/>user opens app switcher"]
+    I --> O["PayFlow draws lock overlay"]
+    O --> S["iOS takes snapshot<br/>shows the overlay"]
+    S --> R["active again · overlay removed"]

@@ -1,0 +1,11 @@
+%% iOS — App states
+%% Filename: 04-app-states.mmd
+%% Concept: An iOS app moves between not running, inactive, active, background and suspended.
+flowchart TB
+    NR["not running"] -->|"launch"| IN["inactive"]
+    IN --> AC["active · receiving events"]
+    AC -->|"Control Center · call"| IN
+    IN -->|"Home · app switch"| BG["background<br/>a few seconds of code"]
+    BG --> SU["suspended<br/>in memory, frozen"]
+    SU -->|"user returns"| IN
+    SU -->|"memory needed"| NR

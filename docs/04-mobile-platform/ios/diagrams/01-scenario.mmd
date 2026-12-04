@@ -1,0 +1,8 @@
+%% iOS — The scenario
+%% Filename: 01-scenario.mmd
+%% Concept: A lesson download must finish and a balance must stay private while the app is suspended or terminated.
+flowchart TB
+    D["Priya taps Download<br/>on a 400 MB lesson"] --> C["switches to Camera"]
+    C --> S["EduVerse suspended<br/>no code runs"]
+    S --> J["jetsam terminates it<br/>to free memory"]
+    J --> Q["is the lesson there<br/>when she returns?"]

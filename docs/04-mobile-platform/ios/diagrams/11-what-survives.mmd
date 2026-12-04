@@ -1,0 +1,9 @@
+%% iOS — What survives which event
+%% Filename: 11-what-survives.mmd
+%% Concept: Memory lives until termination, scene storage survives system termination, files and Keychain survive everything.
+flowchart TB
+    E1["background · suspended"] --> M["memory intact"]
+    E2["jetsam termination"] --> SS["SceneStorage · restoration<br/>small UI state"]
+    E3["force quit · reboot"] --> D["only files · SwiftData<br/>Keychain survive"]
+    M ~~~ SS
+    SS ~~~ D

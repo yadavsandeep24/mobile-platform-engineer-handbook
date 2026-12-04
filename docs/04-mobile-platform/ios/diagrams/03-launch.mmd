@@ -1,0 +1,9 @@
+%% iOS — App launch sequence
+%% Filename: 03-launch.mmd
+%% Concept: dyld loads the binary and frameworks, then UIApplicationMain creates the app and scene and starts the main run loop.
+flowchart TB
+    T["user taps icon"] --> L["kernel creates process<br/>dyld loads binary + frameworks"]
+    L --> M["main · UIApplicationMain"]
+    M --> AD["App delegate<br/>didFinishLaunching"]
+    AD --> SC["scene connects<br/>first view built"]
+    SC --> FR["first frame committed<br/>run loop waits for events"]

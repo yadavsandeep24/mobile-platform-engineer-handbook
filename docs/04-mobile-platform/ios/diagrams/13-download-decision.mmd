@@ -1,0 +1,14 @@
+%% iOS — Design decision: how to download lessons
+%% Filename: 13-download-decision.mmd
+%% Concept: A background URLSession beats extending a foreground session with background task time.
+flowchart TB
+    Start["400 MB lesson must finish<br/>after the app is left"] --> A
+    Start --> B
+    subgraph A["Option A — default session"]
+        A1["beginBackgroundTask<br/>when backgrounded"] --> A2["time runs out ·<br/>download cancelled"]
+    end
+    subgraph B["Option B — background session"]
+        B1["system daemon<br/>does the transfer"] --> B2["survives suspension<br/>and termination"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

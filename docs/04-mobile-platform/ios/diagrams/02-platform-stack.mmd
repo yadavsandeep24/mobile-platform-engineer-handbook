@@ -1,0 +1,8 @@
+%% iOS — The iOS platform stack
+%% Filename: 02-platform-stack.mmd
+%% Concept: An iOS app is Swift code on UIKit or SwiftUI, above Foundation, the core frameworks and the XNU kernel.
+flowchart TB
+    A["your app · Swift / Objective-C"] --> UI["SwiftUI · UIKit"]
+    UI --> F["Foundation · Combine<br/>Swift Concurrency"]
+    F --> CF["core frameworks<br/>Core Animation · Metal · Core ML"]
+    CF --> K["Darwin · XNU kernel<br/>Mach · BSD · sandbox"]

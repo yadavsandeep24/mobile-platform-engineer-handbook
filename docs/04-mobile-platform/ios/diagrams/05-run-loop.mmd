@@ -1,0 +1,9 @@
+%% iOS — The main run loop
+%% Filename: 05-run-loop.mmd
+%% Concept: The main thread sleeps in its run loop until input, timers or dispatched work arrive, then handles them and commits a frame.
+flowchart TB
+    W["sleep in mach_msg<br/>until something arrives"] --> E["touch · timer · main-queue<br/>block · MainActor job"]
+    E --> H["run handlers<br/>on the main thread"]
+    H --> CA["Core Animation commit<br/>before sleeping again"]
+    CA --> W
+    H -->|"over 250 ms"| HG["hang · reported in<br/>Xcode Organizer"]
