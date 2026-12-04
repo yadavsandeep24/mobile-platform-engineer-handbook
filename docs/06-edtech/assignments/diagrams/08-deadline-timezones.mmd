@@ -1,0 +1,8 @@
+%% Assignments — Deadlines Across Time Zones
+%% Filename: 08-deadline-timezones.mmd
+%% Concept: A due date belongs to the school's time zone; it is stored as an instant and displayed in local time.
+flowchart TB
+    D["due 10 Dec 23:59<br/>school zone Asia/Kolkata"] --> I["stored instant<br/>10 Dec 18:29 UTC"]
+    I --> K["student in Kolkata sees<br/>23:59"]
+    I --> B["student in Dubai sees<br/>22:29"]
+    K ~~~ B

@@ -1,0 +1,9 @@
+%% Assignments — Chunked Resumable Upload
+%% Filename: 06-chunked-resume.mmd
+%% Concept: Large files go up in chunks; after a failure, the app asks the server how much it has and continues from there.
+flowchart TB
+    F["file 23 MiB"] --> C1["chunk 1 · 0–5 MiB ✓"]
+    C1 --> C2["chunk 2 · 5–10 MiB ✓"]
+    C2 --> C3["chunk 3 · network drops ✗"]
+    C3 --> Q["ask server: offset?<br/>answer: 10 MiB"]
+    Q --> R["resume at chunk 3"]

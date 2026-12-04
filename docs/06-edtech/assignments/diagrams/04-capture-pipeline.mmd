@@ -1,0 +1,8 @@
+%% Assignments — Capture Pipeline
+%% Filename: 04-capture-pipeline.mmd
+%% Concept: Photos of paper work are cropped, compressed and combined on the device before upload.
+flowchart TB
+    C["camera · 12 MP photo"] --> E["detect page edges<br/>crop and deskew"]
+    E --> Z["downscale and<br/>JPEG compress"]
+    Z --> P["combine pages<br/>into one PDF"]
+    P --> F["save to app storage<br/>before upload starts"]

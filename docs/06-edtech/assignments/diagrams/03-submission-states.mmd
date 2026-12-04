@@ -1,0 +1,12 @@
+%% Assignments — Submission States
+%% Filename: 03-submission-states.mmd
+%% Concept: Each student's submission has its own state machine, separate from the assignment's.
+flowchart TB
+    N["not started"] --> D["draft saved"]
+    D --> S["submitted"]
+    D --> L["submitted late"]
+    S --> G["graded"]
+    L --> G
+    G --> R["returned"]
+    R -->|"resubmission allowed"| S2["resubmitted"]
+    S2 --> G
