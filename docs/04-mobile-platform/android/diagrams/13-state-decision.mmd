@@ -1,0 +1,14 @@
+%% Android — Design decision: where quiz state lives
+%% Filename: 13-state-decision.mmd
+%% Concept: Saving every answer to Room beats relying on saved state alone.
+flowchart TB
+    Start["quiz answers must<br/>survive process death"] --> A
+    Start --> B
+    subgraph A["Option A — saved-state Bundle"]
+        A1["put answers list<br/>in SavedStateHandle"] --> A2["size limits · lost if<br/>user swipes app away"]
+    end
+    subgraph B["Option B — Room + small saved state"]
+        B1["each answer written to Room<br/>index in saved state"] --> B2["survives every kill<br/>and syncs later"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

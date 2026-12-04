@@ -1,0 +1,8 @@
+%% Android — Process priority and the low-memory killer
+%% Filename: 08-process-priority.mmd
+%% Concept: When memory runs low, lmkd kills the least important processes first.
+flowchart TB
+    F["foreground<br/>visible Activity in front"] --> V["visible<br/>partly covered"]
+    V --> SVC["foreground service<br/>e.g. a download"]
+    SVC --> CA["cached<br/>in background, no work"]
+    CA --> K["lmkd kills from<br/>this end first"]

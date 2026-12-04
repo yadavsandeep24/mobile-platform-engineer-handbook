@@ -1,0 +1,10 @@
+%% Android — The scenario
+%% Filename: 01-scenario.mmd
+%% Concept: One quiz screen must survive rotation, backgrounding, process death and a payment hand-off to another app.
+flowchart TB
+    Q["Priya answers question 7<br/>of an EduVerse quiz"] --> R["rotates the phone"]
+    Q --> B["switches to WhatsApp"]
+    Q --> P["pays the exam fee<br/>in a UPI app"]
+    R --> S["same question, same answer?"]
+    B --> S
+    P --> S

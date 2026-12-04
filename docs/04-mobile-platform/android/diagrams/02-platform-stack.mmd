@@ -1,0 +1,10 @@
+%% Android — The Android platform stack
+%% Filename: 02-platform-stack.mmd
+%% Concept: An app is Kotlin code on ART, above the framework, native libraries, HAL and the Linux kernel.
+flowchart TB
+    A["your app · Kotlin / Java / C++"] --> F["Android framework<br/>Activity · View · WorkManager"]
+    F --> RT["ART runtime<br/>DEX · JIT · AOT · GC"]
+    F --> N["native libraries<br/>Skia · SQLite · media"]
+    RT --> H["HAL · hardware drivers"]
+    N --> H
+    H --> K["Linux kernel<br/>processes · memory · Binder"]

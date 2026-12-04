@@ -1,0 +1,8 @@
+%% Android — UPI hand-off with process death
+%% Filename: 12-upi-handoff.mmd
+%% Concept: PayFlow saves the payment id before leaving and asks the server for the outcome on return.
+flowchart TB
+    S["save pendingPaymentId<br/>in SavedStateHandle"] --> L["launch UPI app<br/>via Intent"]
+    L --> K["PayFlow process may<br/>be killed meanwhile"]
+    K --> R["user returns · result<br/>delivered to new Activity"]
+    R --> A["ask server for status<br/>never trust the result Intent"]

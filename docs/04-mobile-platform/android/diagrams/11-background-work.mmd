@@ -1,0 +1,9 @@
+%% Android — Choosing a background mechanism
+%% Filename: 11-background-work.mmd
+%% Concept: Pick the tool by whether work is user-visible, deferrable and must survive restarts.
+flowchart TB
+    W["work to do"] --> Q1{"only while the<br/>screen is open?"}
+    Q1 -->|"yes"| CO["coroutine in viewModelScope"]
+    Q1 -->|"no"| Q2{"must start now and<br/>user is watching?"}
+    Q2 -->|"yes"| FG["foreground service<br/>or expedited work"]
+    Q2 -->|"no"| WM["WorkManager<br/>with constraints"]

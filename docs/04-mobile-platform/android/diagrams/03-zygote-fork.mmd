@@ -1,0 +1,9 @@
+%% Android — Zygote forks app processes
+%% Filename: 03-zygote-fork.mmd
+%% Concept: Every app process is forked from Zygote, sharing preloaded classes copy-on-write.
+flowchart TB
+    Z["Zygote process<br/>ART + preloaded classes<br/>and resources"] -->|"fork"| P1["EduVerse process"]
+    Z -->|"fork"| P2["PayFlow process"]
+    Z -->|"fork"| P3["UPI app process"]
+    P1 --> C["shared pages stay shared<br/>until a process writes them"]
+    P2 --> C

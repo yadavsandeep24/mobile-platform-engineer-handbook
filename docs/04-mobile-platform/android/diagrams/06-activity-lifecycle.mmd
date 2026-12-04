@@ -1,0 +1,12 @@
+%% Android — The Activity lifecycle
+%% Filename: 06-activity-lifecycle.mmd
+%% Concept: Callbacks track whether an Activity exists, is visible, and has focus.
+flowchart TB
+    C["onCreate"] --> S["onStart · visible"]
+    S --> R["onResume · in front"]
+    R -->|"another screen on top"| P["onPause"]
+    P -->|"fully hidden"| ST["onStop"]
+    P -->|"back in front"| R
+    ST -->|"user returns"| S
+    ST -->|"finished or rotated"| D["onDestroy"]
+    ST -->|"low memory"| K["process killed<br/>no callback"]

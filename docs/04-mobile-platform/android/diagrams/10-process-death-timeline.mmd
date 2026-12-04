@@ -1,0 +1,9 @@
+%% Android — Process death walkthrough
+%% Filename: 10-process-death-timeline.mmd
+%% Concept: Priya leaves the quiz, the system kills the process, and the app is rebuilt from saved state and Room.
+flowchart TB
+    A["question 7 shown<br/>index 6 in SavedStateHandle"] --> B["Home pressed · onStop<br/>state Bundle sent to system"]
+    B --> C["lmkd kills cached process"]
+    C --> D["Priya taps EduVerse<br/>in Recents"]
+    D --> E["new process · new Activity<br/>Bundle handed back"]
+    E --> F["ViewModel reads index 6<br/>Room reloads questions"]

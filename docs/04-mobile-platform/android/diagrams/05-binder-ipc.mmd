@@ -1,0 +1,12 @@
+%% Android — Binder IPC
+%% Filename: 05-binder-ipc.mmd
+%% Concept: Apps talk to system services through Binder: a proxy marshals a Parcel, the kernel copies it, a stub runs the call.
+sequenceDiagram
+    participant App as EduVerse
+    participant K as Binder driver
+    participant SS as system_server
+    App->>K: transact(Parcel)
+    K->>SS: copy into its buffer
+    SS->>SS: run on a Binder thread
+    SS-->>K: reply Parcel
+    K-->>App: return result

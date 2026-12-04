@@ -1,0 +1,10 @@
+%% Android — The four app components
+%% Filename: 04-components.mmd
+%% Concept: Activities, services, broadcast receivers and content providers are the entry points the system can start.
+flowchart TB
+    S["system · ActivityManager"] --> A["Activity<br/>a screen the user sees"]
+    S --> SV["Service<br/>work without a screen"]
+    A ~~~ BR["BroadcastReceiver<br/>reacts to system events"]
+    SV ~~~ CP["ContentProvider<br/>shares data across apps"]
+    S --> BR
+    S --> CP

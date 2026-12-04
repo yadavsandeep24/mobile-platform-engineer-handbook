@@ -1,0 +1,9 @@
+%% Android — The main-thread Looper
+%% Filename: 07-looper.mmd
+%% Concept: One thread takes messages from one queue and runs each to completion, so a slow message delays every frame behind it.
+flowchart TB
+    H["Handler.post · input events<br/>Choreographer frames"] --> Q["MessageQueue<br/>sorted by due time"]
+    Q --> L["Looper.loop<br/>take next due message"]
+    L --> RUN["run it on the main thread"]
+    RUN -->|"done"| L
+    RUN -->|"blocks over 5 s on input"| ANR["ANR dialog"]

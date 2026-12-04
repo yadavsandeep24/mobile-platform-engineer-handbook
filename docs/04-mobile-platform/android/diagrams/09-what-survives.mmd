@@ -1,0 +1,9 @@
+%% Android — What survives which event
+%% Filename: 09-what-survives.mmd
+%% Concept: Fields die with the Activity, ViewModel survives configuration changes, saved state and disk survive process death.
+flowchart TB
+    E1["rotation"] --> VM["ViewModel survives"]
+    E2["process death"] --> SS["SavedStateHandle survives<br/>small keys only"]
+    E3["user swipes app away"] --> DB["only disk survives<br/>Room · DataStore"]
+    VM ~~~ SS
+    SS ~~~ DB
