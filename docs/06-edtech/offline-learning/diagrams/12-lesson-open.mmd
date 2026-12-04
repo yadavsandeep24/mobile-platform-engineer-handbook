@@ -1,0 +1,9 @@
+%% Offline Learning — Offline-First Lesson Open
+%% Filename: 12-lesson-open.mmd
+%% Concept: Opening a lesson prefers installed files and falls back to streaming only when online.
+flowchart TB
+    O["open lesson"] --> L{"installed and<br/>verified?"}
+    L -->|"yes"| P["play from disk"]
+    L -->|"no"| N{"online?"}
+    N -->|"yes"| S["stream"]
+    N -->|"no"| M["show 'download<br/>next time you're online'"]

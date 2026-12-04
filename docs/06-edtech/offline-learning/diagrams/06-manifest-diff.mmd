@@ -1,0 +1,9 @@
+%% Offline Learning — Manifest Diff
+%% Filename: 06-manifest-diff.mmd
+%% Concept: Comparing old and new manifests by hash decides what to download, keep and delete.
+flowchart TB
+    O["installed manifest v3"] --> D["compare by<br/>path and sha256"]
+    N["new manifest v4"] --> D
+    D --> K["same hash → keep"]
+    D --> G["new or changed → download"]
+    D --> X["missing in v4 → delete"]

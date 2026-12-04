@@ -1,0 +1,8 @@
+%% Offline Learning — Weekly Wi-Fi Scenario
+%% Filename: 01-scenario.mmd
+%% Concept: A student with connectivity once a week must download the right content, keep it intact, and learn from it offline for days.
+flowchart TB
+    W["Sunday · school Wi-Fi<br/>30 minutes"] --> D["download this<br/>week's lessons"]
+    D --> O["Mon–Sat offline<br/>watch, read, quiz"]
+    O --> S["next Sunday<br/>sync progress, update packs"]
+    S --> D
