@@ -1,0 +1,7 @@
+%% React Native — Fabric's render pipeline
+%% Filename: 05-fabric-pipeline.mmd
+%% Concept: Render builds a new shadow tree, commit lays it out with Yoga, and mount applies the minimal view changes.
+flowchart TB
+    R["render · JS<br/>React reconciles<br/>creates shadow nodes"] --> C["commit<br/>Yoga computes layout<br/>tree becomes next tree"]
+    C --> D["diff old vs new tree"]
+    D --> M["mount · UI thread<br/>create · update · delete views"]

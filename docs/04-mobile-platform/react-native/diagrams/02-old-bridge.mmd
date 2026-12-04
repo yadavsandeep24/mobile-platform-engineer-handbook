@@ -1,0 +1,9 @@
+%% React Native — The old bridge
+%% Filename: 02-old-bridge.mmd
+%% Concept: JavaScript and native code exchanged batched, asynchronous JSON messages over a bridge.
+flowchart TB
+    JS["JS thread<br/>React · app logic"] -->|"JSON batch · async"| BR["bridge"]
+    BR --> NA["native modules<br/>and UI manager"]
+    NA -->|"JSON batch · async"| BR
+    BR --> JS
+    NA --> UI["UI thread<br/>native views"]

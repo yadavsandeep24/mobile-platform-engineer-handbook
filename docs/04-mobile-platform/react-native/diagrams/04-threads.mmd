@@ -1,0 +1,8 @@
+%% React Native — React Native's threads
+%% Filename: 04-threads.mmd
+%% Concept: JavaScript runs on its own thread, native views on the UI thread, and Fabric can lay out on either or a background thread.
+flowchart TB
+    JS["JS thread<br/>render · effects · handlers"] --> SH["shadow tree<br/>Yoga layout · C++"]
+    SH --> UI["UI thread<br/>mount native views · input"]
+    UI -->|"events"| JS
+    JS ~~~ BG["native background threads<br/>modules' async work"]

@@ -1,0 +1,8 @@
+%% React Native — Over-the-air JavaScript updates
+%% Filename: 12-ota.mmd
+%% Concept: A JS bundle can be updated without a store release, but only if it matches the native binary it runs on.
+flowchart TB
+    FIX["JS-only bug fix"] --> PUB["publish bundle<br/>for runtime version 5.2"]
+    PUB --> APP["app on native build 5.2<br/>downloads in background"]
+    APP --> NEXT["applied on next launch"]
+    PUB -.->|"native code changed?"| STORE["needs a store release"]

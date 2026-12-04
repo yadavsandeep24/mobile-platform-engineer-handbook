@@ -1,0 +1,9 @@
+%% React Native — Tap to screen walkthrough
+%% Filename: 10-worked-example.mmd
+%% Concept: A tap on Pay now flows from the UI thread to JS, through render and commit, and back to the UI thread for mount.
+flowchart TB
+    T["tap on UI thread"] --> E["event to JS thread"]
+    E --> S["setState: status pending"]
+    S --> R["render → new shadow nodes"]
+    R --> C["commit · Yoga layout"]
+    C --> M["mount on UI thread<br/>one Text updated · spinner created"]

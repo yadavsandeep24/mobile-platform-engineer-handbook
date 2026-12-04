@@ -1,0 +1,9 @@
+%% React Native — The New Architecture
+%% Filename: 03-new-architecture.mmd
+%% Concept: JSI lets JavaScript call C++ host objects directly; TurboModules and Fabric are built on it.
+flowchart TB
+    JS["JavaScript on Hermes"] --> JSI["JSI · C++ interface<br/>direct calls · shared references"]
+    JSI --> TM["TurboModules<br/>lazy · typed native APIs"]
+    JSI --> FA["Fabric renderer<br/>C++ shadow tree"]
+    TM --> N["Kotlin · Swift · C++"]
+    FA --> V["native views"]

@@ -1,0 +1,8 @@
+%% React Native — Lazy TurboModules
+%% Filename: 07-lazy-modules.mmd
+%% Concept: The old bridge created every native module at startup; TurboModules are created on first use.
+flowchart TB
+    S["app start"] --> E["old bridge: init all modules<br/>Camera · Bluetooth · Payments"]
+    S --> L["TurboModules: init none"]
+    L --> U["first call to Payments"]
+    U --> I["init Payments only"]

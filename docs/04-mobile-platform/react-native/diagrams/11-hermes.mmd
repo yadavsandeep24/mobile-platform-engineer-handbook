@@ -1,0 +1,8 @@
+%% React Native — Hermes ahead-of-time bytecode
+%% Filename: 11-hermes.mmd
+%% Concept: Hermes compiles JavaScript to bytecode at build time, so the app loads bytecode instead of parsing source at launch.
+flowchart TB
+    SRC["TypeScript / JS"] --> MB["Metro bundles"]
+    MB --> HC["hermesc compiles<br/>to bytecode at build"]
+    HC --> APK["bytecode in APK / IPA"]
+    APK --> RUN["launch: memory-map<br/>and run · no parsing"]

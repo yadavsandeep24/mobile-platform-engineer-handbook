@@ -1,0 +1,10 @@
+%% React Native — Codegen
+%% Filename: 08-codegen.mmd
+%% Concept: A typed TypeScript spec generates the native interfaces and C++ glue, so both sides agree at compile time.
+flowchart TB
+    SP["NativeLessonCache.ts<br/>typed Spec"] --> CG["Codegen at build time"]
+    CG --> KT["Java/Kotlin abstract class"]
+    CG --> OC["Objective-C protocol"]
+    CG --> CPP["C++ JSI bindings"]
+    KT --> IMP["you implement<br/>the native methods"]
+    OC --> IMP

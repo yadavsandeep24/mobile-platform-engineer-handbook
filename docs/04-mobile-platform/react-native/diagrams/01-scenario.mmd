@@ -1,0 +1,8 @@
+%% React Native — The scenario
+%% Filename: 01-scenario.mmd
+%% Concept: A PayFlow merchant app built with React Native feels slow on old architecture: late spinners and janky lists.
+flowchart TB
+    T["user taps Pay now"] --> B["JS handler runs"]
+    B --> Q["update waits in<br/>the bridge queue"]
+    Q --> S["spinner appears late<br/>list stutters on scroll"]
+    S --> N["New Architecture:<br/>what changed?"]

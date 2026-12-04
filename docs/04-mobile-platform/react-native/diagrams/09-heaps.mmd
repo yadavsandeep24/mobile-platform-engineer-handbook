@@ -1,0 +1,13 @@
+%% React Native — JS heap and native heap
+%% Filename: 09-heaps.mmd
+%% Concept: JavaScript objects live in the Hermes heap; views, images and native buffers live in the native heap.
+flowchart TB
+    subgraph JSH["Hermes heap · GC"]
+        ST["state · props<br/>React elements · fibers"]
+    end
+    subgraph NH["native heap"]
+        SN["shadow nodes · C++"]
+        VW["views · images<br/>ARC or ART objects"]
+    end
+    ST -->|"JSI references"| SN
+    SN --> VW

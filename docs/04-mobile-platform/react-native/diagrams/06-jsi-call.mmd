@@ -1,0 +1,11 @@
+%% React Native — A synchronous JSI call
+%% Filename: 06-jsi-call.mmd
+%% Concept: JavaScript calls a host function that C++ exposes, and gets the native result in the same call.
+sequenceDiagram
+    participant J as JavaScript
+    participant C as C++ host object
+    participant K as Kotlin module
+    J->>C: LessonCache.cachedBytes
+    C->>K: cachedBytes via JNI
+    K-->>C: 52428800.0
+    C-->>J: number · same call stack

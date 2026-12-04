@@ -1,0 +1,14 @@
+%% React Native — Design decision: signing PayFlow requests
+%% Filename: 13-signing-decision.mmd
+%% Concept: A TurboModule using hardware-backed keys beats implementing signing in JavaScript.
+flowchart TB
+    Start["PayFlow RN SDK must<br/>sign each request"] --> A
+    Start --> B
+    subgraph A["Option A — sign in JS"]
+        A1["private key in JS<br/>memory and storage"] --> A2["key extractable ·<br/>slow crypto in JS"]
+    end
+    subgraph B["Option B — TurboModule"]
+        B1["key in Keystore /<br/>Secure Enclave"] --> B2["never leaves hardware ·<br/>JS gets a signature"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]
