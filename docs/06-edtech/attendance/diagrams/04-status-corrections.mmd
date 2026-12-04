@@ -1,0 +1,9 @@
+%% Attendance — Status and Corrections
+%% Filename: 04-status-corrections.mmd
+%% Concept: Corrections append a new event with a reason instead of editing the old one.
+flowchart TB
+    P["present"] -->|"teacher fixes mistake"| A["absent"]
+    A -->|"arrives late"| L["late"]
+    A -->|"note from guardian"| X["excused"]
+    L --> AU["every change keeps<br/>who · when · reason"]
+    X --> AU

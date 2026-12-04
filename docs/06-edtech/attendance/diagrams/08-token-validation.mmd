@@ -1,0 +1,12 @@
+%% Attendance — Token Validation
+%% Filename: 08-token-validation.mmd
+%% Concept: The server accepts the current window and the previous one to allow for scan and network delay.
+flowchart TB
+    R["check-in arrives<br/>window w, code c"] --> N["server window = n"]
+    N --> A{"w is n or n − 1?"}
+    A -->|"no"| X["reject · expired"]
+    A -->|"yes"| H{"c equals HMAC code<br/>for window w?"}
+    H -->|"no"| X2["reject · invalid"]
+    H -->|"yes"| D{"already checked in?"}
+    D -->|"yes"| I["idempotent · ok"]
+    D -->|"no"| P["record present"]

@@ -1,0 +1,8 @@
+%% Attendance — Morning Roll Call Scenario
+%% Filename: 01-scenario.mmd
+%% Concept: Attendance must be quick for the teacher, correct for the record and timely for parents, even with no network.
+flowchart TB
+    T["teacher · 8-B<br/>roll call in 60 seconds"] --> A["attendance service"]
+    C["college lecture · 120 students<br/>self check-in"] --> A
+    A --> P["parent notified<br/>of absence"]
+    A --> R["percentage and<br/>eligibility reports"]

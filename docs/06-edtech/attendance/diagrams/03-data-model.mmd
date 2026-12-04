@@ -1,0 +1,10 @@
+%% Attendance — Attendance Data Model
+%% Filename: 03-data-model.mmd
+%% Concept: A session holds marks; each mark change is a new event, so the record keeps its own history.
+flowchart TB
+    S["session<br/>8-B · Science · Mon P2"] --> E1["event 1 · Ravi · absent<br/>by Asha 09:42"]
+    S --> E2["event 2 · Ravi · late<br/>by Asha 09:55"]
+    S --> E3["event 3 · Meera · present"]
+    E1 --> V["current view: latest<br/>event per student"]
+    E2 --> V
+    E3 --> V

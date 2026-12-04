@@ -1,0 +1,9 @@
+%% Attendance — Absence Notification
+%% Filename: 10-absence-notification.mmd
+%% Concept: Parents are notified after the session is finalised, not on every tap, so corrections don't cause false alarms.
+flowchart TB
+    M["teacher marks absent"] --> G["grace period<br/>e.g. 10 minutes"]
+    G --> F["session finalised"]
+    F --> C{"still absent?"}
+    C -->|"no"| S["no message"]
+    C -->|"yes"| N["notify guardians with<br/>receives_messages"]

@@ -1,0 +1,8 @@
+%% Attendance — Offline Evidence Trust
+%% Filename: 12-offline-trust.mmd
+%% Concept: Marks captured offline carry device timestamps, so the server treats them as claims to validate, not facts.
+flowchart TB
+    O["mark captured offline<br/>device time 09:41"] --> P["pushed at 13:05"]
+    P --> V{"teacher is assigned<br/>and session exists?"}
+    V -->|"yes"| A["accept · server receive<br/>time recorded too"]
+    V -->|"no"| Q["quarantine for review"]
