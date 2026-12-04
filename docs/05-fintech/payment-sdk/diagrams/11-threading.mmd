@@ -1,0 +1,8 @@
+%% Payment SDK — Threading Contract
+%% Filename: 11-threading.mmd
+%% Concept: Work runs off the main thread; callbacks always return on it.
+
+flowchart TB
+    CALL["merchant calls SDK<br/>on main thread"] --> BG["network, crypto, disk<br/>on background threads"]
+    BG --> MAIN["results posted to<br/>main thread"]
+    MAIN --> CB["merchant callback<br/>safe to update UI"]

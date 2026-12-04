@@ -1,0 +1,13 @@
+%% Payment SDK — SDK Checkout State Machine
+%% Filename: 05-state-machine.mmd
+%% Concept: Every screen and recovery path is a state with explicit transitions.
+
+flowchart TB
+    ID["idle"] --> CO["confirming"]
+    CO --> AC["awaiting action<br/>3DS · UPI app · redirect"]
+    CO --> PO["polling status"]
+    AC --> PO
+    PO --> DN["done · paid / failed"]
+    PO --> PE["pending<br/>handed back to merchant"]
+    CO --> ER["error · retryable"]
+    ER --> CO

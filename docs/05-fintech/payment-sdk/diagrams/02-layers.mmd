@@ -1,0 +1,10 @@
+%% Payment SDK — SDK Layers
+%% Filename: 02-layers.mmd
+%% Concept: A small public surface sits over UI, a core and platform modules.
+
+flowchart TB
+    PUB["public API<br/>small · stable · versioned"] --> UI["UI components<br/>sheet · fields · theming"]
+    PUB --> CORE["core<br/>state machine · networking ·<br/>idempotency · retries"]
+    UI --> CORE
+    CORE --> MOD["platform modules<br/>3DS · UPI · wallets"]
+    CORE --> TEL["telemetry + config"]

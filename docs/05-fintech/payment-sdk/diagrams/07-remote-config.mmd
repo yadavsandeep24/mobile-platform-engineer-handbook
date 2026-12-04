@@ -1,0 +1,9 @@
+%% Payment SDK — Server-Driven Configuration
+%% Filename: 07-remote-config.mmd
+%% Concept: Config fetched at runtime lets PayFlow change behaviour without app releases.
+
+flowchart TB
+    S["SDK starts"] --> C["use cached config<br/>or safe defaults"]
+    C --> F["fetch config in background<br/>signed · versioned"]
+    F --> AP["apply on next checkout"]
+    AP --> KS["kill switches · method order ·<br/>timeouts · copy"]

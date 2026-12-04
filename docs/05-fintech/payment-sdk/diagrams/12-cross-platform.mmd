@@ -1,0 +1,11 @@
+%% Payment SDK — Cross-Platform Wrappers
+%% Filename: 12-cross-platform.mmd
+%% Concept: Flutter and React Native SDKs wrap the native SDKs instead of reimplementing them.
+
+flowchart TB
+    FL["Flutter plugin<br/>Dart API"] --> CH["platform channels"]
+    RN["React Native module<br/>TS API"] --> TM["TurboModule · JSI"]
+    CH --> AND["Android SDK · Kotlin"]
+    CH --> IOS["iOS SDK · Swift"]
+    TM --> AND
+    TM --> IOS

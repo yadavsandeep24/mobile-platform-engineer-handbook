@@ -1,0 +1,9 @@
+%% Payment SDK — The Version Long Tail
+%% Filename: 08-version-tail.mmd
+%% Concept: Merchants update slowly, so old SDK versions stay in use for years.
+
+flowchart TB
+    R["SDK 5.0 released"] --> M["merchants adopt over months"]
+    M --> APPS["their users update apps<br/>over more months"]
+    APPS --> T["months later: many devices<br/>still on 3.x and 4.x"]
+    T --> D["server must support<br/>old versions · kill switches"]

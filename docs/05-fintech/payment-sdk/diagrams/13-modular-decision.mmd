@@ -1,0 +1,15 @@
+%% Payment SDK — Design Decision: One SDK or Modules
+%% Filename: 13-modular-decision.mmd
+%% Concept: Compare a single all-in-one artifact with a small core and optional modules.
+
+flowchart TB
+    Start["PayFlow SDK for<br/>thousands of merchant apps"] --> A
+    Start --> B
+    subgraph A["Option A — one artifact<br/>with every method"]
+        A1["one dependency line"] --> A2["large binary · every<br/>dependency forced on all"]
+    end
+    subgraph B["Option B — core +<br/>optional modules"]
+        B1["merchants add what they use"] --> B2["smaller apps · fewer<br/>conflicts · more to version"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

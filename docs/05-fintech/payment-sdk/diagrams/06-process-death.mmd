@@ -1,0 +1,9 @@
+%% Payment SDK — Surviving Process Death
+%% Filename: 06-process-death.mmd
+%% Concept: The SDK saves just enough state to resume after the OS kills the app.
+
+flowchart TB
+    A["SDK opens UPI app<br/>saves orderId, attemptId, stage"] --> K["OS kills merchant app<br/>to free memory"]
+    K --> R["user returns · app restarts<br/>activity recreated"]
+    R --> RS["SDK restores saved state"]
+    RS --> PO["resume status polling<br/>same attempt, no new payment"]
