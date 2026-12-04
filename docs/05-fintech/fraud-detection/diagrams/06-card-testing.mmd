@@ -1,0 +1,9 @@
+%% Fraud Detection — Card Testing
+%% Filename: 06-card-testing.mmd
+%% Concept: Attackers check stolen numbers with many small payments.
+
+flowchart TB
+    L["list of stolen<br/>card numbers"] --> B["bot tries ₹1–₹10<br/>payments rapidly"]
+    B --> P["approvals reveal<br/>live cards"]
+    P --> U["live cards used<br/>for big fraud elsewhere"]
+    B -.-> SIG["signals: many cards per device,<br/>high decline rate, sequential BINs"]

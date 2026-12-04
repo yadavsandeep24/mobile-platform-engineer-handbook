@@ -1,0 +1,10 @@
+%% Fraud Detection — Defence in Depth
+%% Filename: 02-defense-layers.mmd
+%% Concept: Several independent layers each stop part of the fraud.
+
+flowchart TB
+    D["device integrity<br/>attestation · binding"] --> A["authentication<br/>login · 3DS · UPI PIN"]
+    A --> V["velocity rules<br/>limits per card, device, IP"]
+    V --> ML["ML risk score"]
+    ML --> MR["manual review<br/>for the grey zone"]
+    MR --> PT["post-transaction<br/>disputes feed labels back"]

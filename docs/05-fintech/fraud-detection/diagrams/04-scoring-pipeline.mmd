@@ -1,0 +1,12 @@
+%% Fraud Detection — Real-Time Scoring
+%% Filename: 04-scoring-pipeline.mmd
+%% Concept: Scoring runs inside the checkout latency budget, with a rules fallback.
+
+flowchart TB
+    AT["attempt"] --> FE["fetch features<br/>online store · few ms"]
+    FE --> RU["rules<br/>hard limits"]
+    FE --> MO["model inference<br/>tens of ms budget"]
+    MO -->|"timeout"| FB["fallback: rules only"]
+    RU --> DE["decision"]
+    MO --> DE
+    FB --> DE

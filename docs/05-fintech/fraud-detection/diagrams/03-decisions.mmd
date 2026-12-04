@@ -1,0 +1,9 @@
+%% Fraud Detection — Risk Decisions
+%% Filename: 03-decisions.mmd
+%% Concept: A risk engine doesn't just allow or block; it can ask for more proof.
+
+flowchart TB
+    S["risk score + rules"] --> AL["allow<br/>low risk"]
+    S --> CH["challenge<br/>3DS · OTP · biometric"]
+    S --> RV["review<br/>hold for an analyst"]
+    S --> BL["block<br/>very high risk"]

@@ -1,0 +1,13 @@
+%% Fraud Detection — Velocity Counters
+%% Filename: 05-velocity.mmd
+%% Concept: Counting events per key over sliding windows exposes bursts.
+
+flowchart TB
+    E["attempt: card c1,<br/>device d7, IP i3"] --> K1["attempts per card<br/>last 10 min"]
+    E --> K2["distinct cards per device<br/>last 1 h"]
+    E --> K3["declines per IP<br/>last 5 min"]
+    K1 --> R{"any over limit?"}
+    K2 --> R
+    K3 --> R
+    R -->|"yes"| X["challenge or block"]
+    R -->|"no"| OK["continue to model"]

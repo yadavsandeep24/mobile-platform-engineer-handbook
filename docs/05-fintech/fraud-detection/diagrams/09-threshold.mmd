@@ -1,0 +1,9 @@
+%% Fraud Detection — Choosing a Threshold
+%% Filename: 09-threshold.mmd
+%% Concept: Moving the threshold trades caught fraud against blocked good customers.
+
+flowchart TB
+    S["risk score 0–1"] --> LO["low threshold 0.3<br/>catches more fraud<br/>blocks more good users"]
+    S --> HI["high threshold 0.9<br/>blocks fewer good users<br/>misses more fraud"]
+    LO --> PICK["pick by cost:<br/>fraud loss vs lost sales"]
+    HI --> PICK

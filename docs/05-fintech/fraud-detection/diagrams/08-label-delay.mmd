@@ -1,0 +1,9 @@
+%% Fraud Detection — Delayed and Missing Labels
+%% Filename: 08-label-delay.mmd
+%% Concept: Fraud labels arrive weeks later, and blocked payments never get labels.
+
+flowchart TB
+    T["payment approved<br/>day 0"] --> CB["chargeback<br/>days to weeks later"]
+    CB --> LB["label: fraud"]
+    T2["payment blocked<br/>day 0"] --> NL["no outcome ever observed"]
+    NL --> HO["small random holdout<br/>lets some through to learn"]

@@ -1,0 +1,10 @@
+%% Fraud Detection — The Base-Rate Problem
+%% Filename: 10-base-rate.mmd
+%% Concept: When fraud is rare, even an accurate model flags mostly good customers.
+
+flowchart TB
+    P["100,000 payments<br/>0.1% fraud = 100"] --> F["fraud 100<br/>model catches 90"]
+    P --> G["good 99,900<br/>1% flagged = 999"]
+    F --> FL["flagged: 90 + 999 = 1,089"]
+    G --> FL
+    FL --> PR["precision = 90 / 1,089<br/>≈ 8.3%"]

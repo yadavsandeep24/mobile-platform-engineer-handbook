@@ -1,0 +1,15 @@
+%% Fraud Detection — Design Decision: Block or Step Up
+%% Filename: 13-block-vs-challenge.mmd
+%% Concept: Compare blocking risky payments with challenging them for more proof.
+
+flowchart TB
+    Start["EduVerse card payments<br/>score in the grey zone"] --> A
+    Start --> B
+    subgraph A["Option A — block everything<br/>above a score"]
+        A1["simple, stops fraud"] --> A2["good parents declined ·<br/>lost sales · no learning"]
+    end
+    subgraph B["Option B — step up grey zone,<br/>block only the top"]
+        B1["3DS / OTP for medium risk"] --> B2["fraudsters fail challenge ·<br/>good users pass"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

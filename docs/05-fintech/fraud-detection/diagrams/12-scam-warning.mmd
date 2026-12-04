@@ -1,0 +1,11 @@
+%% Fraud Detection — Warning Before a Scam Payment
+%% Filename: 12-scam-warning.mmd
+%% Concept: Scams are authorized by the victim, so the defence is friction at the right moment.
+
+flowchart TB
+    U["user starts paying<br/>new payee · large amount"] --> R{"risk signals:<br/>new payee, urgency words,<br/>first-time high value"}
+    R -->|"low"| P["pay normally"]
+    R -->|"high"| W["show payee name +<br/>specific scam warning"]
+    W --> C{"user confirms?"}
+    C -->|"yes"| P
+    C -->|"no"| X["payment cancelled"]

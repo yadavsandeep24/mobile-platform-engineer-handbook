@@ -1,0 +1,11 @@
+%% Fraud Detection — Online and Offline Features
+%% Filename: 07-feature-store.mmd
+%% Concept: Training and serving must compute features the same way.
+
+flowchart TB
+    EV["payment events"] --> ST["stream processor"]
+    ST --> ON["online store<br/>latest values · ms reads"]
+    EV --> LK["data lake<br/>full history"]
+    LK --> OFF["offline features<br/>point-in-time correct"]
+    OFF --> TR["model training"]
+    ON --> SV["real-time scoring"]
