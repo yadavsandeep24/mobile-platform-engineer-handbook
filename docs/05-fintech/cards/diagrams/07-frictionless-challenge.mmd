@@ -1,0 +1,11 @@
+%% Cards — Frictionless vs Challenge
+%% Filename: 07-frictionless-challenge.mmd
+%% Concept: The issuer decides whether the cardholder must prove who they are.
+
+flowchart TB
+    R["authentication request<br/>amount · device · history"] --> ACS{"issuer ACS<br/>risk assessment"}
+    ACS -->|"low risk"| FR["frictionless<br/>no user step"]
+    ACS -->|"higher risk"| CH["challenge<br/>OTP · banking-app approval"]
+    CH --> RES["authenticated / failed"]
+    FR --> RES
+    RES --> AUTH["authorization request carries<br/>the authentication result"]

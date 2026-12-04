@@ -1,0 +1,10 @@
+%% Cards — 3-D Secure Components
+%% Filename: 06-3ds-components.mmd
+%% Concept: 3-D Secure adds a direct conversation between merchant side and issuer side.
+
+flowchart TB
+    APP["app · 3DS SDK<br/>collects device data"] --> SRV["3DS Server<br/>merchant / gateway side"]
+    SRV --> DS["Directory Server<br/>run by the card network"]
+    DS --> ACS["ACS · Access Control Server<br/>issuer side · risk decision"]
+    ACS -->|"frictionless or challenge"| DS
+    DS --> SRV

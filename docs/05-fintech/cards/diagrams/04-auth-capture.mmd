@@ -1,0 +1,9 @@
+%% Cards — Authorize, Capture, Settle
+%% Filename: 04-auth-capture.mmd
+%% Concept: Card money moves in three separate steps, often on different days.
+
+flowchart TB
+    AU["authorize<br/>issuer approves, places a hold"] --> CA["capture<br/>merchant claims the amount"]
+    CA --> CL["clearing<br/>network exchanges batch files"]
+    CL --> SE["settlement<br/>funds move issuer → acquirer → merchant"]
+    AU -.->|"never captured"| EX["hold expires<br/>or merchant voids it"]

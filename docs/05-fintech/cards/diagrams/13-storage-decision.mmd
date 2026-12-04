@@ -1,0 +1,15 @@
+%% Cards — Design Decision: Saving Cards
+%% Filename: 13-storage-decision.mmd
+%% Concept: Compare storing card numbers yourself with vault and network tokens.
+
+flowchart TB
+    Start["EduVerse wants<br/>one-tap repeat purchases"] --> A
+    Start --> B
+    subgraph A["Option A — store encrypted PANs<br/>in EduVerse's database"]
+        A1["full control"] --> A2["full PCI scope · breach risk ·<br/>may break local rules"]
+    end
+    subgraph B["Option B — gateway vault +<br/>network tokens"]
+        B1["EduVerse keeps token<br/>+ last 4 digits"] --> B2["tiny scope · survives<br/>card reissue"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

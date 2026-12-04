@@ -1,0 +1,12 @@
+%% Cards — Card Payment States
+%% Filename: 05-card-states.mmd
+%% Concept: Each card operation is a transition with its own rules and limits.
+
+flowchart TB
+    AU["authorized"] --> CA["captured<br/>full or partial"]
+    AU --> VO["voided"]
+    AU --> EX["auth expired"]
+    CA --> RF["refunded<br/>Σ refunds ≤ captured"]
+    CA --> CB["disputed<br/>chargeback"]
+    CB --> WON["merchant wins"]
+    CB --> LOST["cardholder wins"]

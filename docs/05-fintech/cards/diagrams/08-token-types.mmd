@@ -1,0 +1,10 @@
+%% Cards — Three Kinds of Card Tokens
+%% Filename: 08-token-types.mmd
+%% Concept: Gateway tokens, network tokens and device tokens solve different problems.
+
+flowchart TB
+    PAN["real card number · PAN"] --> GT["gateway token<br/>tok_9f… · works only<br/>at that gateway"]
+    PAN --> NT["network token<br/>issued via the card network<br/>for one merchant"]
+    PAN --> DT["device token<br/>Apple Pay · Google Pay<br/>bound to one device"]
+    NT --> CR["each payment carries a<br/>one-time cryptogram"]
+    DT --> CR

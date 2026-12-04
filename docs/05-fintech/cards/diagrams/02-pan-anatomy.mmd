@@ -1,0 +1,9 @@
+%% Cards — Anatomy of a Card Number
+%% Filename: 02-pan-anatomy.mmd
+%% Concept: A PAN is an issuer prefix, an account number and a check digit.
+
+flowchart TB
+    P["PAN · 4111 1111 1111 1111"] --> B["first 6–8 digits<br/>BIN / IIN · identifies the issuer"]
+    P --> AC["middle digits<br/>individual account"]
+    P --> C["last digit<br/>Luhn check digit"]
+    B --> U["used for: brand, card type,<br/>issuing country, routing"]
