@@ -1,0 +1,8 @@
+%% Vector Databases — Product Quantization
+%% Filename: 07-pq.mmd
+%% Concept: PQ splits a vector into sub-vectors and replaces each with a 1-byte codebook ID.
+
+flowchart TB
+    V["768-dim float32<br/>3,072 bytes"] --> S["split into 96 parts<br/>of 8 dims"]
+    S --> C["each part → nearest of<br/>256 codebook entries"]
+    C --> P["96 one-byte codes<br/>96 bytes, 32× smaller"]

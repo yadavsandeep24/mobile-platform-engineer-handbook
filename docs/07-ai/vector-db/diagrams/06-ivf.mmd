@@ -1,0 +1,10 @@
+%% Vector Databases — IVF Index
+%% Filename: 06-ivf.mmd
+%% Concept: IVF clusters vectors around centroids and scans only the lists nearest to the query.
+
+flowchart TB
+    T["training: k-means<br/>nlist centroids"] --> L["each vector goes into<br/>its centroid's list"]
+    Q["query"] --> C["find nprobe<br/>closest centroids"]
+    L ~~~ C
+    C --> S["scan only those lists"]
+    S --> R["top k"]

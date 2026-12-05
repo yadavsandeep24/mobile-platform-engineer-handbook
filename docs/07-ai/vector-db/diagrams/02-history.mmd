@@ -1,0 +1,9 @@
+%% Vector Databases — From Libraries to Databases
+%% Filename: 02-history.mmd
+%% Concept: Vector search grew from exact scans and trees to graph and cluster indexes, then into full databases.
+
+flowchart TB
+    A["exact scan<br/>and k-d trees"] --> B["hashing: LSH<br/>buckets of similar vectors"]
+    B --> C["quantization and IVF<br/>clusters + compressed codes"]
+    C --> D["graph indexes: HNSW<br/>navigable small worlds"]
+    D --> E["vector databases<br/>CRUD, filters, replicas"]

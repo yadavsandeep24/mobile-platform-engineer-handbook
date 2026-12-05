@@ -1,0 +1,11 @@
+%% Vector Databases — Vector Record
+%% Filename: 10-record.mmd
+%% Concept: A vector database row holds an ID, the vector, filterable metadata, and a namespace.
+
+flowchart TB
+    R["record"] --> I["id: chunk-42"]
+    R --> V["vector: 768 floats"]
+    I ~~~ M["metadata: grade, lang,<br/>lessonId, updatedAt"]
+    V ~~~ N["namespace: school-17"]
+    R --> M
+    R --> N
