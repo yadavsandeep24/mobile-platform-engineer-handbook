@@ -1,0 +1,9 @@
+%% Payment SDK — Modular Artifacts
+%% Filename: 04-modules.mmd
+%% Concept: Optional modules keep the core small and dependencies separate.
+
+flowchart TB
+    CORE["payflow-core<br/>required"] --> CARD["payflow-cards<br/>fields + 3DS SDK"]
+    CORE --> UPI["payflow-upi<br/>app detection + launch"]
+    CORE --> WAL["payflow-wallets<br/>Google Pay / Apple Pay"]
+    CORE --> UIK["payflow-ui<br/>drop-in sheet"]

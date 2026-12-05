@@ -1,0 +1,9 @@
+%% Payment Gateway — Checkout Latency Budget
+%% Filename: 10-latency-budget.mmd
+%% Concept: Each hop spends part of a fixed latency budget, so timeouts must nest.
+
+flowchart TB
+    APP["app → merchant → gateway<br/>client timeout ≈ 30 s"] --> GWB["gateway internal<br/>auth · idem · risk ≈ 50 ms"]
+    GWB --> CON["connector → acquirer<br/>timeout ≈ 20 s"]
+    CON --> NET["network → issuer<br/>issuer decision"]
+    NET --> RULE["rule: inner timeout <<br/>outer timeout, so the gateway<br/>answers before the app gives up"]

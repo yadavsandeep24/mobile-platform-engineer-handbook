@@ -1,0 +1,8 @@
+%% Retry — Honouring Retry-After
+%% Filename: 08-retry-after.mmd
+%% Concept: A server that says when to come back should be believed.
+
+flowchart TB
+    R["429 or 503<br/>Retry-After: 30"] --> W["wait at least 30 s<br/>plus jitter"]
+    W --> T["retry with same key"]
+    R2["429 without Retry-After"] --> B["exponential backoff<br/>with jitter"]

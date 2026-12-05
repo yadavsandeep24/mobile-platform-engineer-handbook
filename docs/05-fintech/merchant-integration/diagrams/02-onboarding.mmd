@@ -1,0 +1,10 @@
+%% Merchant Integration — Merchant Onboarding
+%% Filename: 02-onboarding.mmd
+%% Concept: Merchants build in a sandbox, pass verification, then switch to live keys.
+
+flowchart TB
+    S["sign up"] --> SB["sandbox keys<br/>test cards · simulated UPI"]
+    SB --> KYC["business verification<br/>documents · bank account"]
+    KYC --> REV["integration review<br/>go-live checklist"]
+    REV --> LIVE["live keys issued"]
+    LIVE --> MON["monitoring from day one"]

@@ -1,0 +1,9 @@
+%% Retry — Soft and Hard Declines
+%% Filename: 09-declines.mmd
+%% Concept: Some declines may succeed later; others never will.
+
+flowchart TB
+    D["card or bank decline"] --> S["soft decline<br/>issuer unavailable · try later ·<br/>temporary limit"]
+    D --> H["hard decline<br/>stolen card · closed account ·<br/>invalid number"]
+    S --> SR["limited retries later<br/>or another route"]
+    H --> HN["never retry this instrument<br/>ask for another method"]

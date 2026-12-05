@@ -1,0 +1,10 @@
+%% Payment Routing — Exploration and Exploitation
+%% Filename: 06-explore.mmd
+%% Concept: Send most traffic to the best route, and a little to the others to keep learning.
+
+flowchart TB
+    A["new attempt"] --> Q{"explore?<br/>small fraction"}
+    Q -->|"no · most traffic"| BEST["route with best<br/>estimated value"]
+    Q -->|"yes · a few %"| OTH["another eligible route"]
+    BEST --> UPD["update estimates<br/>with the result"]
+    OTH --> UPD

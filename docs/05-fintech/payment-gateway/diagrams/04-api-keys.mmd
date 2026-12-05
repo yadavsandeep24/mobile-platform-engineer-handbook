@@ -1,0 +1,15 @@
+%% Payment Gateway — Publishable and Secret Keys
+%% Filename: 04-api-keys.mmd
+%% Concept: The app holds only a publishable key; the secret key never leaves the merchant backend.
+
+flowchart TB
+    subgraph Phone["on the phone"]
+        App["app + SDK<br/>publishable key pk_…"]
+    end
+    subgraph Server["merchant backend"]
+        MB["secret key sk_…<br/>creates orders · refunds"]
+    end
+    App -->|"order id + client token"| GW["gateway"]
+    MB -->|"secret key"| GW
+    App -->|"asks to create order"| MB
+    Phone ~~~ Server

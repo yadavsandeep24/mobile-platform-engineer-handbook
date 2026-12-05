@@ -1,0 +1,15 @@
+%% Payment Routing — Design Decision: Static Rules or Dynamic Routing
+%% Filename: 13-routing-decision.mmd
+%% Concept: Compare fixed routing rules with success-rate routing plus guardrails.
+
+flowchart TB
+    Start["PayFlow card traffic<br/>three acquirers"] --> A
+    Start --> B
+    subgraph A["Option A — static rules<br/>by BIN and method"]
+        A1["predictable"] --> A2["slow to react ·<br/>misses per-issuer gaps"]
+    end
+    subgraph B["Option B — dynamic scores<br/>+ rules as guardrails"]
+        B1["reacts in minutes"] --> B2["needs exploration,<br/>monitoring, kill switch"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

@@ -1,0 +1,11 @@
+%% Payment Routing — One Payment, Many Routes
+%% Filename: 01-many-routes.mmd
+%% Concept: The same card payment can reach the issuer through several acquirers.
+
+flowchart TB
+    P["card payment ₹1,250<br/>Visa debit · issuer X"] --> R{"router"}
+    R --> A["acquirer A<br/>success 92% · fee 1.8%"]
+    R --> B["acquirer B<br/>success 94% · fee 2.0%"]
+    R --> C["acquirer C<br/>breaker open"]
+    A --> I["issuer X"]
+    B --> I

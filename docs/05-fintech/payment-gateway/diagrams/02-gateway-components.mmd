@@ -1,0 +1,13 @@
+%% Payment Gateway — Gateway Components
+%% Filename: 02-gateway-components.mmd
+%% Concept: A gateway is a set of services around a payment state machine.
+
+flowchart TB
+    API["API layer<br/>auth · validation · idempotency"] --> ORC["orchestrator<br/>payment state machine"]
+    ORC --> RISK["risk check"]
+    ORC --> RT["router"]
+    RT --> CON["connectors<br/>one per bank / network"]
+    ORC --> LED["ledger"]
+    ORC --> WH["webhook dispatcher"]
+    VAULT["card vault"] -.->|"token → card"| CON
+    LED --> REC["settlement +<br/>reconciliation"]

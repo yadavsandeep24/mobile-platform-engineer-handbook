@@ -1,0 +1,16 @@
+%% Merchant Integration — End-to-End Checkout
+%% Filename: 05-checkout-flow.mmd
+%% Concept: The app talks to the merchant backend; money facts come from PayFlow.
+
+sequenceDiagram
+    participant A as App
+    participant M as EduVerse backend
+    participant P as PayFlow
+    A->>M: start checkout(course 42)
+    M->>P: create order (secret key)
+    P-->>M: order id + client token
+    M-->>A: order id + client token
+    A->>P: SDK confirms payment
+    P->>M: webhook order.paid
+    A->>M: get order status
+    M-->>A: paid · course unlocked

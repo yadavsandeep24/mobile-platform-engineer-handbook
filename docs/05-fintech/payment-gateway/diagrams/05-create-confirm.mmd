@@ -1,0 +1,15 @@
+%% Payment Gateway — Create on Server, Confirm on Client
+%% Filename: 05-create-confirm.mmd
+%% Concept: The server fixes the amount; the client only confirms with a short-lived token.
+
+sequenceDiagram
+    participant A as App
+    participant M as Merchant backend
+    participant G as Gateway
+    A->>M: checkout(course 42)
+    M->>G: create order ₹1,250<br/>secret key + idem key
+    G-->>M: order id + client token
+    M-->>A: order id + client token
+    A->>G: confirm(method, token)
+    G-->>A: next action or result
+    G->>M: webhook payment.captured

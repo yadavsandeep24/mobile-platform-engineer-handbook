@@ -1,0 +1,10 @@
+%% Retry — Deadline Propagation
+%% Filename: 07-deadline.mmd
+%% Concept: Each hop retries only while time remains in the caller's deadline.
+
+flowchart TB
+    APP["app deadline: 20 s"] --> MB["backend receives<br/>remaining 19.5 s"]
+    MB --> GW["gateway receives<br/>remaining 18 s"]
+    GW --> Q{"remaining > expected<br/>attempt time?"}
+    Q -->|"yes"| RT["retry"]
+    Q -->|"no"| ST["stop · return unknown<br/>or error now"]

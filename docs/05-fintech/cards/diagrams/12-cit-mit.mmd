@@ -1,0 +1,9 @@
+%% Cards — Customer- and Merchant-Initiated
+%% Filename: 12-cit-mit.mmd
+%% Concept: Saved cards are charged either with the customer present or by the merchant on a schedule.
+
+flowchart TB
+    FIRST["first payment · CIT<br/>customer present, authenticated,<br/>agrees to future charges"] --> SAVE["store token + mandate reference"]
+    SAVE --> CIT["later CIT<br/>customer taps pay again"]
+    SAVE --> MIT["MIT<br/>subscription renewal,<br/>no customer present"]
+    MIT --> RULES["flagged as merchant-initiated,<br/>references the original consent"]

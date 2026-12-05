@@ -1,0 +1,12 @@
+%% Payment Gateway — Resolving a Timeout
+%% Filename: 09-status-inquiry.mmd
+%% Concept: A timed-out bank call is resolved by asking, never by charging again.
+
+flowchart TB
+    T["connector call times out"] --> U["attempt → UNKNOWN"]
+    U --> Q1["status inquiry after 5 s"]
+    Q1 -->|"still unknown"| Q2["inquiry after 30 s, 2 min, 10 min…"]
+    Q1 -->|"final"| F["succeeded / declined"]
+    Q2 -->|"final"| F
+    Q2 -->|"never resolved"| R["settlement file /<br/>reconciliation decides"]
+    F --> W["webhook to merchant"]

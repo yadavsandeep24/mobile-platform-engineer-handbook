@@ -1,0 +1,9 @@
+%% Payment Routing — Expected Value of a Route
+%% Filename: 09-expected-value.mmd
+%% Concept: A slightly more expensive route can earn more if it approves more.
+
+flowchart TB
+    A["route A: p = 0.92<br/>fee 1.8% on ₹1,000"] --> VA["0.92 × 982 = ₹903.44"]
+    B["route B: p = 0.94<br/>fee 2.0% on ₹1,000"] --> VB["0.94 × 980 = ₹921.20"]
+    VA --> P["choose B"]
+    VB --> P

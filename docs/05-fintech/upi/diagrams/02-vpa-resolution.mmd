@@ -1,0 +1,8 @@
+%% UPI — Resolving a UPI ID
+%% Filename: 02-vpa-resolution.mmd
+%% Concept: A UPI ID is an address that the payee's PSP maps to a real bank account.
+
+flowchart TB
+    V["UPI ID · eduverse@payflowbank"] --> H["handle @payflowbank<br/>tells NPCI which PSP"]
+    H --> PSP["payee PSP looks up<br/>its own directory"]
+    PSP --> ACC["linked bank account<br/>never shown to the payer"]

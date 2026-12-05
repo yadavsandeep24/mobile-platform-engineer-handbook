@@ -1,0 +1,11 @@
+%% Retry — When Mobile Apps Retry
+%% Filename: 11-mobile-triggers.mmd
+%% Concept: Apps retry on signals, not on tight loops.
+
+flowchart TB
+    FAIL["request failed · outcome unknown"] --> W["wait for a signal<br/>no tight loop"]
+    W --> T1["network available<br/>NetworkCallback · NWPathMonitor"]
+    T1 ~~~ T2["app back in foreground"]
+    T2 ~~~ T3["background work<br/>WorkManager · BGTaskScheduler"]
+    T3 ~~~ T4["user taps Retry"]
+    T4 --> SAME["same idempotency key<br/>or status check"]

@@ -1,0 +1,9 @@
+%% Merchant Integration — Rotating a Secret Key
+%% Filename: 03-key-rotation.mmd
+%% Concept: Two keys overlap during rotation so nothing breaks.
+
+flowchart TB
+    K1["key A active"] --> GEN["create key B"]
+    GEN --> DEP["deploy B to secrets manager<br/>services pick it up"]
+    DEP --> VER["verify traffic uses B"]
+    VER --> REVOKE["revoke key A"]

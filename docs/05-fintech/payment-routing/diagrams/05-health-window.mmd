@@ -1,0 +1,10 @@
+%% Payment Routing — Measuring Route Health
+%% Filename: 05-health-window.mmd
+%% Concept: Success rate is tracked over a recent window, per route and segment.
+
+flowchart TB
+    E["each attempt result"] --> W["sliding window<br/>last N results per route"]
+    W --> SR["success rate =<br/>approvals / attempts"]
+    E --> EW["or EWMA<br/>rate ← α·result + (1−α)·rate"]
+    SR --> RT["router reads<br/>current estimates"]
+    EW --> RT

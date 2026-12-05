@@ -1,0 +1,15 @@
+%% Idempotency — Design Decision: How to Detect Duplicates
+%% Filename: 13-key-decision.mmd
+%% Concept: Compare deduplicating by request content with client-generated idempotency keys.
+
+flowchart TB
+    Start["PayFlow refunds API<br/>merchants retry on timeouts"] --> A
+    Start --> B
+    subgraph A["Option A — dedupe by<br/>request body hash"]
+        A1["no client changes"] --> A2["two genuine ₹500 refunds<br/>look like one retry"]
+    end
+    subgraph B["Option B — client key<br/>+ body fingerprint"]
+        B1["intent identified exactly"] --> B2["retries safe · misuse<br/>detected as 422"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

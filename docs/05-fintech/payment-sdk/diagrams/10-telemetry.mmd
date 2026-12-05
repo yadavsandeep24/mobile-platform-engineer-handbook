@@ -1,0 +1,9 @@
+%% Payment SDK — Privacy-Safe Telemetry
+%% Filename: 10-telemetry.mmd
+%% Concept: SDK events are redacted, sampled and batched before leaving the device.
+
+flowchart TB
+    EV["SDK event<br/>stage · latency · error code"] --> RD["redact<br/>no PAN, CVV, PIN, PII"]
+    RD --> SM["sample · batch"]
+    SM --> UP["upload when online<br/>small payloads"]
+    UP --> DB["PayFlow dashboards<br/>per SDK version"]

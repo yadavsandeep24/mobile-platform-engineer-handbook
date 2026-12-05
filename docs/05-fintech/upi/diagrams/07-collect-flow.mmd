@@ -1,0 +1,10 @@
+%% UPI — The Collect Flow
+%% Filename: 07-collect-flow.mmd
+%% Concept: In collect, the payee asks and the payer approves inside their UPI app.
+
+flowchart TB
+    U["customer types UPI ID<br/>in merchant checkout"] --> R["payee PSP sends<br/>collect request via NPCI"]
+    R --> N["notification in the<br/>customer's UPI app"]
+    N --> AP{"customer approves<br/>with PIN?"}
+    AP -->|"yes"| DB["debit + credit"]
+    AP -->|"ignores"| EX["request expires"]

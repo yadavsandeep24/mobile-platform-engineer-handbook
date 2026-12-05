@@ -1,0 +1,14 @@
+%% Idempotency — Idempotent and Non-Idempotent Operations
+%% Filename: 02-idempotent-ops.mmd
+%% Concept: Applying an idempotent operation twice leaves the same state as applying it once.
+
+flowchart TB
+    subgraph I["idempotent"]
+        I1["set status = PAID"] --> I2["twice → still PAID"]
+        I3["PUT /profile {name}"] --> I4["twice → same profile"]
+    end
+    subgraph N["not idempotent"]
+        N1["balance += 500"] --> N2["twice → +1000"]
+        N3["POST /payments"] --> N4["twice → two payments"]
+    end
+    I ~~~ N

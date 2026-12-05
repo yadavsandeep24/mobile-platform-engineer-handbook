@@ -1,0 +1,8 @@
+%% Payment SDK — Integration Styles
+%% Filename: 03-integration-styles.mmd
+%% Concept: Merchants choose how much UI the SDK owns.
+
+flowchart TB
+    DI["drop-in sheet<br/>SDK owns all UI"] --> E1["fastest integration<br/>least customization"]
+    EL["elements<br/>SDK fields in merchant layout"] --> E2["custom look,<br/>card data still in SDK views"]
+    HL["headless API<br/>merchant builds all UI"] --> E3["full control,<br/>more work · cards excluded"]

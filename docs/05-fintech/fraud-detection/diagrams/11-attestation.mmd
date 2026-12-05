@@ -1,0 +1,9 @@
+%% Fraud Detection — Device Attestation
+%% Filename: 11-attestation.mmd
+%% Concept: The platform vouches that requests come from a genuine app on a genuine device.
+
+flowchart TB
+    SV["server sends<br/>one-time nonce"] --> APP["app asks platform:<br/>Play Integrity / App Attest"]
+    APP --> PL["platform returns a<br/>signed verdict or assertion"]
+    PL --> SV2["server verifies signature,<br/>nonce, app identity"]
+    SV2 --> RS["result becomes a risk<br/>feature, not the only check"]

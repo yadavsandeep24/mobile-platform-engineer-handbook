@@ -1,0 +1,8 @@
+%% Payment SDK — Dependency Hygiene
+%% Filename: 09-dependencies.mmd
+%% Concept: Every transitive dependency can conflict with the host app's.
+
+flowchart TB
+    APP["merchant app<br/>OkHttp 4.x · Kotlin 1.9"] --> CF{"SDK brings<br/>its own versions?"}
+    CF -->|"pinned, heavy deps"| X["conflicts · duplicate classes ·<br/>bigger app"]
+    CF -->|"few deps, wide ranges,<br/>or internal copies"| OK["builds cleanly"]

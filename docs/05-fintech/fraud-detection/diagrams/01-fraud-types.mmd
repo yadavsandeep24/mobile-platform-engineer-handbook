@@ -1,0 +1,11 @@
+%% Fraud Detection — Kinds of Payment Fraud
+%% Filename: 01-fraud-types.mmd
+%% Concept: Fraud comes from stolen credentials, abused accounts, deceived customers and dishonest merchants.
+
+flowchart TB
+    F["payment fraud"] --> S["stolen card or<br/>account details"]
+    F --> T["account takeover<br/>SIM swap · phished login"]
+    F --> C["card testing<br/>many tiny attempts"]
+    S ~~~ FR["friendly fraud<br/>dispute after delivery"]
+    T ~~~ SC["scams · customer<br/>tricked into paying"]
+    C ~~~ M["merchant fraud<br/>fake or laundering"]

@@ -1,0 +1,10 @@
+%% Cards — Network Token Lifecycle
+%% Filename: 09-network-token.mmd
+%% Concept: A network token survives card reissue because the network updates the mapping.
+
+flowchart TB
+    S["customer saves card<br/>with consent"] --> RQ["token requestor asks<br/>network for a token"]
+    RQ --> IS["issuer approves<br/>token provisioned"]
+    IS --> PAY["each payment: token +<br/>cryptogram"]
+    PAY --> MAP["network maps token → PAN<br/>for the issuer"]
+    IS -.-> UPD["card reissued or expired:<br/>network updates mapping,<br/>token keeps working"]

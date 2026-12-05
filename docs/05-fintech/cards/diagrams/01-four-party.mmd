@@ -1,0 +1,12 @@
+%% Cards — The Four-Party Model
+%% Filename: 01-four-party.mmd
+%% Concept: Card payments connect cardholder, merchant, acquirer and issuer through a card network.
+
+flowchart TB
+    CH["cardholder"] -->|"card details"| M["merchant + gateway"]
+    M --> A["acquirer<br/>merchant's bank"]
+    A --> N["card network<br/>Visa · Mastercard · RuPay …"]
+    N --> I["issuer<br/>cardholder's bank"]
+    I -->|"approve / decline"| N
+    N --> A
+    A --> M

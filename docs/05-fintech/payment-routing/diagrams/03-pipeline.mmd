@@ -1,0 +1,9 @@
+%% Payment Routing — The Routing Pipeline
+%% Filename: 03-pipeline.mmd
+%% Concept: Filter what's allowed, score what's left, pick, and keep a fallback.
+
+flowchart TB
+    IN["attempt: method, BIN,<br/>amount, currency, merchant"] --> F["1 · eligibility filter<br/>supports method? healthy?<br/>contract allows?"]
+    F --> SC["2 · score each route<br/>success × net value"]
+    SC --> SE["3 · select<br/>best, or explore"]
+    SE --> FB["4 · keep ordered fallbacks<br/>for safe failover"]

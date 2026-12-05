@@ -1,0 +1,12 @@
+%% Cards — Chargeback Flow
+%% Filename: 11-chargeback.mmd
+%% Concept: A dispute reverses the money first and asks questions afterwards.
+
+flowchart TB
+    D["cardholder disputes<br/>with issuer"] --> CB["issuer raises chargeback<br/>funds pulled back"]
+    CB --> M["acquirer + gateway<br/>notify merchant"]
+    M --> E{"merchant responds<br/>with evidence?"}
+    E -->|"no"| L["cardholder keeps the money"]
+    E -->|"yes"| R["issuer reviews<br/>representment"]
+    R --> W["merchant wins · funds return"]
+    R --> L

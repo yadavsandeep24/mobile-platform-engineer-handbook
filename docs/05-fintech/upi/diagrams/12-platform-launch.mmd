@@ -1,0 +1,12 @@
+%% UPI — Launching UPI Apps on Android and iOS
+%% Filename: 12-platform-launch.mmd
+%% Concept: Android can hand off a generic intent; iOS needs app-specific schemes and gets no result back.
+
+flowchart TB
+    subgraph AND["Android"]
+        A1["ACTION_VIEW upi://pay<br/>system chooser"] --> A2["activity result<br/>returns a hint string"]
+    end
+    subgraph IOS["iOS"]
+        I1["open an app-specific scheme<br/>declared in Info.plist"] --> I2["no result returned<br/>poll on return to foreground"]
+    end
+    AND ~~~ IOS

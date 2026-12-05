@@ -1,0 +1,10 @@
+%% Payment Routing — Sticky Operations
+%% Filename: 10-sticky.mmd
+%% Concept: Captures, refunds and inquiries must follow the route of the original payment.
+
+flowchart TB
+    O["payment authorized<br/>via acquirer B"] --> C["capture → B"]
+    O --> R["refund → B"]
+    C ~~~ Q["status inquiry → B"]
+    R ~~~ D["disputes arrive<br/>from B"]
+    Q ~~~ NOTE["route read from the<br/>stored attempt, not<br/>re-chosen by the router"]

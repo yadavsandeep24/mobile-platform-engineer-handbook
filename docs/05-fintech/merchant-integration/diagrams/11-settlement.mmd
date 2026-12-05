@@ -1,0 +1,10 @@
+%% Merchant Integration — Settlement Reconciliation
+%% Filename: 11-settlement.mmd
+%% Concept: Bank payouts are matched to settlement reports, and reports to orders.
+
+flowchart TB
+    BANK["bank credit ₹7,879.00<br/>payout po_15"] --> M1{"equals report<br/>net total?"}
+    REP["settlement report po_15<br/>gross − fees − refunds"] --> M1
+    REP --> M2["match each line to<br/>an EduVerse order"]
+    M2 --> OK["matched"]
+    M2 --> EXC["exceptions: unknown order,<br/>amount mismatch, missing"]

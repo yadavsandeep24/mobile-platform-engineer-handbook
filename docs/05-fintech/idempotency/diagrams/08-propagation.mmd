@@ -1,0 +1,10 @@
+%% Idempotency — Propagating Idempotency Downstream
+%% Filename: 08-propagation.mmd
+%% Concept: Each hop derives a stable reference from the one above it.
+
+flowchart TB
+    APP["app key K1"] --> MB["merchant: order for K1"]
+    MB --> GW["gateway: idempotency key<br/>= merchant's key for the order"]
+    GW --> AT["attempt att_44"]
+    AT --> BANK["bank txn ref = att_44<br/>same ref on every retry"]
+    BANK --> Q["bank dedupes by ref,<br/>or gateway inquires by ref"]

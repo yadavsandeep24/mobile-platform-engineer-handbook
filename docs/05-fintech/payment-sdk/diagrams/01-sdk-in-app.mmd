@@ -1,0 +1,11 @@
+%% Payment SDK — The SDK Inside a Merchant App
+%% Filename: 01-sdk-in-app.mmd
+%% Concept: The SDK runs in someone else's app, process and release cycle.
+
+flowchart TB
+    subgraph APP["EduVerse app process"]
+        MC["merchant code<br/>screens · backend calls"] --> SDK["PayFlow SDK<br/>card fields · 3DS · UPI ·<br/>wallets · status"]
+    end
+    SDK --> API["PayFlow APIs<br/>publishable key + client token"]
+    MC --> MB["EduVerse backend<br/>secret key"]
+    MB --> API

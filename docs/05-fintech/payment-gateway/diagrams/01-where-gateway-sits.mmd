@@ -1,0 +1,12 @@
+%% Payment Gateway — Where the Gateway Sits
+%% Filename: 01-where-gateway-sits.mmd
+%% Concept: A gateway turns one merchant API into many bank and network integrations.
+
+flowchart TB
+    App["EduVerse app"] --> MB["EduVerse backend"]
+    MB -->|"one API"| GW["PayFlow gateway"]
+    GW --> C1["card acquirer A"]
+    GW --> C2["card acquirer B"]
+    GW --> U["UPI bank / PSP"]
+    GW --> NB["net banking"]
+    GW --> W["wallets"]

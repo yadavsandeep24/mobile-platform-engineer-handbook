@@ -1,0 +1,9 @@
+%% Retry — Backoff and Jitter Variants
+%% Filename: 05-jitter-variants.mmd
+%% Concept: Different jitter formulas trade spread against minimum wait.
+
+flowchart TB
+    B["base delay b · cap c<br/>attempt n"] --> EX["exponential<br/>min(c, b·2ⁿ)"]
+    EX --> FJ["full jitter<br/>random(0, exp)"]
+    EX --> EJ["equal jitter<br/>exp/2 + random(0, exp/2)"]
+    B --> DJ["decorrelated jitter<br/>min(c, random(b, prev·3))"]

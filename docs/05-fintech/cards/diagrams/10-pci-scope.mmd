@@ -1,0 +1,8 @@
+%% Cards — PCI DSS Scope
+%% Filename: 10-pci-scope.mmd
+%% Concept: The fewer systems that touch card data, the smaller the compliance scope.
+
+flowchart TB
+    Q{"where is the card<br/>number typed?"} -->|"gateway's hosted page<br/>or SDK fields"| SMALL["smallest scope<br/>app and backend never see PAN"]
+    Q -->|"merchant page posts<br/>straight to gateway"| MID["medium scope<br/>page integrity matters"]
+    Q -->|"merchant servers<br/>receive PAN"| BIG["full scope<br/>servers, network, staff, audits"]

@@ -1,0 +1,10 @@
+%% Idempotency — Key and Effect in One Transaction
+%% Filename: 06-same-transaction.mmd
+%% Concept: Committing the key and the business write together makes a crash leave neither or both.
+
+flowchart TB
+    T["BEGIN"] --> K["update key K1 → COMPLETED<br/>store response"]
+    K --> W["insert refund row<br/>post ledger entries"]
+    W --> C["COMMIT"]
+    C --> OK["both visible"]
+    T -.->|"crash before commit"| RB["rollback: neither visible<br/>retry executes cleanly"]

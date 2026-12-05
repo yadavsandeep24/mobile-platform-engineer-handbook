@@ -1,0 +1,13 @@
+%% Retry — Classifying a Failure
+%% Filename: 02-classify.mmd
+%% Concept: Whether to retry depends on what failed and whether the request could have taken effect.
+
+flowchart TB
+    E["request failed"] --> D{"could the server<br/>have acted on it?"}
+    D -->|"no"| S["not sent<br/>retry"]
+    D -->|"maybe"| I{"timeout · has<br/>idempotency key?"}
+    I -->|"yes"| S2["retry,<br/>same key"]
+    I -->|"no"| X["inquire<br/>status"]
+    D -->|"responded"| R{"status code"}
+    R -->|"409 429 503"| S3["retry<br/>after delay"]
+    R -->|"4xx · decline"| N["don't<br/>retry"]

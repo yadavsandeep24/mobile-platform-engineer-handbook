@@ -1,0 +1,9 @@
+%% Idempotency — Idempotency Key Lifecycle
+%% Filename: 03-key-lifecycle.mmd
+%% Concept: A key record moves from in-progress to completed, and expires after its retention window.
+
+flowchart TB
+    A["key not seen"] -->|"first request<br/>insert succeeds"| P["IN_PROGRESS<br/>locked by one worker"]
+    P -->|"work commits"| C["COMPLETED<br/>response stored"]
+    P -->|"worker crashes · lease ends"| A
+    C -->|"retention window ends"| E["EXPIRED · deleted"]

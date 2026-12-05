@@ -1,0 +1,11 @@
+%% UPI — UPI Transaction States
+%% Filename: 09-txn-states.mmd
+%% Concept: Between debit and final confirmation a payment can be pending, and must be resolved.
+
+flowchart TB
+    IN["initiated"] --> PE["pending<br/>awaiting payer or bank"]
+    PE --> SU["success"]
+    PE --> FA["failed"]
+    PE --> DM["deemed / unknown<br/>debit done, credit unconfirmed"]
+    DM --> SU
+    DM --> RV["reversed<br/>money returned to payer"]

@@ -1,0 +1,10 @@
+%% Payment Routing — Safe Failover
+%% Filename: 08-failover.mmd
+%% Concept: Try another route only when the first attempt definitely didn't go through.
+
+flowchart TB
+    F["attempt on route A failed"] --> Q{"what kind of failure?"}
+    Q -->|"not sent / breaker open"| B["retry on route B now"]
+    Q -->|"soft decline,<br/>route-related code"| C["maybe cascade to B<br/>within network rules"]
+    Q -->|"timeout · unknown"| U["no failover yet<br/>inquire on A first"]
+    Q -->|"hard decline"| N["stop · ask for<br/>another method"]

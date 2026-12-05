@@ -1,0 +1,11 @@
+%% Merchant Integration — Merchant Order States
+%% Filename: 04-order-states.mmd
+%% Concept: The merchant's order mirrors payment state but adds fulfilment.
+
+flowchart TB
+    CR["created"] --> AP["awaiting payment"]
+    AP --> PA["paid"]
+    AP --> EX["expired · abandoned"]
+    PA --> FU["fulfilled<br/>course unlocked"]
+    FU --> RF["refunded<br/>access revoked"]
+    PA --> RF
