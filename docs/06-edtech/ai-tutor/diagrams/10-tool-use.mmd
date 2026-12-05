@@ -1,0 +1,8 @@
+%% AI Tutor — Tool Use
+%% Filename: 10-tool-use.mmd
+%% Concept: The model delegates exact work to tools: arithmetic to a calculator, answer checking to the quiz engine.
+flowchart TB
+    Q["'is v = 20 − 4 × 3 right?'"] --> M["model decides<br/>to call a tool"]
+    M --> C["calculator<br/>20 − 4 × 3 = 8"]
+    C --> M2["model explains using<br/>the exact result"]
+    M2 --> R["reply: 'yes, 8 m/s —<br/>here's why'"]

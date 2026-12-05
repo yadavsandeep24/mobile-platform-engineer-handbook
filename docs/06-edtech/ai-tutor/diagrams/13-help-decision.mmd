@@ -1,0 +1,14 @@
+%% AI Tutor — Help Style Decision
+%% Filename: 13-help-decision.mmd
+%% Concept: Comparing direct answers with Socratic hints for homework help.
+flowchart TB
+    Start["student pastes a<br/>homework question"] --> A
+    Start --> B
+    subgraph A["Option A — direct answer"]
+        A1["full solution<br/>instantly"] --> A2["homework done,<br/>nothing learned"]
+    end
+    subgraph B["Option B — hint ladder"]
+        B1["ask, nudge, hint,<br/>worked step"] --> B2["student does the<br/>thinking"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

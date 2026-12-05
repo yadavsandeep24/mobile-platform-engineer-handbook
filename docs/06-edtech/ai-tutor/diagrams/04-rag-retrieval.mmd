@@ -1,0 +1,8 @@
+%% AI Tutor — Version-Aware Retrieval
+%% Filename: 04-rag-retrieval.mmd
+%% Concept: The tutor retrieves only from the course version the student is enrolled in, so explanations match what they were taught.
+flowchart TB
+    Q["question + lesson<br/>+ video timestamp"] --> E["embed query"]
+    E --> V["vector search<br/>filter: course v3,<br/>unlocked lessons"]
+    V --> C["top chunks with<br/>source IDs"]
+    C --> P["prompt cites<br/>lesson 4 · 06:42"]

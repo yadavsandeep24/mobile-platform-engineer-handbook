@@ -1,0 +1,8 @@
+%% AI Tutor — Streaming Responses
+%% Filename: 09-streaming.mmd
+%% Concept: Tokens stream to the app as they are generated, so the student sees the answer forming within a second or two.
+flowchart TB
+    S["server generates<br/>token by token"] --> E["SSE or WebSocket<br/>'data: chunk'"]
+    E --> A["app appends text<br/>as it arrives"]
+    A --> X{"student taps Stop?"}
+    X -->|"yes"| C["cancel request ·<br/>server stops generating"]
