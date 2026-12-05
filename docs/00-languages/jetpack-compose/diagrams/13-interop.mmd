@@ -1,0 +1,13 @@
+%% Jetpack Compose — Interop Between Views and Compose
+%% Filename: 13-interop.mmd
+%% Concept: ComposeView hosts Compose inside a View hierarchy; AndroidView hosts a View inside Compose.
+flowchart TB
+    subgraph X["Views app migrating screen by screen"]
+        ACT["Activity · XML layout"] --> CV["ComposeView<br/>setContent"]
+        CV --> NEW["new Compose screen"]
+    end
+    subgraph Y["Compose app reusing a View"]
+        CS["Compose screen"] --> AV["AndroidView<br/>factory · update"]
+        AV --> OLD["legacy View<br/>CalendarView · MapView"]
+    end
+    X ~~~ Y

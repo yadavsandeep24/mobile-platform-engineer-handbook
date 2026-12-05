@@ -1,0 +1,10 @@
+%% Jetpack Compose — What the Compiler Plugin Does
+%% Filename: 02-compiler-plugin.mmd
+%% Concept: The Compose compiler plugin rewrites every @Composable function so the runtime can record, compare and restart it.
+flowchart TB
+    S["@Composable fun Greeting with name"] --> P["Compose compiler plugin<br/>Kotlin compiler phase"]
+    P --> A["1 · adds hidden parameters<br/>$composer · $changed"]
+    A --> G["2 · wraps the body in a group<br/>keyed by call-site position"]
+    G --> K["3 · emits a skip check<br/>were the inputs unchanged?"]
+    K --> R["4 · registers a restart lambda<br/>to rerun only this function"]
+    R --> OUT["bytecode the runtime can<br/>record into the slot table"]

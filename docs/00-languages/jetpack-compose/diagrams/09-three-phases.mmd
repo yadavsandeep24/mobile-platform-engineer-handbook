@@ -1,0 +1,9 @@
+%% Jetpack Compose — The Three Phases and Deferred State Reads
+%% Filename: 09-three-phases.mmd
+%% Concept: Where a state is read decides which phases rerun when it changes.
+flowchart TB
+    P1["1 · Composition<br/>what to show"] --> P2["2 · Layout<br/>measure and place"]
+    P2 --> P3["3 · Drawing<br/>pixels on a canvas"]
+    R1["read in a composable body<br/>Modifier.offset with x.dp"] -.->|"change reruns 1 · 2 · 3"| P1
+    R2["read in a layout lambda<br/>Modifier.offset with IntOffset lambda"] -.->|"change reruns 2 · 3"| P2
+    R3["read in a draw lambda<br/>drawBehind · graphicsLayer"] -.->|"change reruns 3 only"| P3

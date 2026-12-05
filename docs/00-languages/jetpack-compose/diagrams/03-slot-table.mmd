@@ -1,0 +1,13 @@
+%% Jetpack Compose — The Slot Table and Positional Memoization
+%% Filename: 03-slot-table.mmd
+%% Concept: The slot table stores groups in call order; remembered values are found again by their position.
+flowchart TB
+    T["slot table · flat array of groups"] --> G1["group QuizScreen · key 1201"]
+    G1 --> S1["slot: seconds = 30"]
+    G1 --> G2["group remember · key 1207"]
+    G2 --> S2["slot: MutableState answer"]
+    G2 --> G3["group Header · key 1215"]
+    G3 --> S3["slot: title = Fractions"]
+    G3 --> G4["group Timer · key 1222"]
+    G4 --> S4["slot: seconds = 30"]
+    G4 --> N["next run walks the same order<br/>same position = same value"]

@@ -1,0 +1,14 @@
+%% Jetpack Compose — Constraints Down, Sizes Up, Placement Last
+%% Filename: 11-constraints.mmd
+%% Concept: Layout is a single pass: parents pass constraints down, children report sizes up, then parents place children.
+sequenceDiagram
+    participant P as Column
+    participant A as Text title
+    participant B as Button Pay
+    P->>A: measure · maxWidth 360
+    A-->>P: size 200 x 24
+    P->>B: measure · maxWidth 360
+    B-->>P: size 120 x 48
+    Note over P: own size = 200 x 72
+    P->>A: place at y 0
+    P->>B: place at y 24

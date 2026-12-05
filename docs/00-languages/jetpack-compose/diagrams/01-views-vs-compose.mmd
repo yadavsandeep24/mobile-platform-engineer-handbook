@@ -1,0 +1,15 @@
+%% Jetpack Compose — Imperative Views vs Declarative Compose
+%% Filename: 01-views-vs-compose.mmd
+%% Concept: Views are mutated step by step; Compose re-describes the UI from state and the runtime applies the difference.
+flowchart TB
+    subgraph V["Android Views — imperative"]
+        V1["inflate XML<br/>view objects"] --> V2["findViewById"]
+        V2 --> V3["on each event: setText ·<br/>setVisibility by hand"]
+        V3 --> V4["UI = sum of all<br/>past mutations"]
+    end
+    subgraph C["Compose — declarative"]
+        C1["state: QuizUiState"] --> C2["QuizScreen with state<br/>describes the UI"]
+        C2 --> C3["runtime diffs the description<br/>updates only what changed"]
+        C3 --> C4["UI = f of current state"]
+    end
+    V4 ~~~ C1

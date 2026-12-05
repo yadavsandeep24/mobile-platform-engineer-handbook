@@ -1,0 +1,13 @@
+%% Jetpack Compose — Can This Call Be Skipped?
+%% Filename: 05-skip-decision.mmd
+%% Concept: During recomposition a call is skipped when every argument compares equal to the value stored last time.
+flowchart TB
+    C["recomposing parent<br/>reaches Child with args"] --> Q1{"parameter stability?"}
+    Q1 -->|"stable"| EQ["compare with equals"]
+    Q1 -->|"unstable · strong skipping"| ID["compare by identity ==="]
+    Q1 -->|"uncertain · interfaces"| RT["decided at runtime"]
+    EQ --> Q2{"all args unchanged?"}
+    ID --> Q2
+    RT --> Q2
+    Q2 -->|"yes"| SK["skip · reuse old output"]
+    Q2 -->|"no"| RE["run Child again"]
