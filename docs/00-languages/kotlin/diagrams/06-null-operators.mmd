@@ -1,0 +1,10 @@
+%% Kotlin — Null Safety Operators
+%% Filename: 06-null-operators.mmd
+%% Concept: A nullable value must be handled before use: safe call, Elvis, smart cast after a check, or the not-null assertion that may throw.
+flowchart TB
+    V["phone: String?"] --> SC["phone?.length<br/>Int? — null if phone is null"]
+    V --> EL["phone ?: 'none'<br/>default when null"]
+    V --> IF["if (phone != null)<br/>smart cast to String"]
+    V --> BB["phone!!<br/>String, or throws NPE"]
+    SC ~~~ EL
+    IF ~~~ BB

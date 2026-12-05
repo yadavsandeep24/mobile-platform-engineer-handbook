@@ -1,0 +1,14 @@
+%% Kotlin — Design Decision: Callbacks or Flow for SDK Status
+%% Filename: 14-sdk-api-decision.mmd
+%% Concept: A Flow-first API with a thin callback adapter gives Kotlin callers structured concurrency without abandoning Java callers.
+flowchart TB
+    Start["PayFlow SDK:<br/>payment status updates"] --> A
+    Start --> B
+    subgraph A["Option A — listener callbacks only"]
+        A1["works from Java"] --> A2["manual unregister<br/>leaks, threading bugs"]
+    end
+    subgraph B["Option B — Flow + callback adapter"]
+        B1["Flow cancels with scope"] --> B2["adapter returns<br/>a Cancellable for Java"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

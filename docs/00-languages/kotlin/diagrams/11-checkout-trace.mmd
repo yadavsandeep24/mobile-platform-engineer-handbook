@@ -1,0 +1,13 @@
+%% Kotlin — Tracing a Structured Checkout
+%% Filename: 11-checkout-trace.mmd
+%% Concept: Two async children run in parallel inside coroutineScope; when one fails, the scope cancels the other and rethrows.
+sequenceDiagram
+    participant S as checkout scope
+    participant F as fraud
+    participant R as route
+    S->>F: async
+    S->>R: async
+    F-->>S: throws at 100 ms
+    S->>R: cancel
+    R-->>S: cancelled
+    Note over S: rethrows to caller

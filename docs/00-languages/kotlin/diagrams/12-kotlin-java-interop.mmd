@@ -1,0 +1,11 @@
+%% Kotlin — Designing Kotlin APIs for Java Callers
+%% Filename: 12-kotlin-java-interop.mmd
+%% Concept: Jvm annotations and callback adapters make a Kotlin API look natural from Java.
+flowchart TB
+    K["Kotlin API"] --> O["default params<br/>@JvmOverloads"]
+    K --> S["companion fun<br/>@JvmStatic"]
+    K --> F["constants<br/>const / @JvmField"]
+    O ~~~ T
+    F ~~~ SU
+    K --> T["throws IOException<br/>@Throws"]
+    K --> SU["suspend fun<br/>callback adapter"]

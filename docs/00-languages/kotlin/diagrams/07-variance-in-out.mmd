@@ -1,0 +1,10 @@
+%% Kotlin — Declaration-Site Variance
+%% Filename: 07-variance-in-out.mmd
+%% Concept: out makes a type a producer and covariant; in makes it a consumer and contravariant.
+flowchart TB
+    O["Source&lt;out T&gt;<br/>T only returned"] --> O1["Source&lt;CardPayment&gt;<br/>is a Source&lt;Payment&gt;"]
+    I["Sink&lt;in T&gt;<br/>T only accepted"] --> I1["Sink&lt;Payment&gt;<br/>is a Sink&lt;CardPayment&gt;"]
+    O1 ~~~ L
+    I1 ~~~ M
+    L["List&lt;out E&gt;<br/>read-only"] --> L1["List&lt;CardPayment&gt;<br/>is a List&lt;Payment&gt;"]
+    M["MutableList&lt;E&gt;<br/>invariant"] --> M1["no subtyping"]

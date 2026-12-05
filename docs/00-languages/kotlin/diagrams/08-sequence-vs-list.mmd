@@ -1,0 +1,11 @@
+%% Kotlin — Eager Lists vs Lazy Sequences
+%% Filename: 08-sequence-vs-list.mmd
+%% Concept: List operations build a full intermediate list per step; sequences push one element through every step and can stop early.
+flowchart TB
+    subgraph L["List: eager"]
+        L1["map all n<br/>new list"] --> L2["filter all n<br/>new list"] --> L3["first()"]
+    end
+    subgraph S["Sequence: lazy"]
+        S1["element 1 → map → filter ✗"] --> S2["element 2 → map → filter ✗"] --> S3["... element k → filter ✓<br/>stop"]
+    end
+    L ~~~ S

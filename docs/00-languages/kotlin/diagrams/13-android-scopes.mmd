@@ -1,0 +1,9 @@
+%% Kotlin — Coroutine Scopes on Android
+%% Filename: 13-android-scopes.mmd
+%% Concept: Pick the scope whose lifetime matches the work, so it is cancelled exactly when it stops being useful.
+flowchart TB
+    W["work to run"] --> Q{"how long<br/>must it live?"}
+    Q -->|"while UI is visible"| L["lifecycleScope +<br/>repeatOnLifecycle"]
+    Q -->|"across rotation,<br/>until screen closes"| V["viewModelScope"]
+    Q -->|"must finish even if<br/>app is killed"| WM["WorkManager<br/>CoroutineWorker"]
+    Q -->|"whole process"| AP["app-level scope<br/>injected, SupervisorJob"]

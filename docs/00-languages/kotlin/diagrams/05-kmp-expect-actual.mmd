@@ -1,0 +1,8 @@
+%% Kotlin — Kotlin Multiplatform expect/actual
+%% Filename: 05-kmp-expect-actual.mmd
+%% Concept: Shared code declares an expect API; each platform source set supplies the actual implementation.
+flowchart TB
+    C["commonMain<br/>expect fun deviceId(): String<br/>shared business logic"] --> A["androidMain<br/>actual fun deviceId()<br/>uses Android APIs"]
+    C --> I["iosMain<br/>actual fun deviceId()<br/>uses Foundation / UIKit"]
+    A --> AA["Android app<br/>Kotlin, JVM bytecode"]
+    I --> IA["iOS app<br/>Swift calls the framework"]

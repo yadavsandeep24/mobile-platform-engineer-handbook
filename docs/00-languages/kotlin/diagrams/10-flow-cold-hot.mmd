@@ -1,0 +1,13 @@
+%% Kotlin — Cold Flows vs Hot StateFlow
+%% Filename: 10-flow-cold-hot.mmd
+%% Concept: A cold Flow runs its producer once per collector; a StateFlow holds one current value shared by every collector.
+flowchart TB
+    subgraph Cold["cold: flow builder"]
+        F["flow - emit 3,2,1,0"] --> A1["collector A<br/>own run"]
+        F --> B1["collector B<br/>own run"]
+    end
+    subgraph Hot["hot: MutableStateFlow"]
+        S["value = 'processing'"] --> A2["collector A<br/>latest value"]
+        S --> B2["collector B<br/>latest value"]
+    end
+    Cold ~~~ Hot

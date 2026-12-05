@@ -1,0 +1,11 @@
+%% Kotlin — What Kotlin Features Compile To
+%% Filename: 03-compiles-to.mmd
+%% Concept: Most Kotlin conveniences are compiler-generated JVM code, so Java can call them and ART runs them without a special runtime.
+flowchart TB
+    D["data class Lesson"] --> D1["equals · hashCode · toString<br/>copy · componentN"]
+    D1 ~~~ E
+    E["fun String.maskCard()"] --> E1["static maskCard(String)<br/>in a FileKt class"]
+    E1 ~~~ N
+    N["non-null param: String"] --> N1["Intrinsics null check<br/>at public entry"]
+    N1 ~~~ C
+    C["companion object"] --> C1["static Companion field<br/>holding a singleton"]
