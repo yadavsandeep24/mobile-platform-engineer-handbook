@@ -1,0 +1,9 @@
+%% On-Device AI — How On-Device ML Evolved
+%% Filename: 02-history.mmd
+%% Concept: Mobile ML moved from cloud-only to bundled small models, hardware accelerators, and OS-provided models.
+
+flowchart TB
+    A["cloud-only ML<br/>send everything to servers"] --> B["mobile runtimes<br/>TensorFlow Lite, Core ML"]
+    B --> C["neural accelerators<br/>NPUs in phones"]
+    C --> D["ready-made APIs<br/>ML Kit, Vision, NaturalLanguage"]
+    D --> E["small on-device LLMs<br/>and OS-provided models"]

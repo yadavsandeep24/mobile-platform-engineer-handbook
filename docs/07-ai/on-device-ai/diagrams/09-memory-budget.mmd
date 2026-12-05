@@ -1,0 +1,10 @@
+%% On-Device AI — Memory Budget
+%% Filename: 09-memory-budget.mmd
+%% Concept: On-device memory is weights plus activations plus, for language models, the KV cache.
+
+flowchart TB
+    T["app memory budget"] --> W["weights<br/>params × bytes"]
+    T --> A["activations<br/>intermediate tensors"]
+    W ~~~ K["KV cache for LLMs<br/>grows per token"]
+    T --> K
+    K --> O["exceed it → OS<br/>terminates the app"]

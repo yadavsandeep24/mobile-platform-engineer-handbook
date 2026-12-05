@@ -1,0 +1,10 @@
+%% AI Agents — Agent Loop
+%% Filename: 01-agent-loop.mmd
+%% Concept: An agent repeats: the model chooses an action, the app runs it, and the result goes back to the model.
+
+flowchart TB
+    G["goal from user"] --> M["model decides<br/>next step"]
+    M -->|"tool call"| X["app validates and<br/>runs the tool"]
+    X --> O["observation added<br/>to the transcript"]
+    O --> M
+    M -->|"final answer"| F["reply to user"]

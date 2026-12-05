@@ -1,0 +1,9 @@
+%% AI Agents — Human Confirmation
+%% Filename: 07-confirmation.mmd
+%% Concept: Side-effecting actions pause the agent until a person approves the exact effect.
+
+flowchart TB
+    M["model proposes<br/>create 2 reminders"] --> S["server stores pending<br/>action with actionId"]
+    S --> U["app shows exact effect"]
+    U -->|"approve"| E["execute once<br/>actionId = idempotency key"]
+    U -->|"reject"| N["tell the model: declined"]

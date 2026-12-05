@@ -1,0 +1,8 @@
+%% Embeddings — Storage per Million Vectors
+%% Filename: 11-storage.mmd
+%% Concept: Vector precision trades memory against accuracy; numbers are for one million 768-dim vectors.
+
+flowchart TB
+    F["float32<br/>4 bytes/dim → 3.07 GB"] --> I["int8<br/>1 byte/dim → 768 MB"]
+    I --> B["binary<br/>1 bit/dim → 96 MB"]
+    B --> T["smaller = less exact<br/>rescore top results"]

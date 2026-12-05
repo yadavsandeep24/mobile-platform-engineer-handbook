@@ -1,0 +1,11 @@
+%% AI Agents — Agent Run Record
+%% Filename: 09-run-record.mmd
+%% Concept: Each run is logged with its steps, tool calls, approvals, cost, and outcome.
+
+flowchart TB
+    R["run record"] --> G["runId, user, goal"]
+    R --> S["steps: model turns,<br/>tool calls, results"]
+    G ~~~ A["approvals and<br/>actionIds"]
+    S ~~~ C["tokens, latency,<br/>outcome"]
+    R --> A
+    R --> C

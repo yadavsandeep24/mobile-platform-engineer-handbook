@@ -1,0 +1,15 @@
+%% Embeddings — Where Embeddings Are Used
+%% Filename: 12-uses.mmd
+%% Concept: One vector representation powers search, caching, recommendations, deduplication, and classification.
+
+flowchart TB
+    E["embeddings"] --> S["semantic search"]
+    E --> R["RAG retrieval"]
+    S ~~~ C["semantic cache"]
+    R ~~~ P["similar-item<br/>recommendations"]
+    E --> C
+    E --> P
+    C ~~~ D["duplicate detection"]
+    P ~~~ K["clustering and<br/>classification"]
+    E --> D
+    E --> K

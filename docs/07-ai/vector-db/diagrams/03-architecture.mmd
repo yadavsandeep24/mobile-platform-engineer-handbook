@@ -1,0 +1,12 @@
+%% Vector Databases — Vector Database Architecture
+%% Filename: 03-architecture.mmd
+%% Concept: Writes embed and index records; queries embed, filter, search the index, and return IDs with metadata.
+
+flowchart TB
+    W["new lesson chunk"] --> E1["embed"]
+    E1 --> S["store: id, vector,<br/>metadata, namespace"]
+    S --> X["ANN index"]
+    Q["search query"] --> E2["embed"]
+    E2 --> F["apply filters<br/>grade, language, tenant"]
+    F --> X
+    X --> R["top-k ids + scores<br/>+ metadata"]

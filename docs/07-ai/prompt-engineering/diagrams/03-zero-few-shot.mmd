@@ -1,0 +1,8 @@
+%% Prompt Engineering — Zero-Shot vs Few-Shot
+%% Filename: 03-zero-few-shot.mmd
+%% Concept: Zero-shot relies on instructions alone; few-shot adds worked examples that fix format and style.
+
+flowchart TB
+    Z["zero-shot<br/>instruction only"] --> Z1["short, cheap<br/>format may drift"]
+    F["few-shot<br/>instruction + 2–5 examples"] --> F1["consistent format<br/>more tokens per call"]
+    Z1 ~~~ F1

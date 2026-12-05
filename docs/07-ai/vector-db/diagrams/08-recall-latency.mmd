@@ -1,0 +1,9 @@
+%% Vector Databases — Recall vs Latency
+%% Filename: 08-recall-latency.mmd
+%% Concept: Search parameters trade recall for speed; the right point is chosen by measurement.
+
+flowchart TB
+    K["knob: ef or nprobe"] --> L["low<br/>fast, lower recall"]
+    K --> H["high<br/>slower, recall → 100%"]
+    L --> M["measure recall@k against<br/>exact search on real queries"]
+    H --> M

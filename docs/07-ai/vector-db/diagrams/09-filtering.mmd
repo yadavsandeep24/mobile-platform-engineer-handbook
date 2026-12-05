@@ -1,0 +1,9 @@
+%% Vector Databases — Pre-Filter vs Post-Filter
+%% Filename: 09-filtering.mmd
+%% Concept: Filtering after ANN search can return fewer than k results; filtering during search keeps k.
+
+flowchart TB
+    Q["top 10, grade 8 only"] --> P["post-filter<br/>search 10, then drop non-grade-8"]
+    Q --> F["filter during search<br/>only grade-8 candidates"]
+    P --> P2["may return 3 results"]
+    F --> F2["returns 10 results"]

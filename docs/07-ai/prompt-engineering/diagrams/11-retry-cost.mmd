@@ -1,0 +1,8 @@
+%% Prompt Engineering — Repair Cost
+%% Filename: 11-retry-cost.mmd
+%% Concept: With failure rate f and one repair, expected calls are 1 + f and final failures are about f².
+
+flowchart TB
+    F["per-attempt failure rate f"] --> A["f = 2% → 1.02 calls<br/>0.04% fail"]
+    A --> B["f = 8% → 1.08 calls<br/>0.64% fail"]
+    B --> C["f = 20% → 1.2 calls<br/>4% fail"]

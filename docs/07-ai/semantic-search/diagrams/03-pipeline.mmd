@@ -1,0 +1,12 @@
+%% Semantic Search — Search Pipeline
+%% Filename: 03-pipeline.mmd
+%% Concept: A query is understood, candidates come from lexical and dense retrieval, then fusion, re-ranking, and rules.
+
+flowchart TB
+    Q["query"] --> U["understand<br/>normalise, language, spelling"]
+    U --> L["lexical: BM25<br/>inverted index"]
+    U --> D["dense: embedding<br/>ANN index"]
+    L --> F["fuse: RRF"]
+    D --> F
+    F --> R["re-rank top 50<br/>cross-encoder"]
+    R --> B["filters and rules<br/>grade, freshness"]

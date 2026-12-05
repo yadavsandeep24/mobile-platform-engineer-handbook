@@ -1,0 +1,15 @@
+%% Vector Databases — Store Choice Decision
+%% Filename: 13-decision.mmd
+%% Concept: Compares adding a vector extension to the existing database with running a dedicated vector database.
+
+flowchart TB
+    Start["2 M lesson chunks<br/>already in Postgres"] --> A
+    Start --> B
+    subgraph A["Option A — vector extension in Postgres"]
+        A1["vectors next to rows"] --> A2["one system, joins, backups<br/>enough at this scale"]
+    end
+    subgraph B["Option B — dedicated vector DB"]
+        B1["new service"] --> B2["more scale and features<br/>sync and ops burden"]
+    end
+    A ~~~ B
+    A --> Pick["Choose A now<br/>revisit at scale"]

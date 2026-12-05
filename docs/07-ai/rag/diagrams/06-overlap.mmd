@@ -1,0 +1,8 @@
+%% Retrieval-Augmented Generation — Chunk Overlap
+%% Filename: 06-overlap.mmd
+%% Concept: Overlapping windows keep sentences near a boundary intact in at least one chunk.
+
+flowchart TB
+    W["12,000-token lesson"] --> C1["chunk 1: tokens 0–399"]
+    C1 --> C2["chunk 2: tokens 350–749<br/>50-token overlap"]
+    C2 --> N["… 35 chunks in total<br/>≈ 14% extra storage"]

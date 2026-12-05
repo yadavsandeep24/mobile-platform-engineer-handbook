@@ -1,0 +1,8 @@
+%% AI Agents — Transcript Growth
+%% Filename: 11-token-growth.mmd
+%% Concept: Every step re-sends the growing transcript, so total input tokens grow roughly with the square of the steps.
+
+flowchart TB
+    B["step input = 1,200 + 400 × (k − 1)"] --> A["5 steps → 10,000 tokens"]
+    A --> C["10 steps → 30,000 tokens"]
+    C --> D["20 steps → 100,000 tokens<br/>cap steps, summarise"]

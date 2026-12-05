@@ -1,0 +1,15 @@
+%% On-Device AI — Model Delivery Decision
+%% Filename: 13-decision.mmd
+%% Concept: Compares bundling a 40 MB handwriting model in the app with downloading it on demand.
+
+flowchart TB
+    Start["40 MB handwriting model<br/>used by some students"] --> A
+    Start --> B
+    subgraph A["Option A — bundle in the app"]
+        A1["every install grows"] --> A2["updates need<br/>an app release"]
+    end
+    subgraph B["Option B — download on demand"]
+        B1["fetch on first use, Wi-Fi"] --> B2["verified, versioned,<br/>updatable"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

@@ -1,0 +1,8 @@
+%% On-Device AI — Worked Example
+%% Filename: 10-worked-example.mmd
+%% Concept: Five weights are quantized to int8 and restored with a maximum error of about 0.0035.
+
+flowchart TB
+    W["−1.2, −0.3, 0.0, 0.45, 2.1"] --> P["scale 0.012941<br/>zero point −35"]
+    P --> Q["int8: −128, −58, −35, 0, 127"]
+    Q --> R["restored: −1.2035, −0.2976,<br/>0.0, 0.4529, 2.0965"]

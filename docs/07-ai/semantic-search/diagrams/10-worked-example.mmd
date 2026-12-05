@@ -1,0 +1,9 @@
+%% Semantic Search — Worked Example
+%% Filename: 10-worked-example.mmd
+%% Concept: BM25 and dense rankings are fused with RRF, lifting the photosynthesis lesson from third to second.
+
+flowchart TB
+    Q["'how do plants make<br/>food from light'"] --> B["BM25: d3 3.66,<br/>d4 0.75, d1 0.70"]
+    Q --> D["dense: d1, d3, d4, d2"]
+    B --> R["RRF: d3 .03252, d1 .03227,<br/>d4 .03200, d2 .01563"]
+    D --> R

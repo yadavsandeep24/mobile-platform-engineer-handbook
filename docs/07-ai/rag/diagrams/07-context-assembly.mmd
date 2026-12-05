@@ -1,0 +1,9 @@
+%% Retrieval-Augmented Generation — Context Assembly
+%% Filename: 07-context-assembly.mmd
+%% Concept: Retrieved chunks are deduplicated, ordered, numbered, and trimmed to the token budget.
+
+flowchart TB
+    R["re-ranked chunks"] --> D["drop duplicates and<br/>near-duplicates"]
+    D --> B["fit token budget<br/>best first"]
+    B --> N["number them [1]…[k]<br/>with title and section"]
+    N --> O["place best at start<br/>question at the end"]

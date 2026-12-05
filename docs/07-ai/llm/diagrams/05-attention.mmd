@@ -1,0 +1,12 @@
+%% Large Language Models — Attention
+%% Filename: 05-attention.mmd
+%% Concept: When processing a token, attention weighs every earlier token by relevance and mixes their information.
+
+flowchart TB
+    Q["current token: 'it'"] --> S["score against<br/>every earlier token"]
+    S --> W1["'The' · 0.05"]
+    S --> W2["'leaf' · 0.80"]
+    S --> W3["'absorbs' · 0.15"]
+    W1 --> M["weighted mix →<br/>'it' now carries 'leaf'"]
+    W2 --> M
+    W3 --> M

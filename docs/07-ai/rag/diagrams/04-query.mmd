@@ -1,0 +1,11 @@
+%% Retrieval-Augmented Generation — Query Pipeline
+%% Filename: 04-query.mmd
+%% Concept: At question time the system retrieves, re-ranks, assembles context, generates, and checks citations.
+
+flowchart TB
+    Q["question"] --> R["hybrid retrieve<br/>top 50"]
+    R --> K["re-rank → top 5"]
+    K --> A["assemble numbered context<br/>within token budget"]
+    A --> G["generate grounded answer"]
+    G --> V["validate citations"]
+    V --> U["answer + sources to app"]

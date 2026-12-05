@@ -1,0 +1,9 @@
+%% Prompt Engineering — How Prompting Evolved
+%% Filename: 02-history.mmd
+%% Concept: Prompting moved from text continuation to instructions, examples, reasoning, and schema-constrained output.
+
+flowchart TB
+    A["continuation<br/>start the text, model finishes"] --> B["few-shot<br/>examples in the prompt"]
+    B --> C["instruction-tuned models<br/>plain instructions work"]
+    C --> D["step-by-step reasoning<br/>for multi-step problems"]
+    D --> E["structured output<br/>schemas and tool calls"]

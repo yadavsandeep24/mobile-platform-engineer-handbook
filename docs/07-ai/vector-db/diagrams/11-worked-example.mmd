@@ -1,0 +1,9 @@
+%% Vector Databases — Worked Example
+%% Filename: 11-worked-example.mmd
+%% Concept: A two-layer search for query (7, 6) walks A → D → F, then a beam search returns F, D, G.
+
+flowchart TB
+    A["top layer: start at A<br/>dist 7.81"] --> D["hop to D · 2.24"]
+    D --> F["hop to F · 1.41<br/>no closer neighbour"]
+    F --> B["layer 0 beam, ef = 3<br/>visits 7 of 8 nodes"]
+    B --> R["result: F 1.41,<br/>D 2.24, G 2.24"]

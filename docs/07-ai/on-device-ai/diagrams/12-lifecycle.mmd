@@ -1,0 +1,9 @@
+%% On-Device AI — Model Lifecycle on Device
+%% Filename: 12-lifecycle.mmd
+%% Concept: A model is prepared off the critical path, warmed up, used, and released under memory pressure.
+
+flowchart TB
+    D["download + verify"] --> L["load / compile<br/>once, cached"]
+    L --> W["warm-up run"]
+    W --> U["inference"]
+    U --> P["memory warning or<br/>screen closed → release"]

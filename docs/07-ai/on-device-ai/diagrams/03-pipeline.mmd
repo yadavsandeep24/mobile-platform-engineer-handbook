@@ -1,0 +1,9 @@
+%% On-Device AI — Model Pipeline
+%% Filename: 03-pipeline.mmd
+%% Concept: A model is trained on servers, converted and optimised for mobile, shipped, then run by an on-device runtime.
+
+flowchart TB
+    T["train on servers"] --> C["convert<br/>.tflite or Core ML"]
+    C --> O["optimise<br/>quantize, prune"]
+    O --> S["ship<br/>bundle or download"]
+    S --> R["run: load, preprocess,<br/>infer, postprocess"]

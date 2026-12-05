@@ -1,0 +1,10 @@
+%% Vector Databases — HNSW Search
+%% Filename: 05-hnsw-search.mmd
+%% Concept: Search descends greedily through upper layers, then runs a beam search on the bottom layer.
+
+flowchart TB
+    E["entry point<br/>top layer"] --> G["greedy: hop to the<br/>closest neighbour"]
+    G --> D{"lower layer?"}
+    D -->|"yes"| G
+    D -->|"no, layer 0"| B["beam search<br/>keep ef best"]
+    B --> K["return top k"]

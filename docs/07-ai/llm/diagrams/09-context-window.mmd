@@ -1,0 +1,13 @@
+%% Large Language Models — Context Window Budget
+%% Filename: 09-context-window.mmd
+%% Concept: Everything the model sees — instructions, history, documents, question, and the answer — must fit one window.
+
+flowchart TB
+    W["context window<br/>fixed token limit"] --> S["system prompt"]
+    W --> H["conversation history"]
+    S ~~~ D["retrieved documents"]
+    H ~~~ Q["new question"]
+    W --> D
+    W --> Q
+    D ~~~ O["reserved for the answer"]
+    W --> O

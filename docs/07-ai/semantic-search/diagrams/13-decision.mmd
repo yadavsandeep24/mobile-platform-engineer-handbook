@@ -1,0 +1,15 @@
+%% Semantic Search — Hybrid Decision
+%% Filename: 13-decision.mmd
+%% Concept: Compares replacing keyword search with dense search against a hybrid of both.
+
+flowchart TB
+    Start["EduVerse search<br/>needs meaning + exact codes"] --> A
+    Start --> B
+    subgraph A["Option A — dense only"]
+        A1["embeddings + ANN"] --> A2["great paraphrases<br/>misses codes, names"]
+    end
+    subgraph B["Option B — hybrid"]
+        B1["BM25 + dense + RRF<br/>+ re-rank"] --> B2["both kinds of query<br/>measured by nDCG"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

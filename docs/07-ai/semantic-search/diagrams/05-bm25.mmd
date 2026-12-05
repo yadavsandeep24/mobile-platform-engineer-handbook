@@ -1,0 +1,11 @@
+%% Semantic Search — BM25 Ingredients
+%% Filename: 05-bm25.mmd
+%% Concept: BM25 combines term rarity, saturating term frequency, and document-length normalisation.
+
+flowchart TB
+    S["BM25 score for a term"] --> I["IDF<br/>rare terms count more"]
+    S --> F["term frequency<br/>saturates via k1"]
+    S --> L["length normalisation<br/>long docs penalised via b"]
+    I --> Sum["sum over query terms"]
+    F --> Sum
+    L --> Sum

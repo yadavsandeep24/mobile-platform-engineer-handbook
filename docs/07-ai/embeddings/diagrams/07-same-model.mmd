@@ -1,0 +1,9 @@
+%% Embeddings — Same Model Rule
+%% Filename: 07-same-model.mmd
+%% Concept: Query and document vectors are only comparable if the same model and version produced them.
+
+flowchart TB
+    Q["query vector<br/>model v2"] --> C{"same model<br/>and version?"}
+    D["document vector<br/>model v1"] --> C
+    C -->|"no"| X["scores are meaningless<br/>re-embed documents"]
+    C -->|"yes"| OK["compare"]

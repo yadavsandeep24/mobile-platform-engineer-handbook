@@ -1,0 +1,9 @@
+%% Large Language Models — Request Path
+%% Filename: 01-request-path.mmd
+%% Concept: An app question travels to the backend, the model generates tokens, and they stream back.
+
+flowchart TB
+    A["student asks a question<br/>in the EduVerse app"] --> B["EduVerse backend<br/>auth · limits · prompt"]
+    B --> M["hosted language model"]
+    M -->|"tokens, one at a time"| B
+    B -->|"streamed chunks"| A

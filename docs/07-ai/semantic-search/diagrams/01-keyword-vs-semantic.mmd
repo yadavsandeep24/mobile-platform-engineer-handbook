@@ -1,0 +1,9 @@
+%% Semantic Search — Keyword vs Semantic
+%% Filename: 01-keyword-vs-semantic.mmd
+%% Concept: Keyword search matches exact terms; semantic search matches meaning; each misses what the other finds.
+
+flowchart TB
+    Q1["'how do plants eat'"] --> S1["semantic: photosynthesis ✓<br/>keyword: weak match"]
+    Q2["'NCERT 8.7 exercise 3'"] --> K2["keyword: exact code ✓<br/>semantic: may miss"]
+    S1 --> H["hybrid search<br/>gets both"]
+    K2 --> H

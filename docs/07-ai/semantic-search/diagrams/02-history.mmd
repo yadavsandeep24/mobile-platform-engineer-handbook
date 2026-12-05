@@ -1,0 +1,9 @@
+%% Semantic Search — How Search Evolved
+%% Filename: 02-history.mmd
+%% Concept: Search moved from Boolean matching to ranked lexical scoring, learned ranking, dense retrieval, and hybrids.
+
+flowchart TB
+    A["Boolean retrieval<br/>AND, OR, NOT"] --> B["TF-IDF and BM25<br/>ranked by term statistics"]
+    B --> C["learning to rank<br/>models combine signals"]
+    C --> D["dense retrieval<br/>embeddings + ANN"]
+    D --> E["hybrid + re-ranking<br/>lexical, dense, cross-encoder"]

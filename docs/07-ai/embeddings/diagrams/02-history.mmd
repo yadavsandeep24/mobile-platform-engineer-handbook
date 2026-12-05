@@ -1,0 +1,9 @@
+%% Embeddings — From One-Hot to Sentence Embeddings
+%% Filename: 02-history.mmd
+%% Concept: Text representations evolved from sparse word counts to dense learned vectors for words, sentences, and images.
+
+flowchart TB
+    O["one-hot and bag of words<br/>sparse, no notion of similarity"] --> W["word vectors, 2013<br/>dense, similar words close"]
+    W --> C["contextual models<br/>meaning depends on context"]
+    C --> S["sentence embeddings<br/>one vector per passage"]
+    S --> X["multimodal embeddings<br/>text and images, shared space"]

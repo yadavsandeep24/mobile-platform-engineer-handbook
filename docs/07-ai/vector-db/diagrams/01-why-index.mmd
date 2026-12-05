@@ -1,0 +1,9 @@
+%% Vector Databases — Why an Index
+%% Filename: 01-why-index.mmd
+%% Concept: Exact search scores every vector; an ANN index visits a small fraction for nearly the same answer.
+
+flowchart TB
+    Q["query vector"] --> B["brute force<br/>score all 5 M vectors"]
+    Q --> I["ANN index<br/>visit a few thousand"]
+    B --> B2["exact · too slow per query"]
+    I --> I2["approximate · milliseconds<br/>recall slightly below 100%"]

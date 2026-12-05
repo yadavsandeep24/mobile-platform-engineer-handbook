@@ -1,0 +1,8 @@
+%% Large Language Models — KV Cache
+%% Filename: 11-kv-cache.mmd
+%% Concept: Each processed token stores keys and values in every layer, so memory grows linearly with context length.
+
+flowchart TB
+    T["each token in context"] --> L["every layer stores<br/>a key and a value vector"]
+    L --> B["bytes per token =<br/>2 × layers × kv heads × head dim × bytes"]
+    B --> E["illustrative: 128 KiB per token<br/>8,192 tokens ≈ 1 GiB"]

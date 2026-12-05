@@ -1,0 +1,9 @@
+%% Vector Databases — Updates and Deletes
+%% Filename: 12-updates.mmd
+%% Concept: Deletes are tombstoned and updates re-inserted; periodic compaction rebuilds the index.
+
+flowchart TB
+    U["update chunk text"] --> R["re-embed and<br/>re-insert vector"]
+    X["delete chunk"] --> T["tombstone<br/>skip in results"]
+    R --> C["compaction or rebuild<br/>reclaims space, restores quality"]
+    T --> C

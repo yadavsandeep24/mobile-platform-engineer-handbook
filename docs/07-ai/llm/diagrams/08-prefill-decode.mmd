@@ -1,0 +1,9 @@
+%% Large Language Models — Prefill and Decode
+%% Filename: 08-prefill-decode.mmd
+%% Concept: Prefill processes the whole prompt in parallel; decode generates output tokens one at a time.
+
+flowchart TB
+    R["request arrives"] --> P["prefill<br/>all prompt tokens at once<br/>fills the KV cache"]
+    P --> F["first token<br/>time to first token"]
+    F --> D["decode<br/>one token per step"]
+    D --> E["last token<br/>total = TTFT + n × per-token time"]

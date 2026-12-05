@@ -1,0 +1,10 @@
+%% Prompt Engineering — Defense in Depth
+%% Filename: 08-defense-layers.mmd
+%% Concept: No single prompt stops injection; layered controls limit what a hijacked model can do.
+
+flowchart TB
+    I["input<br/>wrap, label, limit length"] --> P["prompt<br/>clear rules, data as data"]
+    P --> M["model"]
+    M --> O["output<br/>validate schema, filter"]
+    O --> A["actions<br/>least privilege, confirm"]
+    A --> L["logging and review"]

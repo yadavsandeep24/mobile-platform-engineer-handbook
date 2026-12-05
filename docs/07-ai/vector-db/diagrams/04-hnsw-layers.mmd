@@ -1,0 +1,8 @@
+%% Vector Databases — HNSW Layers
+%% Filename: 04-hnsw-layers.mmd
+%% Concept: HNSW stacks graphs: sparse upper layers for long jumps, a dense bottom layer with every node.
+
+flowchart TB
+    L2["layer 2 · few nodes<br/>long-range links"] --> L1["layer 1 · more nodes"]
+    L1 --> L0["layer 0 · every node<br/>short-range links"]
+    L2 ~~~ N["each node's top layer<br/>is chosen at random"]

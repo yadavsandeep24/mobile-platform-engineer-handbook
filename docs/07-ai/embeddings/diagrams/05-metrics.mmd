@@ -1,0 +1,10 @@
+%% Embeddings — Similarity Metrics
+%% Filename: 05-metrics.mmd
+%% Concept: Dot product, cosine similarity, and Euclidean distance measure closeness in different ways.
+
+flowchart TB
+    M["compare vectors a, b"] --> D["dot product<br/>Σ aᵢ·bᵢ"]
+    M --> C["cosine<br/>dot ÷ lengths, −1 to 1"]
+    D ~~~ E["Euclidean distance<br/>straight-line gap"]
+    M --> E
+    C --> R["unit vectors: cosine = dot<br/>and same ranking as Euclidean"]

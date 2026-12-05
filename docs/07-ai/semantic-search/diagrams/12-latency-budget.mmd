@@ -1,0 +1,9 @@
+%% Semantic Search — Latency Budget
+%% Filename: 12-latency-budget.mmd
+%% Concept: An illustrative server budget for one hybrid search request.
+
+flowchart TB
+    A["embed query · ~20 ms"] --> B["BM25 + ANN in parallel · ~15 ms"]
+    B --> C["fuse + filter · ~2 ms"]
+    C --> D["re-rank 50 · ~60 ms"]
+    D --> E["total ≈ 100 ms<br/>illustrative"]

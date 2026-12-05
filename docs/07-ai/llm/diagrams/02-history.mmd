@@ -1,0 +1,9 @@
+%% Large Language Models — From N-grams to Transformers
+%% Filename: 02-history.mmd
+%% Concept: Language modelling moved from counting word pairs to attention-based networks trained at scale.
+
+flowchart TB
+    N["n-gram models<br/>count word sequences"] --> R["recurrent networks<br/>RNN · LSTM, one word at a time"]
+    R --> T["Transformer, 2017<br/>attention, parallel training"]
+    T --> P["large pretrained models<br/>predict the next token"]
+    P --> I["instruction tuning<br/>and human feedback"]
