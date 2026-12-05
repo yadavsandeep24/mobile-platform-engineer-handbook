@@ -1,0 +1,8 @@
+%% SDK Engineering — Why a default parameter breaks binaries
+%% Filename: 05-default-param.mmd
+%% Concept: Adding a defaulted parameter replaces the JVM method signature; code compiled against the old one fails at runtime.
+flowchart TB
+    V1["2.4.0: charge(long)"] --> M["merchant library compiled<br/>calls charge(long)"]
+    V2["2.5.0: charge(long, String)"] --> R["runtime: charge(long)<br/>not found"]
+    M --> R
+    R --> FIX["@JvmOverloads keeps<br/>charge(long) in 2.5.0"]

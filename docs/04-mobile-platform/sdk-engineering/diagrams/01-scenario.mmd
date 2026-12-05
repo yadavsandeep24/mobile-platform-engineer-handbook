@@ -1,0 +1,10 @@
+%% SDK Engineering — The scenario
+%% Filename: 01-scenario.mmd
+%% Concept: One SDK release broke merchants three ways: a binary-incompatible signature, a dependency conflict and a size jump.
+flowchart TB
+    R["PayFlow SDK 2.5.0<br/>'a small minor release'"] --> A["crash: NoSuchMethodError<br/>in a merchant's library"]
+    R --> B["build failure:<br/>OkHttp version conflict"]
+    R --> C["merchant app<br/>grew by 6 MB"]
+    A --> Q["an SDK runs inside<br/>other people's apps"]
+    B --> Q
+    C --> Q

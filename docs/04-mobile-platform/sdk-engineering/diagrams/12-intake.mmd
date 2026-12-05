@@ -1,0 +1,12 @@
+%% SDK Engineering — Third-party SDK intake
+%% Filename: 12-intake.mmd
+%% Concept: Before adding an SDK, the host app checks its cost, risk and control points.
+flowchart TB
+    S["proposed SDK"] --> C1["size and startup cost"]
+    S --> C2["dependencies · conflicts"]
+    S --> C3["privacy · data collected"]
+    C1 --> G{"within budgets?"}
+    C2 --> G
+    C3 --> G
+    G -->|"yes"| W["wrap behind own interface<br/>lazy init · kill switch"]
+    G -->|"no"| X["reject or negotiate"]

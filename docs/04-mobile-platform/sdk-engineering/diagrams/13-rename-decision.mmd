@@ -1,0 +1,14 @@
+%% SDK Engineering — Design decision: renaming a public API
+%% Filename: 13-rename-decision.mmd
+%% Concept: Deprecating the old name and removing it in the next major version beats renaming in a minor release.
+flowchart TB
+    Start["startPayment should<br/>become checkout"] --> A
+    Start --> B
+    subgraph A["Option A — rename in 2.6"]
+        A1["old name gone"] --> A2["merchant builds break ·<br/>compiled libraries crash"]
+    end
+    subgraph B["Option B — deprecate"]
+        B1["add checkout · deprecate<br/>startPayment"] --> B2["remove in 3.0 ·<br/>migration guide"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

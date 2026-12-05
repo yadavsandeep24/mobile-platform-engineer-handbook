@@ -1,0 +1,11 @@
+%% SDK Engineering — An SDK lives inside the host app
+%% Filename: 02-sdk-in-app.mmd
+%% Concept: The SDK shares the host's process, threads, memory, dependencies and startup budget.
+flowchart TB
+    subgraph APP["merchant app process"]
+        H["merchant code"] --> API["PayFlow public API"]
+        API --> CORE["SDK internals"]
+        CORE --> DEP["shared dependencies<br/>OkHttp · coroutines"]
+        H --> DEP
+    end
+    CORE --> SRV["PayFlow servers"]

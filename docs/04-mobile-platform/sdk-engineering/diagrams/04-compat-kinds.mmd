@@ -1,0 +1,9 @@
+%% SDK Engineering — Source and binary compatibility
+%% Filename: 04-compat-kinds.mmd
+%% Concept: Source compatibility means callers still compile; binary compatibility means already-compiled callers still run.
+flowchart TB
+    CH["API change"] --> SC{"callers still<br/>compile?"}
+    SC -->|"yes"| BC{"compiled callers<br/>still link and run?"}
+    SC -->|"no"| BRK["source break → major"]
+    BC -->|"yes"| OK["compatible → minor or patch"]
+    BC -->|"no"| BIN["binary break → major<br/>or keep old signature"]

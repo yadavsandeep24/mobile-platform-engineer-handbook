@@ -1,0 +1,9 @@
+%% SDK Engineering — Semantic versioning
+%% Filename: 06-semver.mmd
+%% Concept: The version number promises what kind of change a release contains.
+flowchart TB
+    C["release contents"] --> B{"breaking change?"}
+    B -->|"yes"| MAJ["MAJOR · 3.0.0"]
+    B -->|"no"| A{"new API?"}
+    A -->|"yes"| MIN["MINOR · 2.5.0"]
+    A -->|"no"| PAT["PATCH · 2.4.2"]

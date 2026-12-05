@@ -1,0 +1,7 @@
+%% SDK Engineering — Deprecation lifecycle
+%% Filename: 11-deprecation.mmd
+%% Concept: APIs are deprecated with a replacement, warned about for a period, and removed only in a major version.
+flowchart TB
+    A["2.6: add checkout()"] --> D["deprecate startPayment()<br/>compiler warning + docs"]
+    D --> W["2.6 → 2.9: both work<br/>telemetry tracks usage"]
+    W --> R["3.0: remove startPayment()"]

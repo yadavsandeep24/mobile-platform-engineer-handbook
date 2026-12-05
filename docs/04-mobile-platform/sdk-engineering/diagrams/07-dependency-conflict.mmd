@@ -1,0 +1,10 @@
+%% SDK Engineering — Transitive dependency conflicts
+%% Filename: 07-dependency-conflict.mmd
+%% Concept: Gradle picks one version of a shared library for the whole app; an SDK that needs a different major version breaks someone.
+flowchart TB
+    APP["merchant app"] --> OK4["OkHttp 4.12"]
+    APP --> SDK["PayFlow SDK"]
+    SDK --> OK5["OkHttp 5.x"]
+    OK4 --> RES["Gradle resolves<br/>one version: 5.x"]
+    OK5 --> RES
+    RES --> X["merchant code built for 4.x<br/>may break"]

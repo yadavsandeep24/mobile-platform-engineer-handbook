@@ -1,0 +1,10 @@
+%% SDK Engineering — What an SDK release contains
+%% Filename: 09-artifacts.mmd
+%% Concept: Each platform has its own package format and metadata.
+flowchart TB
+    SRC["PayFlow source"] --> AAR["Android: AAR + POM<br/>R8 rules · Maven"]
+    SRC --> XC["iOS: XCFramework<br/>privacy manifest · SPM"]
+    AAR ~~~ PUB["Flutter: federated<br/>plugin · pub.dev"]
+    XC ~~~ NPM["React Native: npm<br/>codegen spec"]
+    SRC --> PUB
+    SRC --> NPM

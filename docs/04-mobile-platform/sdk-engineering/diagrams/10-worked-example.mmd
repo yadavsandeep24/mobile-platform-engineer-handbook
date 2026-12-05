@@ -1,0 +1,9 @@
+%% SDK Engineering — Releasing 2.5.0 safely
+%% Filename: 10-worked-example.mmd
+%% Concept: Adding an optional currency parameter, caught by the binary check and shipped compatibly.
+flowchart TB
+    CH["add currency param"] --> CK["ABI check fails:<br/>charge(long) removed"]
+    CK --> FX["add @JvmOverloads ·<br/>check passes"]
+    FX --> SZ["size +40 KB · OK"]
+    SZ --> BT["beta merchants · no<br/>new crashes"]
+    BT --> GA["2.5.0 GA · staged"]

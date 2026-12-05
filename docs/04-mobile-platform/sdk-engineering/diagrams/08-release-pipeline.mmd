@@ -1,0 +1,9 @@
+%% SDK Engineering — An SDK release pipeline
+%% Filename: 08-release-pipeline.mmd
+%% Concept: Every release passes API, size, compatibility and integration checks before reaching merchants in stages.
+flowchart TB
+    PR["change merged"] --> API["API diff · binary check"]
+    API --> SZ["size diff in sample app"]
+    SZ --> IT["integration tests<br/>across OS and host versions"]
+    IT --> BETA["beta to design partners"]
+    BETA --> GA["general availability<br/>monitor by SDK version"]

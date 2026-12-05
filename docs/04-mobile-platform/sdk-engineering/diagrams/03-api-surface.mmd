@@ -1,0 +1,8 @@
+%% SDK Engineering — Designing the public API
+%% Filename: 03-api-surface.mmd
+%% Concept: A small, typed, explicit surface: configuration in, results out, with a clear threading contract.
+flowchart TB
+    IN["initialize · config object"] --> CALL["startCheckout · order token"]
+    CALL --> OUT["result value<br/>Pending · Cancelled · Failed"]
+    OUT --> MT["delivered on main thread<br/>exactly once"]
+    CALL ~~~ NO["never: throw into host ·<br/>block main thread · leak Activity"]
