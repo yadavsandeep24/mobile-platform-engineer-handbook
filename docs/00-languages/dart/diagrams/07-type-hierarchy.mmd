@@ -1,0 +1,15 @@
+%% Dart — Nullable Type Hierarchy
+%% Filename: 07-type-hierarchy.mmd
+%% Concept: Object? sits at the top, Never at the bottom, and every type T has a nullable twin T?.
+flowchart TB
+    Top["Object?"] --> Obj["Object"]
+    Top --> Null["Null"]
+    Obj --> Str["String"]
+    Obj --> Num["num"]
+    Num --> Int["int"]
+    Num --> Dbl["double"]
+    Top --> SQ["String?<br/>= String or Null"]
+    Str --> Never["Never"]
+    Int --> Never
+    Dbl --> Never
+    Null --> Never

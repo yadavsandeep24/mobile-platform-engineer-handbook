@@ -1,0 +1,14 @@
+%% Dart — Sealed Classes and Exhaustive Switch
+%% Filename: 10-sealed-switch.mmd
+%% Concept: A sealed class lists every subtype in one library, so the compiler can prove a switch covers all of them.
+flowchart TB
+    PS["sealed class PaymentState"] --> I["Idle"]
+    PS --> P["Processing"]
+    PS --> S["Succeeded"]
+    PS --> F["Failed"]
+    I --> SW["switch state"]
+    P --> SW
+    S --> SW
+    F --> SW
+    SW --> OK["all cases covered: compiles"]
+    SW --> Miss["case missing: compile error"]

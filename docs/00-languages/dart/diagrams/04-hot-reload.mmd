@@ -1,0 +1,12 @@
+%% Dart — Hot Reload
+%% Filename: 04-hot-reload.mmd
+%% Concept: Hot reload sends changed kernel code to the running VM and rebuilds widgets while keeping state.
+sequenceDiagram
+    participant T as flutter tool
+    participant VM as Dart VM
+    participant UI as Widgets
+    T->>T: file saved · recompile
+    T->>VM: kernel delta
+    VM->>VM: swap code, keep heap
+    VM->>UI: reassemble
+    UI-->>T: new UI, same state

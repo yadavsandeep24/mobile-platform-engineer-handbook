@@ -1,0 +1,8 @@
+%% Dart — Mixin Linearization
+%% Filename: 09-mixin-linearization.mmd
+%% Concept: Mixins are applied left to right, so super calls walk from the last mixin back to the base class.
+flowchart TB
+    C["CheckoutScreen.log"] --> R["Retry.log<br/>applied last"]
+    R -->|"super.log"| A["Analytics.log"]
+    A -->|"super.log"| S["Screen.log<br/>base class"]
+    D["class CheckoutScreen extends Screen<br/>with Analytics, Retry"] -.-> C

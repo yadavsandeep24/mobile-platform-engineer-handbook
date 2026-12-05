@@ -1,0 +1,11 @@
+%% Dart — Where Dart Runs
+%% Filename: 01-where-dart-runs.mmd
+%% Concept: One Dart codebase compiles to different targets depending on where it must run.
+flowchart TB
+    S["Dart source"] --> CFE["Common front end<br/>parse · type-check"]
+    CFE --> JIT["Dart VM · JIT<br/>debug builds, hot reload"]
+    CFE --> AOT["AOT machine code<br/>Android and iOS release"]
+    JIT ~~~ JS["JavaScript / Wasm<br/>Flutter web"]
+    AOT ~~~ EXE["native executables<br/>CLIs, servers"]
+    CFE --> JS
+    CFE --> EXE
