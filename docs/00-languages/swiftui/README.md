@@ -555,6 +555,8 @@ total label reads amount: 40000
 total label invalidated
 ```
 
+> **Note:** This runs as a script in the **Swift 6 language mode**, where top-level code is isolated to the main actor, so it can call the `@MainActor` function directly. In the Swift 5 language mode the compiler rejects those calls; there, put the calls inside a `@MainActor` function or a SwiftUI view instead.
+
 What happens internally:
 
 * `withObservationTracking` runs the first closure and records every observable property it reads — here only `amountPaise`.
