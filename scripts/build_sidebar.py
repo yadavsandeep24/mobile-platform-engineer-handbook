@@ -30,6 +30,12 @@ WORDS = {
 CHAPTER_ORDER = {
     "04-mobile-platform": ["android", "ios", "flutter", "react-native", "kotlin-multiplatform", "rendering",
                            "navigation", "performance", "offline-first", "sdk-engineering"],
+    "05-fintech": ["payment-gateway", "cards", "upi", "idempotency", "retry", "payment-routing",
+                   "fraud-detection", "payment-sdk", "merchant-integration"],
+    "06-edtech": ["lms", "student-erp", "attendance", "assignments", "quiz-engine", "video-learning",
+                  "offline-learning", "recommendation-system", "ai-tutor"],
+    "07-ai": ["llm", "prompt-engineering", "embeddings", "vector-db", "semantic-search", "rag", "agents",
+              "on-device-ai"],
     "08-system-design": ["scalability", "reliability", "caching", "observability", "offline-sync",
                          "notification-system", "analytics", "payment-system", "video-streaming"],
     "09-interview": ["coding", "mobile-platform", "system-design", "sdk-design", "behavioral", "staff-engineer"],

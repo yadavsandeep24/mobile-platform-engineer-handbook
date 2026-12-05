@@ -241,36 +241,140 @@
     - [Cheat Sheet](/docs/04-mobile-platform/sdk-engineering/cheatsheet.md)
 
 - **Volume 5 · FinTech**
-  - <span class="soon">1. Cards · coming soon</span>
-  - <span class="soon">2. Fraud Detection · coming soon</span>
-  - <span class="soon">3. Idempotency · coming soon</span>
-  - <span class="soon">4. Merchant Integration · coming soon</span>
-  - <span class="soon">5. Payment Gateway · coming soon</span>
-  - <span class="soon">6. Payment Routing · coming soon</span>
-  - <span class="soon">7. Payment SDK · coming soon</span>
-  - <span class="soon">8. Retry · coming soon</span>
-  - <span class="soon">9. UPI · coming soon</span>
+  - [1. Payment Gateway](/docs/05-fintech/payment-gateway/README.md)
+    - [Interview Questions](/docs/05-fintech/payment-gateway/interview.md)
+    - [Homework](/docs/05-fintech/payment-gateway/homework.md)
+    - [Revision Sheet](/docs/05-fintech/payment-gateway/revision.md)
+    - [Cheat Sheet](/docs/05-fintech/payment-gateway/cheatsheet.md)
+  - [2. Cards](/docs/05-fintech/cards/README.md)
+    - [Interview Questions](/docs/05-fintech/cards/interview.md)
+    - [Homework](/docs/05-fintech/cards/homework.md)
+    - [Revision Sheet](/docs/05-fintech/cards/revision.md)
+    - [Cheat Sheet](/docs/05-fintech/cards/cheatsheet.md)
+  - [3. UPI](/docs/05-fintech/upi/README.md)
+    - [Interview Questions](/docs/05-fintech/upi/interview.md)
+    - [Homework](/docs/05-fintech/upi/homework.md)
+    - [Revision Sheet](/docs/05-fintech/upi/revision.md)
+    - [Cheat Sheet](/docs/05-fintech/upi/cheatsheet.md)
+  - [4. Idempotency](/docs/05-fintech/idempotency/README.md)
+    - [Interview Questions](/docs/05-fintech/idempotency/interview.md)
+    - [Homework](/docs/05-fintech/idempotency/homework.md)
+    - [Revision Sheet](/docs/05-fintech/idempotency/revision.md)
+    - [Cheat Sheet](/docs/05-fintech/idempotency/cheatsheet.md)
+  - [5. Retry](/docs/05-fintech/retry/README.md)
+    - [Interview Questions](/docs/05-fintech/retry/interview.md)
+    - [Homework](/docs/05-fintech/retry/homework.md)
+    - [Revision Sheet](/docs/05-fintech/retry/revision.md)
+    - [Cheat Sheet](/docs/05-fintech/retry/cheatsheet.md)
+  - [6. Payment Routing](/docs/05-fintech/payment-routing/README.md)
+    - [Interview Questions](/docs/05-fintech/payment-routing/interview.md)
+    - [Homework](/docs/05-fintech/payment-routing/homework.md)
+    - [Revision Sheet](/docs/05-fintech/payment-routing/revision.md)
+    - [Cheat Sheet](/docs/05-fintech/payment-routing/cheatsheet.md)
+  - [7. Fraud Detection](/docs/05-fintech/fraud-detection/README.md)
+    - [Interview Questions](/docs/05-fintech/fraud-detection/interview.md)
+    - [Homework](/docs/05-fintech/fraud-detection/homework.md)
+    - [Revision Sheet](/docs/05-fintech/fraud-detection/revision.md)
+    - [Cheat Sheet](/docs/05-fintech/fraud-detection/cheatsheet.md)
+  - [8. Payment SDK](/docs/05-fintech/payment-sdk/README.md)
+    - [Interview Questions](/docs/05-fintech/payment-sdk/interview.md)
+    - [Homework](/docs/05-fintech/payment-sdk/homework.md)
+    - [Revision Sheet](/docs/05-fintech/payment-sdk/revision.md)
+    - [Cheat Sheet](/docs/05-fintech/payment-sdk/cheatsheet.md)
+  - [9. Merchant Integration](/docs/05-fintech/merchant-integration/README.md)
+    - [Interview Questions](/docs/05-fintech/merchant-integration/interview.md)
+    - [Homework](/docs/05-fintech/merchant-integration/homework.md)
+    - [Revision Sheet](/docs/05-fintech/merchant-integration/revision.md)
+    - [Cheat Sheet](/docs/05-fintech/merchant-integration/cheatsheet.md)
 
 - **Volume 6 · EdTech**
-  - <span class="soon">1. AI Tutor · coming soon</span>
-  - <span class="soon">2. Assignments · coming soon</span>
-  - <span class="soon">3. Attendance · coming soon</span>
-  - <span class="soon">4. LMS · coming soon</span>
-  - <span class="soon">5. Offline Learning · coming soon</span>
-  - <span class="soon">6. Quiz Engine · coming soon</span>
-  - <span class="soon">7. Recommendation System · coming soon</span>
-  - <span class="soon">8. Student ERP · coming soon</span>
-  - <span class="soon">9. Video Learning · coming soon</span>
+  - [1. Learning Management System](/docs/06-edtech/lms/README.md)
+    - [Interview Questions](/docs/06-edtech/lms/interview.md)
+    - [Homework](/docs/06-edtech/lms/homework.md)
+    - [Revision Sheet](/docs/06-edtech/lms/revision.md)
+    - [Cheat Sheet](/docs/06-edtech/lms/cheatsheet.md)
+  - [2. Student ERP](/docs/06-edtech/student-erp/README.md)
+    - [Interview Questions](/docs/06-edtech/student-erp/interview.md)
+    - [Homework](/docs/06-edtech/student-erp/homework.md)
+    - [Revision Sheet](/docs/06-edtech/student-erp/revision.md)
+    - [Cheat Sheet](/docs/06-edtech/student-erp/cheatsheet.md)
+  - [3. Attendance](/docs/06-edtech/attendance/README.md)
+    - [Interview Questions](/docs/06-edtech/attendance/interview.md)
+    - [Homework](/docs/06-edtech/attendance/homework.md)
+    - [Revision Sheet](/docs/06-edtech/attendance/revision.md)
+    - [Cheat Sheet](/docs/06-edtech/attendance/cheatsheet.md)
+  - [4. Assignments](/docs/06-edtech/assignments/README.md)
+    - [Interview Questions](/docs/06-edtech/assignments/interview.md)
+    - [Homework](/docs/06-edtech/assignments/homework.md)
+    - [Revision Sheet](/docs/06-edtech/assignments/revision.md)
+    - [Cheat Sheet](/docs/06-edtech/assignments/cheatsheet.md)
+  - [5. Quiz Engine](/docs/06-edtech/quiz-engine/README.md)
+    - [Interview Questions](/docs/06-edtech/quiz-engine/interview.md)
+    - [Homework](/docs/06-edtech/quiz-engine/homework.md)
+    - [Revision Sheet](/docs/06-edtech/quiz-engine/revision.md)
+    - [Cheat Sheet](/docs/06-edtech/quiz-engine/cheatsheet.md)
+  - [6. Video Learning](/docs/06-edtech/video-learning/README.md)
+    - [Interview Questions](/docs/06-edtech/video-learning/interview.md)
+    - [Homework](/docs/06-edtech/video-learning/homework.md)
+    - [Revision Sheet](/docs/06-edtech/video-learning/revision.md)
+    - [Cheat Sheet](/docs/06-edtech/video-learning/cheatsheet.md)
+  - [7. Offline Learning](/docs/06-edtech/offline-learning/README.md)
+    - [Interview Questions](/docs/06-edtech/offline-learning/interview.md)
+    - [Homework](/docs/06-edtech/offline-learning/homework.md)
+    - [Revision Sheet](/docs/06-edtech/offline-learning/revision.md)
+    - [Cheat Sheet](/docs/06-edtech/offline-learning/cheatsheet.md)
+  - [8. Recommendation System](/docs/06-edtech/recommendation-system/README.md)
+    - [Interview Questions](/docs/06-edtech/recommendation-system/interview.md)
+    - [Homework](/docs/06-edtech/recommendation-system/homework.md)
+    - [Revision Sheet](/docs/06-edtech/recommendation-system/revision.md)
+    - [Cheat Sheet](/docs/06-edtech/recommendation-system/cheatsheet.md)
+  - [9. AI Tutor](/docs/06-edtech/ai-tutor/README.md)
+    - [Interview Questions](/docs/06-edtech/ai-tutor/interview.md)
+    - [Homework](/docs/06-edtech/ai-tutor/homework.md)
+    - [Revision Sheet](/docs/06-edtech/ai-tutor/revision.md)
+    - [Cheat Sheet](/docs/06-edtech/ai-tutor/cheatsheet.md)
 
 - **Volume 7 · AI**
-  - <span class="soon">1. Agents · coming soon</span>
-  - <span class="soon">2. Embeddings · coming soon</span>
-  - <span class="soon">3. LLM · coming soon</span>
-  - <span class="soon">4. On Device AI · coming soon</span>
-  - <span class="soon">5. Prompt Engineering · coming soon</span>
-  - <span class="soon">6. RAG · coming soon</span>
-  - <span class="soon">7. Semantic Search · coming soon</span>
-  - <span class="soon">8. Vector DB · coming soon</span>
+  - [1. Large Language Models](/docs/07-ai/llm/README.md)
+    - [Interview Questions](/docs/07-ai/llm/interview.md)
+    - [Homework](/docs/07-ai/llm/homework.md)
+    - [Revision Sheet](/docs/07-ai/llm/revision.md)
+    - [Cheat Sheet](/docs/07-ai/llm/cheatsheet.md)
+  - [2. Prompt Engineering](/docs/07-ai/prompt-engineering/README.md)
+    - [Interview Questions](/docs/07-ai/prompt-engineering/interview.md)
+    - [Homework](/docs/07-ai/prompt-engineering/homework.md)
+    - [Revision Sheet](/docs/07-ai/prompt-engineering/revision.md)
+    - [Cheat Sheet](/docs/07-ai/prompt-engineering/cheatsheet.md)
+  - [3. Embeddings](/docs/07-ai/embeddings/README.md)
+    - [Interview Questions](/docs/07-ai/embeddings/interview.md)
+    - [Homework](/docs/07-ai/embeddings/homework.md)
+    - [Revision Sheet](/docs/07-ai/embeddings/revision.md)
+    - [Cheat Sheet](/docs/07-ai/embeddings/cheatsheet.md)
+  - [4. Vector Databases](/docs/07-ai/vector-db/README.md)
+    - [Interview Questions](/docs/07-ai/vector-db/interview.md)
+    - [Homework](/docs/07-ai/vector-db/homework.md)
+    - [Revision Sheet](/docs/07-ai/vector-db/revision.md)
+    - [Cheat Sheet](/docs/07-ai/vector-db/cheatsheet.md)
+  - [5. Semantic Search](/docs/07-ai/semantic-search/README.md)
+    - [Interview Questions](/docs/07-ai/semantic-search/interview.md)
+    - [Homework](/docs/07-ai/semantic-search/homework.md)
+    - [Revision Sheet](/docs/07-ai/semantic-search/revision.md)
+    - [Cheat Sheet](/docs/07-ai/semantic-search/cheatsheet.md)
+  - [6. Retrieval-Augmented Generation](/docs/07-ai/rag/README.md)
+    - [Interview Questions](/docs/07-ai/rag/interview.md)
+    - [Homework](/docs/07-ai/rag/homework.md)
+    - [Revision Sheet](/docs/07-ai/rag/revision.md)
+    - [Cheat Sheet](/docs/07-ai/rag/cheatsheet.md)
+  - [7. AI Agents](/docs/07-ai/agents/README.md)
+    - [Interview Questions](/docs/07-ai/agents/interview.md)
+    - [Homework](/docs/07-ai/agents/homework.md)
+    - [Revision Sheet](/docs/07-ai/agents/revision.md)
+    - [Cheat Sheet](/docs/07-ai/agents/cheatsheet.md)
+  - [8. On-Device AI](/docs/07-ai/on-device-ai/README.md)
+    - [Interview Questions](/docs/07-ai/on-device-ai/interview.md)
+    - [Homework](/docs/07-ai/on-device-ai/homework.md)
+    - [Revision Sheet](/docs/07-ai/on-device-ai/revision.md)
+    - [Cheat Sheet](/docs/07-ai/on-device-ai/cheatsheet.md)
 
 - **Volume 8 · System Design**
   - [1. Scalability](/docs/08-system-design/scalability/README.md)
