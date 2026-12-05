@@ -1,0 +1,9 @@
+%% AI Agents — Worked Example
+%% Filename: 10-worked-example.mmd
+%% Concept: The study planner reads two tools, asks before writing, then answers.
+
+flowchart TB
+    G["'plan my week before<br/>Friday's test'"] --> S1["1 · get_timetable"]
+    S1 --> S2["2 · get_quiz_scores"]
+    S2 --> S3["3 · propose create_reminders<br/>user approves"]
+    S3 --> S4["4 · final plan"]

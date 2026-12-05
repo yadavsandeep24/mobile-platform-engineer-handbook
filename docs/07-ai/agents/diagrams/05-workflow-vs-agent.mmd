@@ -1,0 +1,8 @@
+%% AI Agents — Workflow vs Agent
+%% Filename: 05-workflow-vs-agent.mmd
+%% Concept: Workflows follow code-defined steps; agents let the model choose steps — more flexible, less predictable.
+
+flowchart TB
+    W["workflow<br/>steps fixed in code"] --> W1["predictable, testable<br/>cheap"]
+    A["agent<br/>model picks the steps"] --> A1["handles open-ended tasks<br/>harder to bound"]
+    W1 ~~~ A1

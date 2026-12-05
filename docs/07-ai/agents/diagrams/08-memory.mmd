@@ -1,0 +1,9 @@
+%% AI Agents — Agent Memory
+%% Filename: 08-memory.mmd
+%% Concept: Short-term memory is the transcript; long-term memory is stored and retrieved selectively.
+
+flowchart TB
+    S["short-term<br/>current transcript"] --> C["context window"]
+    L["long-term store<br/>preferences, past plans"] --> R["retrieve relevant<br/>items per run"]
+    R --> C
+    C --> Z["summarise old steps<br/>when it grows"]

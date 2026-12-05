@@ -1,0 +1,15 @@
+%% AI Agents — Refund Agent Decision
+%% Filename: 13-decision.mmd
+%% Concept: Compares an autonomous refund agent with an agent that proposes refunds for rule checks and human approval.
+
+flowchart TB
+    Start["support agent handles<br/>refund requests"] --> A
+    Start --> B
+    subgraph A["Option A — agent issues refunds"]
+        A1["model calls refund tool"] --> A2["injection or mistake<br/>moves money"]
+    end
+    subgraph B["Option B — propose, check, approve"]
+        B1["model drafts a request"] --> B2["rules engine + human<br/>idempotent execution"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

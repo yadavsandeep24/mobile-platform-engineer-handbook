@@ -1,0 +1,10 @@
+%% AI Agents — Tool Call Round Trip
+%% Filename: 03-tool-call.mmd
+%% Concept: The model never executes anything; it emits a structured request that the application chooses to run.
+
+flowchart TB
+    P["prompt + tool schemas"] --> M["model"]
+    M --> R["tool call request<br/>name + JSON arguments"]
+    R --> V["app: validate, authorise,<br/>maybe ask the user"]
+    V --> E["app runs the tool"]
+    E --> M2["result back to the model"]

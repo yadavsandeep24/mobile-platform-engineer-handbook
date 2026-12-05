@@ -1,0 +1,11 @@
+%% AI Agents — Tool Definition
+%% Filename: 04-tool-definition.mmd
+%% Concept: A tool is described to the model by a name, a description, and a JSON schema for its arguments.
+
+flowchart TB
+    T["tool: create_reminders"] --> D["description<br/>when to use it"]
+    T --> S["argument schema<br/>slots: list of times"]
+    D ~~~ P["tier: reversible write<br/>needs confirmation"]
+    S ~~~ L["limits: max 5 per run"]
+    T --> P
+    T --> L

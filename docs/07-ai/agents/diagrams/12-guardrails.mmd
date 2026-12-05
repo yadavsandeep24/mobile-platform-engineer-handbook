@@ -1,0 +1,10 @@
+%% AI Agents — Guardrail Layers
+%% Filename: 12-guardrails.mmd
+%% Concept: Agent safety comes from layers around the model, not from the prompt alone.
+
+flowchart TB
+    I["input: untrusted text<br/>labelled as data"] --> T["tools: least privilege,<br/>scoped to the user"]
+    T --> V["arguments: schema +<br/>business rules"]
+    V --> H["humans: confirm writes"]
+    H --> B["budgets: steps, tokens,<br/>time, rate limits"]
+    B --> L["logs and review"]

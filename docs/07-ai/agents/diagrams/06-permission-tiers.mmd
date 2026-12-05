@@ -1,0 +1,8 @@
+%% AI Agents — Permission Tiers
+%% Filename: 06-permission-tiers.mmd
+%% Concept: Tools are grouped by risk; the riskier the tool, the stronger the checks before it runs.
+
+flowchart TB
+    R["read<br/>timetable, status"] --> R1["run automatically"]
+    W["reversible write<br/>reminders, drafts"] --> W1["user confirms"]
+    I["irreversible or money<br/>refund, submit, delete"] --> I1["rules engine + human<br/>or not exposed at all"]
