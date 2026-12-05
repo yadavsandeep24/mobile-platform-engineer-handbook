@@ -1,0 +1,14 @@
+%% SwiftUI — Server-Driven Lesson Screen Decision
+%% Filename: 14-decision-lab.mmd
+%% Concept: An enum of known blocks keeps static types and identity; AnyView erases them and costs diffing work.
+flowchart TB
+    Start["server sends<br/>lesson blocks JSON"] --> A
+    Start --> B
+    subgraph A["Option A — AnyView"]
+        A1["[AnyView] built<br/>from JSON"] --> A2["types erased<br/>weaker diffing"]
+    end
+    subgraph B["Option B — enum + ViewBuilder"]
+        B1["enum Block · Identifiable"] --> B2["switch in body<br/>static types · stable ids"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B<br/>unknown block → fallback"]

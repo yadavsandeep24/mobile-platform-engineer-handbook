@@ -1,0 +1,10 @@
+%% SwiftUI — Value-Based Navigation
+%% Filename: 11-navigation-path.mmd
+%% Concept: NavigationStack shows one screen per value in its path array; changing the array is navigation.
+flowchart TB
+    P["path: [Route]"] --> R["root: course list"]
+    P --> A["append .lesson L7<br/>push lesson screen"]
+    A --> B["append .quiz Q3<br/>push quiz screen"]
+    B --> C["removeLast<br/>pop to lesson"]
+    C --> D["path = []<br/>pop to root"]
+    DL["deep link /quiz/Q3"] -->|"set path directly"| B

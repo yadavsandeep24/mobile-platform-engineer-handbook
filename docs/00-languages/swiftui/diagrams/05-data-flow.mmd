@@ -1,0 +1,13 @@
+%% SwiftUI — Choosing a Property Wrapper
+%% Filename: 05-data-flow.mmd
+%% Concept: Who owns the data decides which wrapper to use.
+flowchart TB
+    Q["what is this data?"] --> V{"simple value owned<br/>by this view?"}
+    V -->|"yes"| S["@State"]
+    V -->|"no"| P{"value owned by<br/>a parent, needs writes?"}
+    P -->|"yes"| Bd["@Binding"]
+    P -->|"no"| M{"reference model?"}
+    M -->|"this view creates it"| SM["@State var model = Model"]
+    M -->|"passed in, read only"| L["let model"]
+    M -->|"passed in, need $bindings"| Bb["@Bindable"]
+    M -->|"shared by many screens"| E["@Environment"]

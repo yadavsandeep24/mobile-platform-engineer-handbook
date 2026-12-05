@@ -1,0 +1,17 @@
+%% SwiftUI — Imperative vs Declarative
+%% Filename: 01-imperative-vs-declarative.mmd
+%% Concept: UIKit code mutates existing views step by step; SwiftUI code describes the UI for the current state and the framework works out the changes.
+flowchart TB
+    subgraph I["UIKit · imperative"]
+        direction TB
+        I1["coupon applied"] --> I2["find label,<br/>button, banner"]
+        I2 --> I3["set each property<br/>in the right order"]
+        I3 --> I4["risk: one view<br/>not updated"]
+    end
+    subgraph D["SwiftUI · declarative"]
+        direction TB
+        D1["coupon applied"] --> D2["change state"]
+        D2 --> D3["body re-run<br/>UI = f of state"]
+        D3 --> D4["framework updates<br/>only what changed"]
+    end
+    I4 ~~~ D1

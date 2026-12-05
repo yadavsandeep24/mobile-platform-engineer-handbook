@@ -1,0 +1,9 @@
+%% SwiftUI — From View Values to Pixels
+%% Filename: 02-view-to-pixels.mmd
+%% Concept: View structs are short-lived descriptions; SwiftUI keeps long-lived state and render objects in its own graph and only the render layer draws.
+flowchart TB
+    S["your View structs<br/>cheap values · rebuilt often"] --> G["attribute graph<br/>identity · state storage<br/>dependencies"]
+    G --> L["layout<br/>propose · measure · place"]
+    L --> R["render tree<br/>CALayers · UIKit/AppKit views<br/>Metal drawing"]
+    R --> P["Core Animation<br/>render server → screen"]
+    St["@State · @Observable<br/>model changes"] -->|"invalidate"| G

@@ -1,0 +1,12 @@
+%% SwiftUI — Structural vs Explicit Identity
+%% Filename: 03-identity.mmd
+%% Concept: A view's identity comes from its position in the body's structure, or from an explicit id; a new identity means new state.
+flowchart TB
+    B["body"] --> C{"if isPaid"}
+    C -->|"true"| T["Text Paid<br/>branch 0"]
+    C -->|"false"| Im["Image clock<br/>branch 1"]
+    B --> F["ForEach<br/>id: payment.id"]
+    F --> R1["row pay_1"]
+    F --> R2["row pay_2"]
+    B --> X[".id lessonID"]
+    X --> N["id changes →<br/>new view,<br/>fresh @State"]

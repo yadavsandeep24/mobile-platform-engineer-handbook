@@ -1,0 +1,13 @@
+%% SwiftUI — Modifier Order
+%% Filename: 08-modifier-order.mmd
+%% Concept: Each modifier wraps the view before it, so order changes the result.
+flowchart TB
+    subgraph A["padding then background"]
+        A1["Text"] --> A2["padding<br/>bigger box"]
+        A2 --> A3["background<br/>fills padded box"]
+    end
+    subgraph B["background then padding"]
+        B1["Text"] --> B2["background<br/>fills text only"]
+        B2 --> B3["padding<br/>clear space outside"]
+    end
+    A ~~~ B

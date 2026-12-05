@@ -1,0 +1,13 @@
+%% SwiftUI — One Update Cycle
+%% Filename: 07-update-cycle.mmd
+%% Concept: A tap changes state; SwiftUI batches the change into a transaction, re-runs only invalidated bodies, diffs, lays out and commits once per frame.
+sequenceDiagram
+    participant U as User
+    participant M as Model
+    participant S as SwiftUI
+    U->>M: tap: isPaying = true
+    M->>S: invalidate readers
+    S->>S: re-run PayButton body
+    S->>S: diff old vs new
+    S->>S: layout · update layers
+    S-->>U: next frame

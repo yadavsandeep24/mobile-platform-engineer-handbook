@@ -1,0 +1,11 @@
+%% SwiftUI — Observation Dependency Tracking
+%% Filename: 06-dependency-tracking.mmd
+%% Concept: SwiftUI records which properties a body reads and invalidates only those views when one of them changes.
+flowchart TB
+    B1["TotalLabel.body runs"] -->|"reads"| P1["cart.totalPaise"]
+    B2["CouponField.body runs"] -->|"reads"| P2["cart.coupon"]
+    P1 --> R["registry: property → views"]
+    P2 --> R
+    W["cart.coupon = SAVE10"] --> R
+    R -->|"only reader of coupon"| I["invalidate CouponField"]
+    R -.->|"no change"| T["TotalLabel untouched"]
