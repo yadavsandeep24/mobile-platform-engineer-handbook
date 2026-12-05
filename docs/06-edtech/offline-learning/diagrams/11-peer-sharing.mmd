@@ -1,0 +1,10 @@
+%% Offline Learning — Peer Sharing
+%% Filename: 11-peer-sharing.mmd
+%% Concept: Packs copied from a classmate's phone are trusted only after the signature and hashes check out.
+flowchart TB
+    A["classmate's phone<br/>has Motion v4"] --> T["local transfer<br/>no internet"]
+    T --> S{"manifest signature<br/>valid?"}
+    S -->|"no"| X["reject"]
+    S -->|"yes"| H{"each asset hash<br/>matches?"}
+    H -->|"yes"| I["install"]
+    H -->|"no"| X

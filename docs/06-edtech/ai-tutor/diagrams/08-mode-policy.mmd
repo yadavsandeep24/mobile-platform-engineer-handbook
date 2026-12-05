@@ -1,0 +1,7 @@
+%% AI Tutor — Mode Policy
+%% Filename: 08-mode-policy.mmd
+%% Concept: What the tutor may do depends on the context: practice, homework, or a graded test.
+flowchart TB
+    M{"current mode"} -->|"practice"| P["full ladder<br/>solutions allowed"]
+    M -->|"homework"| H["hints and worked steps<br/>no final answers"]
+    M -->|"graded test"| G["tutor unavailable<br/>for that quiz"]

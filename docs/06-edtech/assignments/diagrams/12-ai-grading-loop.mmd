@@ -1,0 +1,9 @@
+%% Assignments — AI-Assisted Grading
+%% Filename: 12-ai-grading-loop.mmd
+%% Concept: AI suggests rubric levels with evidence; the teacher confirms or changes every grade.
+flowchart TB
+    S["submission"] --> AI["model suggests levels<br/>with quoted evidence"]
+    AI --> T["teacher reviews"]
+    T -->|"accept"| G["grade recorded<br/>as teacher's"]
+    T -->|"change"| G
+    G --> M["disagreement rate<br/>monitored"]

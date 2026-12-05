@@ -1,0 +1,8 @@
+%% Recommendation System — Feedback Loop Risk
+%% Filename: 10-feedback-loop.mmd
+%% Concept: Optimising for clicks can create a loop that recommends easy, entertaining content instead of learning.
+flowchart TB
+    R["recommend what<br/>gets clicked"] --> E["easy, fun videos<br/>get clicks"]
+    E --> D["more data says<br/>easy videos win"]
+    D --> R
+    D --> H["hard topics never<br/>recommended · learning stalls"]

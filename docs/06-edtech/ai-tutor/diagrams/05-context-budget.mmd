@@ -1,0 +1,8 @@
+%% AI Tutor — Context Budget
+%% Filename: 05-context-budget.mmd
+%% Concept: The prompt is packed in priority order: instructions and question first, then evidence, then recent history.
+flowchart TB
+    B["input budget<br/>4,000 tokens"] --> M["must include<br/>system + question"]
+    M --> C["best chunks<br/>up to 2,000"]
+    C --> H["newest history<br/>turns that fit"]
+    H --> S["older turns →<br/>short summary"]

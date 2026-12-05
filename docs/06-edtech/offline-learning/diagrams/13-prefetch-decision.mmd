@@ -1,0 +1,14 @@
+%% Offline Learning — Prefetch Strategy Decision
+%% Filename: 13-prefetch-decision.mmd
+%% Concept: Comparing downloading whole courses with a rolling window of upcoming lessons.
+flowchart TB
+    Start["16 GB phone · 1.5 GB budget<br/>one Wi-Fi window a week"] --> A
+    Start --> B
+    subgraph A["Option A — whole course"]
+        A1["6 GB course<br/>doesn't fit"] --> A2["download fails ·<br/>phone full"]
+    end
+    subgraph B["Option B — rolling window"]
+        B1["next lessons by<br/>schedule, in budget"] --> B2["evict completed ·<br/>repeat weekly"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

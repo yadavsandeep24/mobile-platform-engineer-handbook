@@ -1,0 +1,9 @@
+%% Attendance — Rotating QR Check-In
+%% Filename: 06-qr-flow.mmd
+%% Concept: The lecturer's screen shows a QR code that changes every 15 seconds; students scan it with their logged-in app.
+flowchart TB
+    L["lecturer device<br/>shows QR · new every 15 s"] --> S["student app scans"]
+    S --> P["POST check-in<br/>sessionId · window · code"]
+    P --> V["server verifies<br/>HMAC and time window"]
+    V --> OK["present"]
+    V --> NO["rejected · expired<br/>or wrong code"]

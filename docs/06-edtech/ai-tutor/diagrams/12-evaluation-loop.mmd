@@ -1,0 +1,9 @@
+%% AI Tutor — Evaluation Loop
+%% Filename: 12-evaluation-loop.mmd
+%% Concept: Every prompt, model or policy change is tested against golden sets and red-team cases before rollout.
+flowchart TB
+    C["change: prompt,<br/>model or policy"] --> G["golden set<br/>correctness · pedagogy"]
+    G --> R["red-team set<br/>safety · answer leaks"]
+    R --> D{"all thresholds<br/>met?"}
+    D -->|"yes"| S["staged rollout<br/>with monitoring"]
+    D -->|"no"| F["fix and retest"]

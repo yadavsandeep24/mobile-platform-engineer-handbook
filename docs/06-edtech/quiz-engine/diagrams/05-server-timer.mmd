@@ -1,0 +1,9 @@
+%% Quiz Engine — Server-Authoritative Timer
+%% Filename: 05-server-timer.mmd
+%% Concept: The server fixes the deadline at start; the app only displays the remaining time using a clock offset.
+flowchart TB
+    St["POST start"] --> D["server: deadline =<br/>start + 30 min"]
+    D --> C["app stores deadline<br/>and clock offset"]
+    C --> T["countdown =<br/>deadline − now − offset"]
+    T --> Z{"reached zero?"}
+    Z -->|"yes"| A["app submits · server<br/>rejects later answers"]

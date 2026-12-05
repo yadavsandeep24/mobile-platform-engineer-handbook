@@ -1,0 +1,9 @@
+%% Attendance — Token Computation
+%% Filename: 07-token-computation.mmd
+%% Concept: The QR code is an HMAC of the session and the current time window, truncated to six digits.
+flowchart TB
+    T["server time t"] --> W["window = floor of t ÷ 15"]
+    W --> M["message = sessionId:window"]
+    K["session secret"] --> H["HMAC-SHA256"]
+    M --> H
+    H --> C["first 4 bytes → int<br/>mod 1,000,000 → code"]

@@ -1,0 +1,10 @@
+%% Assignments — Late Policy
+%% Filename: 09-late-policy.mmd
+%% Concept: An illustrative policy deducts a percentage per started day, up to a cap, then closes submissions.
+flowchart TB
+    S["submitted at"] --> Q{"after due?"}
+    Q -->|"no"| On["on time · no penalty"]
+    Q -->|"yes"| D["days late = started<br/>24-hour periods"]
+    D --> P["penalty = 10% per day<br/>capped at 50%"]
+    P --> C{"after cut-off?"}
+    C -->|"yes"| X["not accepted"]

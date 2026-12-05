@@ -1,0 +1,9 @@
+%% Video Learning — In-Video Cue Points
+%% Filename: 08-cue-points.mmd
+%% Concept: Cue points pause the video for a quiz; the next cue is found by binary search on sorted times.
+flowchart TB
+    P["position 07:58"] --> B["binary search<br/>cues 120 · 480 · 900"]
+    B --> N["next cue 480 s"]
+    N --> Q{"reached 480?"}
+    Q -->|"yes"| Z["pause · show quiz"]
+    Z --> A["answer → resume"]

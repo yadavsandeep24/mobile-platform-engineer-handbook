@@ -1,0 +1,11 @@
+%% Quiz Engine — Question Types
+%% Filename: 03-question-types.mmd
+%% Concept: Each question type has its own answer format and scoring rule.
+flowchart TB
+    Q["question"] --> S["single choice<br/>+4 / −1"]
+    Q --> M["multi-select<br/>partial credit"]
+    Q --> N["numeric<br/>with tolerance"]
+    S ~~~ F["fill in the blank<br/>normalised text"]
+    M ~~~ X["matching<br/>pairs"]
+    Q --> F
+    Q --> X

@@ -1,0 +1,11 @@
+%% Student ERP — Timetable Model
+%% Filename: 06-timetable-model.mmd
+%% Concept: Each timetable entry ties a section, subject, teacher and room to a time slot.
+flowchart TB
+    E["timetable entry"] --> S["section · 8-B"]
+    E --> J["subject · Science"]
+    E --> T["teacher · Asha"]
+    S ~~~ R["room · Lab 2"]
+    J ~~~ W["slot · Mon<br/>09:40–10:20"]
+    E --> R
+    E --> W

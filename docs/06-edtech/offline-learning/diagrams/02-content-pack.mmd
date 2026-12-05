@@ -1,0 +1,8 @@
+%% Offline Learning — Content Pack Structure
+%% Filename: 02-content-pack.mmd
+%% Concept: A pack is a signed manifest listing every asset with its size and hash, plus the assets themselves.
+flowchart TB
+    P["pack · Physics Motion v4"] --> M["manifest.json<br/>signed by server"]
+    M --> A1["intro.mp4<br/>size · sha256"]
+    M --> A2["notes.pdf<br/>size · sha256"]
+    M --> A3["quiz.json<br/>size · sha256"]

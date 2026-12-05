@@ -1,0 +1,10 @@
+%% Attendance — Offline Roll Call
+%% Filename: 05-roll-call-offline.mmd
+%% Concept: The teacher's app records marks locally and syncs them later through an outbox.
+flowchart TB
+    O["open session<br/>roster cached"] --> D["default: all present"]
+    D --> T["tap absentees"]
+    T --> S["save locally<br/>events + outbox"]
+    S --> N{"network?"}
+    N -->|"yes"| U["push now"]
+    N -->|"no"| W["push when online"]

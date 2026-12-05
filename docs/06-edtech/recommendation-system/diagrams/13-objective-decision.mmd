@@ -1,0 +1,14 @@
+%% Recommendation System — Objective Decision
+%% Filename: 13-objective-decision.mmd
+%% Concept: Comparing watch time with predicted mastery gain as the recommender's objective.
+flowchart TB
+    Start["choose what the<br/>recommender optimises"] --> A
+    Start --> B
+    subgraph A["Option A — watch time"]
+        A1["easy, fun videos<br/>rise to the top"] --> A2["engagement up,<br/>learning flat"]
+    end
+    subgraph B["Option B — mastery gain"]
+        B1["weak prerequisites<br/>and due reviews first"] --> B2["measured by quiz<br/>improvement"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

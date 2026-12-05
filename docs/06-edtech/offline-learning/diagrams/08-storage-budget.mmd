@@ -1,0 +1,8 @@
+%% Offline Learning — Storage Budget
+%% Filename: 08-storage-budget.mmd
+%% Concept: The app plans downloads within a user-chosen budget while leaving a reserve for the phone itself.
+flowchart TB
+    F["free space 3.2 GB"] --> R["minus reserve<br/>1 GB for the OS"]
+    R --> B["user budget 1.5 GB"]
+    B --> P["plan next lessons<br/>in course order"]
+    P --> S["skip what doesn't fit ·<br/>tell the student"]

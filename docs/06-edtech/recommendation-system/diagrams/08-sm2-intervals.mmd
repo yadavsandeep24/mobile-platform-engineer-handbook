@@ -1,0 +1,8 @@
+%% Recommendation System — SM-2 Intervals
+%% Filename: 08-sm2-intervals.mmd
+%% Concept: The SM-2 algorithm grows review intervals by an ease factor that depends on answer quality.
+flowchart TB
+    Q1["quality 5 · interval 1 day<br/>ease 2.6"] --> Q2["quality 4 · 6 days<br/>ease 2.6"]
+    Q2 --> Q3["quality 3 · 16 days<br/>ease 2.46"]
+    Q3 --> Q4["quality 2 · forgot<br/>reset to 1 day"]
+    Q4 --> Q5["quality 5 · 1 day<br/>ease 2.56"]

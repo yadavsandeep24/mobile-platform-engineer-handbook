@@ -1,0 +1,9 @@
+%% Learning Management System — Prerequisite Graph
+%% Filename: 08-prerequisite-dag.mmd
+%% Concept: Prerequisites form a directed acyclic graph; a lesson unlocks only when all its parents are complete.
+flowchart TB
+    S["L1 Speed"] --> A["L2 Acceleration"]
+    S --> G["L3 Graphs of motion"]
+    A --> E["L4 Equations of motion"]
+    G --> E
+    E --> Q["L5 Module test"]

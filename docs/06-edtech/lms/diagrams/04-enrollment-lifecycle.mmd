@@ -1,0 +1,11 @@
+%% Learning Management System — Enrollment Lifecycle
+%% Filename: 04-enrollment-lifecycle.mmd
+%% Concept: An enrollment is a small state machine; most LMS bugs come from forgetting one of its transitions.
+flowchart TB
+    I["invited"] -->|"accepts"| A["active"]
+    P["pending payment"] -->|"payment confirmed"| A
+    A -->|"finishes course"| C["completed"]
+    A -->|"drops or is removed"| W["withdrawn"]
+    A -->|"access window ends"| E["expired"]
+    E -->|"renews"| A
+    W -->|"re-enrolled"| A

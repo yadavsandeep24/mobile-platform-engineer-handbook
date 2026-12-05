@@ -1,0 +1,12 @@
+%% Learning Management System — Outline Manifest Fetch
+%% Filename: 05-outline-manifest.mmd
+%% Concept: The app fetches a compact course outline once, revalidates it with an ETag, and fetches heavy content lazily.
+flowchart TB
+    O["open course"] --> C{"outline cached?"}
+    C -->|"no"| G["GET /courses/42/outline"]
+    C -->|"yes"| R["GET with If-None-Match: v17"]
+    R -->|"304 Not Modified"| U["use cached outline"]
+    R -->|"200 + ETag v18"| S["store new outline"]
+    G --> S
+    S --> U
+    U --> Lz["fetch lesson bodies<br/>only when opened"]

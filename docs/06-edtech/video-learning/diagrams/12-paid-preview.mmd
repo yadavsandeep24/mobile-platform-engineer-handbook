@@ -1,0 +1,8 @@
+%% Video Learning — Paid Preview Gating
+%% Filename: 12-paid-preview.mmd
+%% Concept: Free previews and paid lessons are enforced by the server issuing short-lived playback tokens.
+flowchart TB
+    O["open paid lesson"] --> E{"entitlement?"}
+    E -->|"yes"| F["token for full<br/>playlist · 15 min"]
+    E -->|"no"| P["token for preview<br/>first 2 min only"]
+    P --> B["paywall at 02:00<br/>PayFlow checkout"]

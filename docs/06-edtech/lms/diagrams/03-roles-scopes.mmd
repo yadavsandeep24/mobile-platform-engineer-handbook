@@ -1,0 +1,10 @@
+%% Learning Management System — Roles and Scopes
+%% Filename: 03-roles-scopes.mmd
+%% Concept: A permission is a role granted within a scope; the same person can hold different roles in different scopes.
+flowchart TB
+    U["person · Asha"] --> G1["grant: teacher<br/>scope: Physics 10-A"]
+    U --> G2["grant: parent<br/>scope: student Ravi"]
+    U --> G3["grant: student<br/>scope: Teacher PD course"]
+    G1 --> A1["can grade 10-A work"]
+    G2 --> A2["can view Ravi's progress"]
+    G3 --> A3["can take PD lessons"]

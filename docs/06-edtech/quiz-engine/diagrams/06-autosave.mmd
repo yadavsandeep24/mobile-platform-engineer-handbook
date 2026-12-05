@@ -1,0 +1,9 @@
+%% Quiz Engine — Answer Autosave
+%% Filename: 06-autosave.mmd
+%% Concept: Each answer change is saved locally and sent with a sequence number; the server keeps the highest sequence.
+flowchart TB
+    Ch["student picks B on Q4"] --> L["save locally<br/>seq 7"]
+    L --> Q["send when online<br/>attemptId · Q4 · B · seq 7"]
+    Q --> S{"seq greater than<br/>stored seq?"}
+    S -->|"yes"| W["store answer"]
+    S -->|"no"| I["ignore stale<br/>or duplicate"]

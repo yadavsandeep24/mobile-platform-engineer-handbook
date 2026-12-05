@@ -1,0 +1,14 @@
+%% Learning Management System — Live Edit vs Versioned Course
+%% Filename: 13-versioning-decision.mmd
+%% Concept: Comparing editing a live course in place with publishing immutable versions.
+flowchart TB
+    Start["teacher reorganises a<br/>course mid-term"] --> A
+    Start --> B
+    subgraph A["Option A — edit live"]
+        A1["changes hit students<br/>immediately"] --> A2["progress points at<br/>moved or deleted items"]
+    end
+    subgraph B["Option B — versioned publish"]
+        B1["students stay on<br/>their version"] --> B2["migrate with an<br/>item ID mapping"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

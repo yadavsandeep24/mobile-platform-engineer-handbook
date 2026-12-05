@@ -1,0 +1,10 @@
+%% Video Learning — Interval Merge
+%% Filename: 05-interval-merge.mmd
+%% Concept: Sorting watched ranges by start and merging overlaps gives the unique seconds covered.
+flowchart TB
+    A["ranges in any order"] --> S["sort by start"]
+    S --> M{"next start ≤<br/>current end?"}
+    M -->|"yes"| E["extend current end"]
+    M -->|"no"| N["close current,<br/>start a new interval"]
+    E --> M
+    N --> M

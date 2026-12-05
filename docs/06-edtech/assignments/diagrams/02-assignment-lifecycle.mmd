@@ -1,0 +1,9 @@
+%% Assignments — Assignment Lifecycle
+%% Filename: 02-assignment-lifecycle.mmd
+%% Concept: An assignment moves from draft to closed; its dates decide what students may do at each stage.
+flowchart TB
+    D["draft"] -->|"publish"| O["open for submission"]
+    O -->|"due date"| L["late window"]
+    L -->|"cut-off"| C["closed"]
+    C --> G["grading"]
+    G --> R["grades returned"]

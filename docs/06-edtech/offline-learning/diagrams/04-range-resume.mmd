@@ -1,0 +1,8 @@
+%% Offline Learning — Resumable Range Requests
+%% Filename: 04-range-resume.mmd
+%% Concept: After an interruption, the app asks only for the bytes it doesn't have yet.
+flowchart TB
+    P["partial file<br/>72 MiB of 160 MiB"] --> R["GET with<br/>Range: bytes=75497472-"]
+    R --> S{"server reply"}
+    S -->|"206 Partial Content"| A["append remaining<br/>88 MiB"]
+    S -->|"200 OK"| X["range ignored ·<br/>restart from zero"]

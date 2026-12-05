@@ -1,0 +1,8 @@
+%% Offline Learning — Eviction Policy
+%% Filename: 09-eviction.mmd
+%% Concept: When space runs out, the app removes completed, least recently used content, never unsynced work.
+flowchart TB
+    L["low on space"] --> N["never evict<br/>unsynced progress or answers"]
+    L --> C["candidates: completed<br/>lessons, oldest first"]
+    C --> A["ask or auto-remove<br/>per user setting"]
+    A --> F["space freed ·<br/>re-download any time"]

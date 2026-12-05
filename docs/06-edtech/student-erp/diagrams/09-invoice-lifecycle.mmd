@@ -1,0 +1,11 @@
+%% Student ERP — Fee Invoice Lifecycle
+%% Filename: 09-invoice-lifecycle.mmd
+%% Concept: A fee invoice is a state machine driven by payments, waivers and due dates.
+flowchart TB
+    I["issued"] -->|"part payment"| PP["partially paid"]
+    I -->|"full payment"| P["paid"]
+    PP -->|"remaining paid"| P
+    I -->|"due date passes"| O["overdue"]
+    O -->|"paid with late fee"| P
+    I -->|"scholarship"| W["waived"]
+    P -->|"refund"| R["refunded"]

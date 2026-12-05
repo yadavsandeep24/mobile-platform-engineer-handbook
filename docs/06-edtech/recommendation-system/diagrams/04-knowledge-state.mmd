@@ -1,0 +1,9 @@
+%% Recommendation System — Knowledge State
+%% Filename: 04-knowledge-state.mmd
+%% Concept: The system keeps a mastery estimate per skill, updated from every answer.
+flowchart TB
+    K["Ravi's knowledge state"] --> A["speed and velocity<br/>0.92"]
+    K --> B["v–t graphs<br/>0.15"]
+    K --> C["equations of motion<br/>0.40"]
+    A ~~~ B
+    B --> W["weakest prerequisite<br/>→ remediation first"]

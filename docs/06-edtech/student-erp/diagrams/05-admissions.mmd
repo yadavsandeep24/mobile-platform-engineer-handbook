@@ -1,0 +1,11 @@
+%% Student ERP — Admissions Pipeline
+%% Filename: 05-admissions.mmd
+%% Concept: Admissions is a funnel of states; only the last step creates a student record.
+flowchart TB
+    I["inquiry"] --> A["application"]
+    A --> D["documents verified"]
+    D --> O["offer made"]
+    O --> P["admission fee paid"]
+    P --> S["student record created<br/>section assigned"]
+    A -.-> X["rejected or withdrawn"]
+    O -.-> X

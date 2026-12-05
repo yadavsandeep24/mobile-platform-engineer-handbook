@@ -1,0 +1,9 @@
+%% Learning Management System — Unlock Walkthrough
+%% Filename: 09-unlock-walkthrough.mmd
+%% Concept: With L1 and L2 complete, a single pass in topological order marks which lessons are complete, available, or locked.
+flowchart TB
+    L1["L1 · complete"] --> L2["L2 · complete"]
+    L1 --> L3["L3 · available"]
+    L2 --> L4["L4 · locked<br/>waits for L3"]
+    L3 --> L4
+    L4 --> L5["L5 · locked"]

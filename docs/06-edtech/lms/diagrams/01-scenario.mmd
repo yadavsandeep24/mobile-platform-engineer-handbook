@@ -1,0 +1,11 @@
+%% Learning Management System — Course Launch Scenario
+%% Filename: 01-scenario.mmd
+%% Concept: One teacher publishes a course that thousands of students on different devices must see consistently, with progress and locks computed per student.
+flowchart TB
+    T["teacher publishes<br/>Class 10 Physics"] --> L["LMS"]
+    L --> P["phone · Android"]
+    L --> I["tablet · iPad"]
+    L --> W["web · school lab"]
+    P ~~~ I
+    I ~~~ W
+    P --> Q["same outline everywhere?<br/>which lessons are unlocked?<br/>how much is done?"]

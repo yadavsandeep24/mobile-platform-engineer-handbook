@@ -1,0 +1,10 @@
+%% Recommendation System — Candidate Sources
+%% Filename: 03-candidate-sources.mmd
+%% Concept: Candidates come from the course graph, the student's weaknesses, review schedules and similar content.
+flowchart TB
+    S["candidates"] --> P["prerequisite graph<br/>newly unlocked lessons"]
+    S --> W["weak skills<br/>low mastery"]
+    S --> D["spaced review<br/>items due today"]
+    S --> M["similar content<br/>embeddings"]
+    P ~~~ W
+    D ~~~ M

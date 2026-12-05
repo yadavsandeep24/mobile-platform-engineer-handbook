@@ -1,0 +1,8 @@
+%% Assignments — Resume Walkthrough
+%% Filename: 07-resume-walkthrough.mmd
+%% Concept: Resuming saves the bytes already committed; restarting would send the whole file again.
+flowchart TB
+    T["total 24,117,248 bytes"] --> K["committed before drop<br/>10,485,760 bytes"]
+    K --> R["resume sends<br/>13,631,488 bytes"]
+    T --> X["restart would send<br/>24,117,248 bytes"]
+    R ~~~ X

@@ -1,0 +1,8 @@
+%% AI Tutor — Packing Walkthrough
+%% Filename: 06-packing-walkthrough.mmd
+%% Concept: Greedy packing selects three chunks and three history turns, using 3,880 of 4,000 tokens.
+flowchart TB
+    M["system 600 + question 80<br/>= 680"] --> C["chunks c1 700, c2 650,<br/>c4 500 = 1,850"]
+    C --> X["c3 900 and c5 800<br/>don't fit the cap"]
+    C --> H["history h1, h2, h3<br/>= 1,350"]
+    H --> T["total 3,880 · h4 summarised"]

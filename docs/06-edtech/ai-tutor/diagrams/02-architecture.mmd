@@ -1,0 +1,11 @@
+%% AI Tutor — Tutor Architecture
+%% Filename: 02-architecture.mmd
+%% Concept: The app talks to a tutor service that wraps the model with retrieval, tools, policy and safety layers.
+flowchart TB
+    A["mobile app"] --> GW["tutor gateway<br/>auth · limits · mode"]
+    GW --> IN["input checks<br/>safety · PII redaction"]
+    IN --> RAG["retrieve course content<br/>pinned version"]
+    RAG --> P["prompt assembly<br/>within token budget"]
+    P --> M["language model<br/>+ tools"]
+    M --> OUT["output checks<br/>safety · answer policy"]
+    OUT --> A

@@ -1,0 +1,9 @@
+%% Recommendation System — Recommendation Pipeline
+%% Filename: 02-pipeline.mmd
+%% Concept: Recommendations flow through candidate generation, filtering, ranking and re-ranking, then get an explanation.
+flowchart TB
+    C["candidate generation<br/>hundreds of items"] --> F["filter<br/>locked, done, not allowed"]
+    F --> R["rank<br/>score each candidate"]
+    R --> RR["re-rank<br/>diversity · guardrails"]
+    RR --> X["explain<br/>'because…'"]
+    X --> U["top 3 to the app"]

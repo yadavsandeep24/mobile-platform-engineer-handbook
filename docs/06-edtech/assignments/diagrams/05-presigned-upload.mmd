@@ -1,0 +1,10 @@
+%% Assignments — Presigned Upload
+%% Filename: 05-presigned-upload.mmd
+%% Concept: The app uploads directly to object storage with a short-lived signed URL; the API only handles metadata.
+flowchart TB
+    A["app: create upload<br/>size · type · checksum"] --> API["assignment API<br/>checks permission"]
+    API --> URL["returns signed URL<br/>valid for minutes"]
+    URL --> OS["app uploads bytes<br/>to object storage"]
+    OS --> C["app: complete upload"]
+    C --> V["API verifies size and<br/>checksum · scans file"]
+    V --> S["submission recorded"]

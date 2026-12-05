@@ -1,0 +1,9 @@
+%% Offline Learning — Atomic Install
+%% Filename: 05-atomic-install.mmd
+%% Concept: Files are downloaded to a temporary name and renamed only after verification, so a half-file is never used.
+flowchart TB
+    T["write to motion.mp4.part"] --> H["hash while writing"]
+    H --> C{"hash matches<br/>manifest?"}
+    C -->|"yes"| M["rename to motion.mp4<br/>atomic on same volume"]
+    C -->|"no"| D["delete .part"]
+    M --> U["mark asset installed<br/>in local DB"]

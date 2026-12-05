@@ -1,0 +1,12 @@
+%% Attendance — Proxy Check-In Signals
+%% Filename: 11-proxy-signals.mmd
+%% Concept: Signals that suggest one student checked in for others; they trigger review, never automatic punishment.
+flowchart TB
+    S["suspicious patterns"] --> D["one device ID used<br/>by several accounts"]
+    S --> T["many check-ins from one<br/>device within seconds"]
+    D ~~~ L["check-in far from<br/>the campus network"]
+    T ~~~ H["head count lower<br/>than check-ins"]
+    S --> L
+    S --> H
+    L --> R["flag for teacher review"]
+    H --> R

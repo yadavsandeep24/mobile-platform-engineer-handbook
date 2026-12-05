@@ -1,0 +1,8 @@
+%% Offline Learning — Offline Licence
+%% Filename: 10-offline-licence.mmd
+%% Concept: Protected content carries a licence that expires unless the device checks in periodically.
+flowchart TB
+    D["download with<br/>persistent licence"] --> E["licence valid<br/>for 30 days"]
+    E --> C{"check-in before<br/>expiry?"}
+    C -->|"yes"| R["renew · entitlement<br/>still active"]
+    C -->|"no"| X["playback blocked ·<br/>notes still readable"]

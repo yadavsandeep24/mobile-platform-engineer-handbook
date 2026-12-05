@@ -1,0 +1,9 @@
+%% AI Tutor — Safety Layers
+%% Filename: 03-safety-layers.mmd
+%% Concept: Several independent checks surround the model, so no single failure exposes a child to harm.
+flowchart TB
+    Q["student message"] --> I["input classifier<br/>self-harm, abuse, PII"]
+    I --> Mo["model with tutor<br/>system instructions"]
+    Mo --> O["output classifier<br/>unsafe or off-policy"]
+    O --> L["policy: hints not<br/>answers in homework mode"]
+    L --> D["deliver or replace<br/>with safe response"]

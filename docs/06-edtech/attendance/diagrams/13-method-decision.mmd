@@ -1,0 +1,14 @@
+%% Attendance — Capture Method Decision
+%% Filename: 13-method-decision.mmd
+%% Concept: Comparing student self check-in with teacher roll call for a primary school.
+flowchart TB
+    Start["primary school · ages 6–11<br/>shared or no phones"] --> A
+    Start --> B
+    subgraph A["Option A — QR self check-in"]
+        A1["needs a phone<br/>per child"] --> A2["excludes children<br/>without devices"]
+    end
+    subgraph B["Option B — teacher roll call"]
+        B1["one teacher device<br/>works offline"] --> B2["fast with<br/>all-present default"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

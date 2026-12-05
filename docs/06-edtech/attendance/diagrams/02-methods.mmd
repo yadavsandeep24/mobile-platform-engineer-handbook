@@ -1,0 +1,11 @@
+%% Attendance — Capture Methods
+%% Filename: 02-methods.mmd
+%% Concept: Each capture method trades speed, proof of presence, cost and privacy differently.
+flowchart TB
+    M["how is presence captured?"] --> R["teacher roll call<br/>trusted · works offline"]
+    M --> Q["rotating QR<br/>fast for large rooms"]
+    M --> B["BLE beacon<br/>hands-free · needs hardware"]
+    R ~~~ G["geofence<br/>coarse · battery cost"]
+    Q ~~~ F["face recognition<br/>high privacy risk"]
+    M --> G
+    M --> F

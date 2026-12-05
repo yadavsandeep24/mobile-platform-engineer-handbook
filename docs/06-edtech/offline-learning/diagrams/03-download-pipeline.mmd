@@ -1,0 +1,10 @@
+%% Offline Learning — Download Pipeline
+%% Filename: 03-download-pipeline.mmd
+%% Concept: Downloads are queued, fetched resumably, verified, and only then installed.
+flowchart TB
+    Q["download queue<br/>by priority"] --> C{"Wi-Fi and<br/>enough space?"}
+    C -->|"no"| W["wait"]
+    C -->|"yes"| F["fetch with<br/>Range requests"]
+    F --> V["verify sha256"]
+    V -->|"ok"| I["atomic install"]
+    V -->|"mismatch"| R["delete · retry"]

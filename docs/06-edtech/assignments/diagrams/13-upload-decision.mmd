@@ -1,0 +1,14 @@
+%% Assignments — Upload Path Decision
+%% Filename: 13-upload-decision.mmd
+%% Concept: Comparing uploads through the API server with direct uploads to object storage.
+flowchart TB
+    Start["2,000 photo uploads<br/>between 21:00 and 23:59"] --> A
+    Start --> B
+    subgraph A["Option A — via API servers"]
+        A1["every byte passes<br/>through app servers"] --> A2["servers tied up by<br/>slow 3G uploads"]
+    end
+    subgraph B["Option B — presigned direct"]
+        B1["bytes go to<br/>object storage"] --> B2["API handles only<br/>small metadata calls"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

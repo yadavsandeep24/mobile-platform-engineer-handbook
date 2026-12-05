@@ -1,0 +1,7 @@
+%% Quiz Engine — Bank, Template, Attempt
+%% Filename: 02-bank-template-attempt.mmd
+%% Concept: Questions live in a bank; a quiz template selects them; each student's attempt is a frozen instance.
+flowchart TB
+    B["question bank<br/>tagged by topic, difficulty"] --> T["quiz template<br/>rules: 10 questions, 30 min"]
+    T --> A1["attempt · Ravi<br/>frozen question list + seed"]
+    T --> A2["attempt · Meera<br/>different order"]

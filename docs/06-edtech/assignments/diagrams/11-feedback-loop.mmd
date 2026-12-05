@@ -1,0 +1,9 @@
+%% Assignments — Feedback Loop
+%% Filename: 11-feedback-loop.mmd
+%% Concept: Grading returns annotated work; students can resubmit when the teacher allows it.
+flowchart TB
+    G["teacher annotates<br/>page images"] --> F["rubric + comment"]
+    F --> R["returned to student"]
+    R --> N["student and guardian<br/>notified"]
+    R --> S["resubmission<br/>if allowed"]
+    S --> G
