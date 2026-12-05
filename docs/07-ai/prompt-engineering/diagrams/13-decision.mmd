@@ -1,0 +1,15 @@
+%% Prompt Engineering — Prompt Placement Decision
+%% Filename: 13-decision.mmd
+%% Concept: Compares prompts hard-coded in the app with versioned templates on the server.
+
+flowchart TB
+    Start["quiz generator prompt"] --> A
+    Start --> B
+    subgraph A["Option A — prompt in the app"]
+        A1["string in app code"] --> A2["fix needs a release<br/>old versions linger"]
+    end
+    subgraph B["Option B — server template"]
+        B1["app sends lessonId"] --> B2["versioned, evaluated<br/>changed in minutes"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

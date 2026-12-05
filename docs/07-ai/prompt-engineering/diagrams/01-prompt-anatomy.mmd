@@ -1,0 +1,15 @@
+%% Prompt Engineering — Prompt Anatomy
+%% Filename: 01-prompt-anatomy.mmd
+%% Concept: A good prompt separates role, task, context, constraints, output format, and examples.
+
+flowchart TB
+    P["prompt"] --> R["role<br/>who the model is"]
+    P --> T["task<br/>what to do"]
+    R ~~~ C["context<br/>lesson text, data"]
+    T ~~~ K["constraints<br/>length, tone, rules"]
+    P --> C
+    P --> K
+    C ~~~ F["output format<br/>JSON schema"]
+    K ~~~ E["examples<br/>few-shot"]
+    P --> F
+    P --> E

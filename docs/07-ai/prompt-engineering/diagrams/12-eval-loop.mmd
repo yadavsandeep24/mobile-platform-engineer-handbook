@@ -1,0 +1,11 @@
+%% Prompt Engineering — Evaluation Loop
+%% Filename: 12-eval-loop.mmd
+%% Concept: Prompt changes are tested against a fixed evaluation set before and after release.
+
+flowchart TB
+    C["change prompt or model"] --> E["run eval set<br/>checks + graded samples"]
+    E --> G{"better and<br/>no regressions?"}
+    G -->|"no"| C
+    G -->|"yes"| R["ramp behind a flag"]
+    R --> P["production feedback<br/>adds new eval cases"]
+    P --> E

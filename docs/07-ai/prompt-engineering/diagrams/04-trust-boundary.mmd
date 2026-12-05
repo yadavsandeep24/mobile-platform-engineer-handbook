@@ -1,0 +1,9 @@
+%% Prompt Engineering — Trusted and Untrusted Text
+%% Filename: 04-trust-boundary.mmd
+%% Concept: Instructions come from the developer; user input and documents are data, wrapped and labelled.
+
+flowchart TB
+    S["system prompt<br/>developer rules · trusted"] --> M["rendered prompt"]
+    U["student question<br/>untrusted"] --> W["wrapped in tags<br/>labelled as data"]
+    D["lesson or web text<br/>untrusted"] --> W
+    W --> M

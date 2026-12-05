@@ -1,0 +1,11 @@
+%% Prompt Engineering — Prompt Template Record
+%% Filename: 09-template-record.mmd
+%% Concept: A prompt is versioned configuration: text, variables, model, parameters, and schema.
+
+flowchart TB
+    T["template quiz.generate v3"] --> X["text with {variables}"]
+    T --> M["model + temperature"]
+    X ~~~ S["output schema"]
+    M ~~~ V["eval score, owner"]
+    T --> S
+    T --> V

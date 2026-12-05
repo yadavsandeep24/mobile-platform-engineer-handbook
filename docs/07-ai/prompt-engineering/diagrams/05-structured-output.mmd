@@ -1,0 +1,10 @@
+%% Prompt Engineering — Structured Output Loop
+%% Filename: 05-structured-output.mmd
+%% Concept: Model output is parsed and validated; one repair attempt is made before failing safely.
+
+flowchart TB
+    G["generate"] --> P{"parses and<br/>validates?"}
+    P -->|"yes"| U["use it"]
+    P -->|"no, first time"| R["repair: resend with<br/>validator errors"]
+    R --> G
+    P -->|"no, again"| F["fail safely<br/>fallback content"]

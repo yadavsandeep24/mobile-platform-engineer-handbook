@@ -1,0 +1,11 @@
+%% Prompt Engineering — Worked Example
+%% Filename: 10-worked-example.mmd
+%% Concept: Rendering, generating, validating, repairing, and logging one quiz question.
+
+flowchart TB
+    S1["1 · render template"] --> S2["2 · check token budget"]
+    S2 --> S3["3 · generate"]
+    S3 --> S4["4 · parse: prose around JSON"]
+    S4 --> S5["5 · validate: answerIndex 4"]
+    S5 --> S6["6 · repair with errors"]
+    S6 --> S7["7 · valid · log versions"]
