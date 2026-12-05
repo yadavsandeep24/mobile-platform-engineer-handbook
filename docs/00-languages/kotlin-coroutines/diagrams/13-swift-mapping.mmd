@@ -1,0 +1,9 @@
+%% Kotlin Coroutines — Kotlin Coroutines vs Swift Concurrency
+%% Filename: 13-swift-mapping.mmd
+%% Concept: Most coroutine concepts have a direct Swift counterpart; actors are Swift's compiler-checked version of confinement.
+flowchart TB
+    P1["suspend fun ⇄ async func"] ~~~ P2["coroutineScope + async ⇄<br/>async let · TaskGroup"]
+    P2 ~~~ P3["Job.cancel · ensureActive ⇄<br/>Task.cancel · checkCancellation"]
+    P3 ~~~ P4["Flow ⇄ AsyncSequence"]
+    P4 ~~~ P5["Mutex · limitedParallelism 1 ⇄<br/>actor"]
+    P5 ~~~ P6["Dispatchers.Main ⇄ MainActor"]

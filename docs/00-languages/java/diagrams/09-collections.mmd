@@ -1,0 +1,14 @@
+%% Java — The Collections Framework
+%% Filename: 09-collections.mmd
+%% Concept: Interfaces describe behaviour; implementations choose the data structure and its complexity.
+flowchart TB
+    CO["Collection"] --> L["List<br/>ordered, indexed"]
+    CO --> S["Set<br/>unique"]
+    CO --> Q["Queue / Deque"]
+    L --> AL["ArrayList<br/>array"]
+    S --> HS["HashSet<br/>hash table"]
+    S --> TS["TreeSet<br/>red-black tree"]
+    Q --> AD["ArrayDeque<br/>ring buffer"]
+    AL ~~~ M
+    M["Map<br/>key → value"] --> HM["HashMap<br/>hash table"]
+    M --> LHM["LinkedHashMap<br/>LRU-ready"]

@@ -1,0 +1,14 @@
+%% Kotlin Coroutines — Design Decision: One-Off UI Events
+%% Filename: 15-events-decision.mmd
+%% Concept: Modelling a navigation event as state that the UI consumes avoids lost or replayed events that a raw SharedFlow or Channel can cause.
+flowchart TB
+    Start["payment captured:<br/>navigate to receipt"] --> A
+    Start --> B
+    subgraph A["Option A — SharedFlow event"]
+        A1["emit NavigateToReceipt"] --> A2["lost if no collector,<br/>e.g. during rotation"]
+    end
+    subgraph B["Option B — part of UiState"]
+        B1["state.receiptId = r1"] --> B2["UI navigates, then calls<br/>onReceiptShown"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

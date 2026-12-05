@@ -1,0 +1,11 @@
+%% Kotlin Coroutines — The Big Picture
+%% Filename: 01-big-picture.mmd
+%% Concept: A scope owns jobs, each coroutine's context picks a dispatcher, and dispatchers run many coroutines on a few threads.
+flowchart TB
+    SC["CoroutineScope<br/>e.g. viewModelScope"] --> J1["Job: loadHome"]
+    SC --> J2["Job: pollStatus"]
+    J1 --> C1["child: profile"]
+    J1 --> C2["child: timetable"]
+    C1 --> DM["Dispatchers.Main<br/>1 UI thread"]
+    C2 --> DI["Dispatchers.IO<br/>pool of threads"]
+    J2 --> DD["Dispatchers.Default<br/>one thread per core"]

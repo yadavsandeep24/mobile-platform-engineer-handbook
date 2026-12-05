@@ -1,0 +1,8 @@
+%% Kotlin — How a Suspend Function Runs
+%% Filename: 04-coroutine-state-machine.mmd
+%% Concept: The compiler turns a suspend function into a state machine; each suspension point saves state in a continuation object and frees the thread.
+flowchart TB
+    S0["state 0<br/>call loadProfile()"] -->|"suspends:<br/>save locals in continuation"| T["thread is free<br/>for other work"]
+    T -->|"result ready:<br/>resume continuation"| S1["state 1<br/>call loadTimetable()"]
+    S1 -->|"suspends again"| T2["thread is free"]
+    T2 -->|"resume"| S2["state 2<br/>combine and return"]

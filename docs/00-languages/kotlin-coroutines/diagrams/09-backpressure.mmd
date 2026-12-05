@@ -1,0 +1,9 @@
+%% Kotlin Coroutines — Backpressure Strategies
+%% Filename: 09-backpressure.mmd
+%% Concept: When the producer is faster than the collector, choose to wait, buffer, drop intermediates, or restart on the latest value.
+flowchart TB
+    P["fast producer<br/>1 value / 100 ms"] --> Q{"slow collector<br/>300 ms / value"}
+    Q -->|"default"| D["suspend producer<br/>all values, slowest"]
+    Q -->|"buffer"| B["queue values<br/>all values, overlap work"]
+    Q -->|"conflate"| C["keep only newest<br/>skip intermediates"]
+    Q -->|"collectLatest"| L["cancel old work<br/>finish only the last"]

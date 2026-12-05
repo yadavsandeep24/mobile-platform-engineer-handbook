@@ -1,0 +1,16 @@
+%% Java — Primitives vs References
+%% Filename: 06-primitives-vs-references.mmd
+%% Concept: A primitive stores its value directly; a reference stores the address of an object on the heap, and boxing creates such an object.
+flowchart TB
+    subgraph Stack["stack frame of pay()"]
+        A["int amount = 500<br/>value stored inline"]
+        B["Integer boxed<br/>reference →"]
+        C["String id<br/>reference →"]
+    end
+    subgraph Heap["heap (managed by GC)"]
+        H1["Integer object<br/>header + value 500"]
+        H2["String object<br/>header + bytes 'pay_42'"]
+    end
+    B --> H1
+    C --> H2
+    Stack ~~~ Heap

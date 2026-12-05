@@ -1,0 +1,10 @@
+%% Kotlin — Structured Concurrency
+%% Filename: 09-structured-concurrency.mmd
+%% Concept: Coroutines form a tree; a parent waits for its children, cancelling the parent cancels them, and a failing child cancels its siblings.
+flowchart TB
+    VM["viewModelScope<br/>cancelled in onCleared"] --> P["launch: loadHome"]
+    P --> C1["async: profile"]
+    P --> C2["async: timetable"]
+    P --> C3["async: announcements"]
+    C2 -.->|"throws"| X["parent cancels<br/>profile and announcements"]
+    X -.-> E["exception reaches<br/>loadHome's caller"]

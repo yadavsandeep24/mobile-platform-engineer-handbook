@@ -1,0 +1,9 @@
+%% Kotlin Coroutines — Dispatchers and withContext
+%% Filename: 05-dispatchers.mmd
+%% Concept: withContext hops a coroutine to another dispatcher for a block and back, and limitedParallelism carves a bounded view out of a pool.
+flowchart TB
+    UI["Main: button tapped"] -->|"withContext IO"| IO["IO pool<br/>read file, HTTP"]
+    IO -->|"returns value"| UI2["Main: render result"]
+    UI2 -->|"withContext Default"| DF["Default pool<br/>parse, sort, hash"]
+    DF --> UI3["Main: update list"]
+    IO ~~~ LP["IO.limitedParallelism 2<br/>at most 2 DB writes"]

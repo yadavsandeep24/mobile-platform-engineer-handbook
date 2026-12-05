@@ -1,0 +1,11 @@
+%% Kotlin — One Language, Several Targets
+%% Filename: 01-kotlin-targets.mmd
+%% Concept: The Kotlin compiler shares one frontend and emits JVM bytecode, native binaries or JavaScript/Wasm depending on the target.
+flowchart TB
+    S["Checkout.kt<br/>Kotlin source"] --> F["K2 compiler frontend<br/>parse · resolve · type-check"]
+    F --> JVM["JVM backend<br/>.class bytecode"]
+    F --> N["Kotlin/Native<br/>LLVM machine code"]
+    F --> W["Kotlin/JS · Wasm"]
+    JVM --> A["Android: D8/R8 → DEX → ART"]
+    N --> I["iOS framework<br/>called from Swift"]
+    W --> B["browser / web"]

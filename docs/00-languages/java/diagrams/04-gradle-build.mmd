@@ -1,0 +1,11 @@
+%% Java — The Android Build Pipeline
+%% Filename: 04-gradle-build.mmd
+%% Concept: Gradle orchestrates javac and kotlinc, then D8/R8 turn bytecode into a shrunk DEX inside the app bundle.
+flowchart TB
+    G["Gradle + Android Gradle Plugin"] --> JV["javac<br/>.java → .class"]
+    G --> KT["kotlinc<br/>.kt → .class"]
+    JV --> CL["all .class files<br/>app + libraries"]
+    KT --> CL
+    CL --> R8["R8<br/>desugar · shrink · obfuscate · dex"]
+    R8 --> DX["classes.dex"]
+    DX --> AAB["APK / AAB<br/>DEX + resources + manifest"]

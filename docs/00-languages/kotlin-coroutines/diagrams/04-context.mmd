@@ -1,0 +1,7 @@
+%% Kotlin Coroutines — CoroutineContext
+%% Filename: 04-context.mmd
+%% Concept: A context is an indexed set of elements combined with plus; children inherit it and override individual elements.
+flowchart TB
+    P["parent context<br/>Job · Main · name=checkout"] --> PLUS["+ Dispatchers.Default<br/>+ CoroutineName fraud"]
+    PLUS --> CH["child context<br/>new child Job · Default<br/>name=fraud"]
+    CH --> E["one element per key:<br/>Job = lifecycle, cancellation<br/>Dispatcher = which threads<br/>CoroutineName = debugging<br/>ExceptionHandler = last resort"]

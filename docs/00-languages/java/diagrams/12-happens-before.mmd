@@ -1,0 +1,8 @@
+%% Java — Visibility and Happens-Before
+%% Filename: 12-happens-before.mmd
+%% Concept: Without synchronization one thread may never see another's write; volatile, locks and thread start/join create happens-before edges.
+flowchart TB
+    W["Thread A<br/>result = data<br/>ready = true"] --> Q{"is ready<br/>volatile?"}
+    Q -->|"no"| X["Thread B may see stale ready<br/>or a half-built result"]
+    Q -->|"yes"| OK["write of ready happens-before<br/>B's read of ready<br/>B sees result too"]
+    OK --> T["other edges:<br/>synchronized unlock → lock<br/>Thread.start · join · Future.get"]

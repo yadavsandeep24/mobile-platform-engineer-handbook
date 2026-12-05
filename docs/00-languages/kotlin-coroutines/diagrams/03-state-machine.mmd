@@ -1,0 +1,14 @@
+%% Kotlin Coroutines — Suspension Under the Hood
+%% Filename: 03-state-machine.mmd
+%% Concept: A suspend function returns COROUTINE_SUSPENDED and parks its state in a continuation; resume re-enters it at the saved label.
+sequenceDiagram
+    participant M as main thread
+    participant F as checkout()
+    participant B as bank callback
+    M->>F: call (label 0)
+    F->>B: register continuation
+    F-->>M: COROUTINE_SUSPENDED
+    M->>M: free for other work
+    B->>F: resume("CAPTURED")
+    F->>F: jump to label 1
+    F-->>M: completion: receipt

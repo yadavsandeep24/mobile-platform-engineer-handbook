@@ -1,0 +1,10 @@
+%% Kotlin Coroutines — Cold to Hot: stateIn and shareIn
+%% Filename: 10-hot-flows.mmd
+%% Concept: stateIn and shareIn run one upstream collection in a scope and multicast it, so many collectors don't multiply network work.
+flowchart TB
+    U["cold upstream<br/>exchangeRate flow"] --> SI["stateIn / shareIn<br/>in viewModelScope"]
+    SI --> H["one hot flow<br/>one network subscription"]
+    H --> C1["screen collector"]
+    H --> C2["widget collector"]
+    H --> C3["analytics collector"]
+    SI ~~~ ST["SharingStarted:<br/>Eagerly · Lazily ·<br/>WhileSubscribed 5000"]

@@ -1,0 +1,9 @@
+%% Kotlin Coroutines — A Flow Pipeline
+%% Filename: 08-flow-pipeline.mmd
+%% Concept: Operators wrap the upstream lazily; flowOn changes the dispatcher only for the operators above it, and the terminal collect drives everything.
+flowchart TB
+    P["flow - emit lesson ids"] --> M["map: id to title"]
+    M --> FO["flowOn Default<br/>everything above runs here"]
+    FO --> FI["filter · take 4"]
+    FI --> C["collect<br/>runs in collector's context"]
+    C -.->|"demand drives emission"| P
