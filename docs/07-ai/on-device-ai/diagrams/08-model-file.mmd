@@ -1,0 +1,9 @@
+%% On-Device AI — Inside a Model File
+%% Filename: 08-model-file.mmd
+%% Concept: A mobile model file holds the computation graph, weights, and metadata for inputs and outputs.
+
+flowchart TB
+    F["model file"] --> G["graph<br/>operations and order"]
+    F --> W["weights<br/>quantized tensors"]
+    G ~~~ M["metadata<br/>input shape, labels,<br/>normalisation"]
+    F --> M

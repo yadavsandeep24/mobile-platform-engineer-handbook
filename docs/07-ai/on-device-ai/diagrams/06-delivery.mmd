@@ -1,0 +1,9 @@
+%% On-Device AI — Model Delivery
+%% Filename: 06-delivery.mmd
+%% Concept: Models can ship inside the app or download on demand with versioning and integrity checks.
+
+flowchart TB
+    M["model file"] --> B["bundled in the app<br/>works on first launch"]
+    M --> D["downloaded on demand<br/>smaller app, updatable"]
+    B --> B2["bigger install,<br/>update = app release"]
+    D --> D2["verify hash, version,<br/>Wi-Fi, storage"]

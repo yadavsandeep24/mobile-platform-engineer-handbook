@@ -1,0 +1,10 @@
+%% On-Device AI — Hybrid Routing
+%% Filename: 07-hybrid-routing.mmd
+%% Concept: Each request goes to the on-device model or the cloud based on privacy, capability, and device state.
+
+flowchart TB
+    R["request"] --> P{"personal data?"}
+    P -->|"yes"| D["on device only"]
+    P -->|"no"| H{"needs large model?"}
+    H -->|"yes"| C["cloud if online"]
+    H -->|"no"| D2["on device if ready,<br/>else cloud"]

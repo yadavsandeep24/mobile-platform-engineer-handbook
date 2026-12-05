@@ -1,0 +1,10 @@
+%% On-Device AI — Runtime and Accelerators
+%% Filename: 04-runtime.mmd
+%% Concept: The runtime executes the model graph on CPU, GPU, or NPU, falling back when an operation isn't supported.
+
+flowchart TB
+    M["model graph"] --> RT["runtime<br/>LiteRT or Core ML"]
+    RT --> N["NPU / Neural Engine<br/>fastest, most efficient"]
+    RT --> G["GPU<br/>parallel floats"]
+    RT --> C["CPU<br/>always available"]
+    N ~~~ F["unsupported ops<br/>fall back to CPU"]

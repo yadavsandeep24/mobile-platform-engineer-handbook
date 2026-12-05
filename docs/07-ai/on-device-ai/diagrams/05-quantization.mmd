@@ -1,0 +1,8 @@
+%% On-Device AI — Quantization
+%% Filename: 05-quantization.mmd
+%% Concept: Quantization maps 32-bit floats onto a small integer range with a scale and zero point.
+
+flowchart TB
+    F["float32 weights<br/>−1.2 … 2.1"] --> S["scale = range / 255<br/>zero point keeps 0.0 exact"]
+    S --> Q["int8 values<br/>−128 … 127"]
+    Q --> R["4× smaller<br/>small rounding error"]

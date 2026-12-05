@@ -1,0 +1,8 @@
+%% On-Device AI — Decode Throughput Bound
+%% Filename: 11-throughput.mmd
+%% Concept: Generating each token reads roughly all weights, so memory bandwidth caps tokens per second.
+
+flowchart TB
+    W["bytes read per token<br/>≈ model size"] --> B["tokens/s ≤ bandwidth ÷ size"]
+    B --> E1["1.5 GB at 50 GB/s<br/>≤ ~33 tokens/s"]
+    E1 --> E2["illustrative upper bound<br/>real numbers are lower"]

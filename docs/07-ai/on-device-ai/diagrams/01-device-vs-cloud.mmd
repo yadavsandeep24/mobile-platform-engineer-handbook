@@ -1,0 +1,9 @@
+%% On-Device AI — Device vs Cloud
+%% Filename: 01-device-vs-cloud.mmd
+%% Concept: Running a model on the phone trades capability for privacy, offline use, latency, and zero per-call cost.
+
+flowchart TB
+    R["AI request"] --> D["on device<br/>private, offline, instant"]
+    R --> C["cloud<br/>large models, always current"]
+    D --> D2["limited by RAM,<br/>battery, model size"]
+    C --> C2["needs network,<br/>costs per call"]
