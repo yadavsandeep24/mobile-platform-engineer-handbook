@@ -1,0 +1,9 @@
+%% TypeScript — Validating External Data
+%% Filename: 12-validate-boundary.mmd
+%% Concept: Data from outside the program arrives as unknown; a runtime validator turns it into a trusted type, while an as cast only silences the compiler.
+flowchart TB
+    N["network · storage · native · LLM"] --> U["unknown"]
+    U --> V["runtime validator<br/>schema.safeParse"]
+    V -->|"valid"| T["typed value<br/>trusted everywhere after"]
+    V -->|"invalid"| E["error state + telemetry"]
+    U -.->|"as Payment"| L["compiles · lies at runtime"]

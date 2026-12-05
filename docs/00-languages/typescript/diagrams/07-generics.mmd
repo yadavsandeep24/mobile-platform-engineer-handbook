@@ -1,0 +1,9 @@
+%% TypeScript — Generics and Constraints
+%% Filename: 07-generics.mmd
+%% Concept: A generic type parameter is filled in at each call site; a constraint limits which types are allowed and what the function may use.
+flowchart TB
+    G["function latest&lt;T extends { updatedAt: number }&gt;"] --> C1["call with Lesson[]<br/>T = Lesson"]
+    G --> C2["call with Payment[]<br/>T = Payment"]
+    C1 --> R1["returns Lesson"]
+    C2 --> R2["returns Payment"]
+    G --> X["call with string[]<br/>compile error: no updatedAt"]

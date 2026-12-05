@@ -1,0 +1,8 @@
+%% TypeScript — strictNullChecks
+%% Filename: 10-strict-null.mmd
+%% Concept: With strict null checks, null and undefined are separate types that must be handled before a value is used.
+flowchart TB
+    F["users.find(...)<br/>User | undefined"] --> Q{"handled?"}
+    Q -->|"if (user) / ?. / ??"| OK["User · safe to use"]
+    Q -->|"user.name directly"| E["compile error<br/>possibly undefined"]
+    Q -->|"user!.name"| B["compiles · may crash<br/>you promised it exists"]

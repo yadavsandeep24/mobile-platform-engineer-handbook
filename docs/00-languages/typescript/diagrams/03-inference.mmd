@@ -1,0 +1,10 @@
+%% TypeScript — Where Inferred Types Come From
+%% Filename: 03-inference.mmd
+%% Concept: The compiler infers types from initial values, return statements and context; const keeps literal types while let widens them.
+flowchart TB
+    I["type inference"] --> V["from initialisers<br/>let n = 5 → number"]
+    I --> R["from return statements<br/>function result"]
+    V ~~~ C["const s = 'upi' → 'upi'<br/>let s = 'upi' → string"]
+    R ~~~ X["from context<br/>callback params in .map"]
+    I --> C
+    I --> X

@@ -1,0 +1,10 @@
+%% TypeScript — Declaration Files at the Boundaries
+%% Filename: 11-declaration-files.mmd
+%% Concept: Declaration files and Codegen specs describe code TypeScript cannot see — JavaScript packages and native modules — and are trusted, not checked.
+flowchart TB
+    APP["app .tsx code"] --> DT["@types/x or bundled .d.ts<br/>JavaScript libraries"]
+    APP --> LD["your own .d.ts<br/>declare module 'legacy-sdk'"]
+    DT ~~~ SP["Codegen spec .ts<br/>TurboModule interface"]
+    LD ~~~ NAT["generated Kotlin / ObjC++<br/>native glue"]
+    APP --> SP
+    SP --> NAT

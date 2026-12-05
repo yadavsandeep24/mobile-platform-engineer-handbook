@@ -1,0 +1,7 @@
+%% TypeScript — any, unknown and never
+%% Filename: 09-any-unknown-never.mmd
+%% Concept: unknown is the safe top type that must be narrowed before use; any switches checking off; never is the empty bottom type.
+flowchart TB
+    U["unknown · top type<br/>holds anything · must narrow first"] --> T["string · number · Payment · ..."]
+    T --> N["never · bottom type<br/>no values · impossible branch"]
+    A["any · escape hatch<br/>assignable both ways · no checks"] -.->|"disables checking"| T

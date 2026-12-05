@@ -1,0 +1,8 @@
+%% TypeScript — Structural vs Nominal Typing
+%% Filename: 02-structural.mmd
+%% Concept: TypeScript checks compatibility by shape, not by declared name; Kotlin, Swift and Dart classes check by name.
+flowchart TB
+    T["interface Refundable<br/>id · amountPaise"] --> Q{"does the value have<br/>id and amountPaise?"}
+    Q -->|"yes"| OK["assignable<br/>no implements needed"]
+    Q -->|"no"| ERR["compile error"]
+    K["Kotlin · Swift · Dart classes"] --> N["nominal: must declare<br/>the type by name"]

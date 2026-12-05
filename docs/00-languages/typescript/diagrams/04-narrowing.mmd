@@ -1,0 +1,9 @@
+%% TypeScript — Narrowing a Union
+%% Filename: 04-narrowing.mmd
+%% Concept: Runtime checks such as typeof, in, instanceof, equality and discriminant comparisons narrow a union type inside each branch.
+flowchart TB
+    U["value: string | number | null"] --> N{"value === null?"}
+    N -->|"yes"| A["branch type: null"]
+    N -->|"no"| T{"typeof value === 'string'?"}
+    T -->|"yes"| S["branch type: string"]
+    T -->|"no"| M["branch type: number"]

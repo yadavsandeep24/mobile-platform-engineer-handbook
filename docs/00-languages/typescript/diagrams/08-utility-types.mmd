@@ -1,0 +1,10 @@
+%% TypeScript — Utility Types Derived from One Model
+%% Filename: 08-utility-types.mmd
+%% Concept: Built-in utility types derive new types from an existing one, so related shapes stay in sync when the model changes.
+flowchart TB
+    M["Payment<br/>id · amountPaise · status · vpa"] --> P["Partial&lt;Payment&gt;<br/>all optional · patch body"]
+    M --> K["Pick&lt;Payment, 'id' | 'status'&gt;<br/>list row"]
+    P ~~~ O["Omit&lt;Payment, 'id'&gt;<br/>create request"]
+    K ~~~ R["Readonly&lt;Payment&gt;<br/>no reassignment"]
+    M --> O
+    M --> R
