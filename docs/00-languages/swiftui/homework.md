@@ -144,9 +144,9 @@ EduVerse's video lessons use a UIKit `UIPageControl` to show which slide of a le
 
 ---
 
-# Model Answers
+# Model Homework Answers
 
-## Answer 1
+### Exercise 1
 
 Output (rendered in an `NSHostingView` on macOS 27):
 
@@ -175,7 +175,7 @@ first
 
 The lesson: a parent that reads a frequently changing property for a small decision re-runs on every change. Moving the `if` into a child view (`DoneBadge(lesson:)`) would leave `LessonView` running only once. The order of sibling bodies is an implementation detail.
 
-## Answer 2
+### Exercise 2
 
 The cause is **index-based identity**. `ForEach(0..<cards.count, id: \.self)` gives row *i* the identity `i`. Each `CardRow`'s `@State nickname` belongs to that identity. When a card is inserted at index 0, the old card at index 0 is now at index 1, but identity 0 still holds the old nickname state — so the text appears next to the new card.
 
@@ -211,7 +211,7 @@ struct SavedCardsView: View {
 
 Now an insert at the top creates one new identity, and every existing row keeps its state. A better design still moves `nickname` into the card model and saves it, because `@State` in a row is lost when the row's identity is removed (for example after a refresh that replaces the list).
 
-## Answer 3
+### Exercise 3
 
 ```swift
 import SwiftUI
@@ -238,7 +238,7 @@ struct UpiChip: View {
 4. The tap gesture is attached after the shape, so taps anywhere in the background count. Without step 3, a `Text` with a background is usually tappable across the background too, but stating it makes the intent explicit and survives later changes (such as a transparent background).
 5. The outer padding is applied last, so it adds clear space *outside* the background, and it isn't tappable because it comes after the gesture.
 
-## Answer 4
+### Exercise 4
 
 ```swift
 import SwiftUI
@@ -281,7 +281,7 @@ What changed and why:
 * The model is `@MainActor`, so `MainActor.run` is no longer needed and the compiler checks every write. This also fixes the Swift 6 error: the old `Task { }` sent the non-`Sendable` `CourseModel` (`self`) into a task that could run concurrently with the main thread. A `@MainActor` class is `Sendable`, and all its code runs on one actor.
 * The lesson ids are still strings used as their own ids (`id: \.self`); that's safe only if titles are unique. Real lessons should be `Identifiable` with server ids.
 
-## Answer 5
+### Exercise 5
 
 ```swift
 import SwiftUI

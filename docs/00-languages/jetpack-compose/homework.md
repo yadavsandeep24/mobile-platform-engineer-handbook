@@ -97,9 +97,9 @@ Design the state layer for EduVerse's "Mark attendance" screen: a list of up to 
 
 ---
 
-# Model Answers
+# Model Homework Answers
 
-## Answer 1
+### Exercise 1
 
 ```kotlin
 fun main() {
@@ -138,7 +138,7 @@ fun main() {
 
 **Fix:** make attendance immutable data in a state holder: `data class Mark(val studentId: String, val present: Boolean)` and replace it with `copy(present = false)` in a `StateFlow` (or back the property with `mutableStateOf` and mark the class `@Stable`). Then the change is both observable and correctly compared.
 
-## Answer 2
+### Exercise 2
 
 ```kotlin
 @Composable
@@ -174,7 +174,7 @@ fun TrackingRoute(eta: String) {
 * `toPx()` is available because the lambda's receiver is `Density`. Converting with `roundToInt()` gives whole pixels.
 * An alternative is `Modifier.graphicsLayer { translationX = progress() * 300.dp.toPx() }`, which moves only the drawn layer in the **drawing** phase and skips layout too.
 
-## Answer 3
+### Exercise 3
 
 **Bug 1 — no key:** without `key`, each item's identity is its index. Remembered state belongs to "item 0", "item 1", and so on. Inserting at the top shifts the questions down, but the state stays at the old indexes, so selections appear one row too low.
 
@@ -207,7 +207,7 @@ fun QuestionListFixed(
 * `key = { it.id }` makes item identity follow the question, so inserting at the top moves state and scroll position correctly.
 * Answers are hoisted into a `Map<String, String>` owned by the `ViewModel`, so they survive rows being disposed, rotation and reordering.
 
-## Answer 4
+### Exercise 4
 
 1. **`analytics.log` in the body** runs on every recomposition, and not at all when the composable is skipped. It must be an effect keyed on the lesson.
 2. **`LaunchedEffect(Unit)`** doesn't restart when `lessonId` changes, so a new lesson inherits the old lesson's 30-second timer. It should be keyed on `lessonId`.
@@ -230,7 +230,7 @@ fun LessonScreenFixed(lessonId: String, analytics: Analytics, onFinished: () -> 
 * `rememberUpdatedState` updates a state holder on every recomposition without restarting the effect, so the timer keeps running but calls the latest callback.
 * Note this still logs again after rotation, because the composable re-enters composition. If "viewed" must be logged exactly once per visit, do it in the destination's `ViewModel`.
 
-## Answer 5
+### Exercise 5
 
 ```kotlin
 @Immutable

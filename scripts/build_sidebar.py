@@ -28,6 +28,8 @@ WORDS = {
 # Reading order for volumes whose chapter folders aren't numbered.
 # Folders not listed here follow, alphabetically.
 CHAPTER_ORDER = {
+    "00-languages": ["java", "kotlin", "kotlin-coroutines", "jetpack-compose", "swift", "swift-concurrency",
+                     "swiftui", "dart", "javascript", "typescript"],
     "04-mobile-platform": ["android", "ios", "flutter", "react-native", "kotlin-multiplatform", "rendering",
                            "navigation", "performance", "offline-first", "sdk-engineering"],
     "05-fintech": ["payment-gateway", "cards", "upi", "idempotency", "retry", "payment-routing",
@@ -74,7 +76,8 @@ def build() -> str:
     # Links are root-absolute ("/docs/...") because index.html sets relativePath: true,
     # which would otherwise resolve sidebar links against the page being read.
     lines += ["- [Introduction](/README.md)", ""]
-    for vol_no, volume in enumerate(sorted(p for p in DOCS.iterdir() if p.is_dir()), start=1):
+    for volume in sorted(p for p in DOCS.iterdir() if p.is_dir()):
+        vol_no = int(volume.name.split("-", 1)[0])          # folder prefix: 00-languages → Volume 0
         lines.append(f"- **Volume {vol_no} · {title_from_slug(volume.name)}**")
         order = CHAPTER_ORDER.get(volume.name, [])
         chapters = sorted(

@@ -38,6 +38,7 @@ Two products run through the whole book:
 
 | Volume | Topics | Status |
 | ------ | ------ | ------ |
+| 0 · Languages | Java, Kotlin, coroutines, Jetpack Compose, Swift, Swift concurrency, SwiftUI, Dart, JavaScript, TypeScript | Complete — 10 chapters |
 | 1 · Computer Science Foundations | Memory, CPU cache, stack vs heap, Big O, space complexity, references, concurrency | Complete — all 7 chapters |
 | 2 · Data Structures | Arrays through tries, graphs, and union-find | Complete — all 17 chapters |
 | 3 · Algorithms | Binary search, sorting, two pointers, DFS/BFS, dynamic programming | Complete — all 12 chapters |
@@ -49,6 +50,8 @@ Two products run through the whole book:
 | 9 · Interview | Coding, mobile platform, SDK design, system design, behavioral, Staff | Complete — 6 chapters |
 
 **Start here → [Chapter 1 – Memory Fundamentals](docs/01-computer-science-foundations/01-memory-fundamentals/README.md)**
+
+New to one of the platform languages? Start with [Volume 0 – Languages](docs/00-languages/README.md) first.
 
 ---
 

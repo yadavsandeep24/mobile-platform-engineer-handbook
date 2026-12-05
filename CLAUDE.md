@@ -13,6 +13,7 @@ Read its `README.md`, `interview.md` and one or two `diagrams/*.mmd` before writ
 
 ```
 docs/
+  00-languages/                      language primers (java, kotlin, kotlin-coroutines, jetpack-compose, swift, …)
   01-computer-science-foundations/   NN-slug chapters (01-memory-fundamentals … 07-concurrency-basics)
   02-data-structures/                NN-slug chapters (01-arrays … 17-union-find)
   03-algorithms/                     NN-slug chapters (01-binary-search … 12-dynamic-programming)
@@ -172,7 +173,7 @@ You may rename a heading to fit the topic (e.g. "Why Was Memory Invented?") but 
 The repo is also a course book built with [Docsify](https://docsify.js.org): `index.html` (config and plugins), `_coverpage.md` (cover), `_sidebar.md` (table of contents) and `.nojekyll` (so GitHub Pages serves `_` files). There's no build step, because Docsify renders the Markdown in the browser.
 
 - **Read it locally:** run `python3 -m http.server 8000` at the repo root and open `http://localhost:8000`.
-- **Sidebar:** `_sidebar.md` is generated, so never edit it by hand. Run `python3 scripts/build_sidebar.py` after adding or finishing a chapter. Written chapters become links with their companion pages nested underneath. `TODO` stubs show as "coming soon". Volumes whose chapter folders aren't numbered (`04-mobile-platform` through `09-interview`) are sorted alphabetically unless listed in `CHAPTER_ORDER` at the top of the script. Add a volume there to set its reading order.
+- **Sidebar:** `_sidebar.md` is generated, so never edit it by hand. Run `python3 scripts/build_sidebar.py` after adding or finishing a chapter. Written chapters become links with their companion pages nested underneath. `TODO` stubs show as "coming soon". Volumes whose chapter folders aren't numbered (`00-languages` and `04-mobile-platform` through `09-interview`) are sorted alphabetically unless listed in `CHAPTER_ORDER` at the top of the script. Add a volume there to set its reading order.
 - **Links:** keep normal GitHub-style relative links in chapters (`../02-cpu-cache/README.md`, `#7-time-complexity`). The book plugin in `index.html` adapts them for Docsify. Sidebar and cover links must be root-absolute (`/docs/...`).
 - **Automated check:** on every page, `window.__mermaidErrors` lists any diagrams that failed to render.
 - **Known limit:** Docsify can't open `.mmd` files as pages, so never link to `diagrams/*.mmd` from chapter text.
