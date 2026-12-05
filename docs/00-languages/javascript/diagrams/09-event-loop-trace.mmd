@@ -1,0 +1,9 @@
+%% JavaScript — Tracing a Macrotask/Microtask Puzzle
+%% Filename: 09-event-loop-trace.mmd
+%% Concept: Synchronous code prints first, then every microtask, then the timer callback, even with a 0 ms delay.
+flowchart TB
+    S1["sync: log A<br/>schedule timer · schedule promise"] --> S2["sync: log D<br/>stack now empty"]
+    S2 --> M1["microtask: log C"]
+    M1 --> M2["microtask queued by C: log E"]
+    M2 --> T1["macrotask: timer · log B"]
+    T1 --> OUT["output: A D C E B"]

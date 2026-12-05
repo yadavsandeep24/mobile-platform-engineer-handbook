@@ -1,0 +1,8 @@
+%% JavaScript — The Prototype Chain
+%% Filename: 04-prototype-chain.mmd
+%% Concept: Property lookup walks from the object to its prototype and onward until it finds the key or reaches null; class methods live on the prototype, shared by all instances.
+flowchart TB
+    O["payment object<br/>amount: 500 · own fields"] -->|"[[Prototype]]"| P["Payment.prototype<br/>refund · toString"]
+    P -->|"[[Prototype]]"| OP["Object.prototype<br/>hasOwnProperty · toString"]
+    OP -->|"[[Prototype]]"| NUL["null · lookup stops<br/>result: undefined"]
+    L["payment.refund()"] -.->|"not own → walk up"| P
