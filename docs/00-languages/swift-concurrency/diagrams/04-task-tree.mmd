@@ -1,0 +1,10 @@
+%% Swift Concurrency — The Task Tree
+%% Filename: 04-task-tree.mmd
+%% Concept: Structured children belong to a parent and are awaited and cancelled with it; unstructured and detached tasks stand alone.
+flowchart TB
+    P["parent task<br/>screen load"] --> AL["async let profile"]
+    P --> G["task group"]
+    G --> G1["child: lesson 1"]
+    G --> G2["child: lesson 2"]
+    P -.->|"not a child"| U["Task { } · unstructured<br/>inherits context only"]
+    P -.->|"not a child"| D["Task.detached<br/>inherits nothing"]

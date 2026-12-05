@@ -1,0 +1,14 @@
+%% Swift Concurrency — Payment Status Polling Decision
+%% Filename: 15-polling-decision.mmd
+%% Concept: Comparing fire-and-forget tasks per poll with one structured polling task owned by the screen.
+flowchart TB
+    Start["PayFlow: show final<br/>payment status"] --> A
+    Start --> B
+    subgraph A["Option A — Timer + Task per poll"]
+        A1["simple to add"] --> A2["polls outlive the screen<br/>overlapping requests"]
+    end
+    subgraph B["Option B — one structured task"]
+        B1["group: poll + deadline"] --> B2["cancelled with .task<br/>testable, bounded"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

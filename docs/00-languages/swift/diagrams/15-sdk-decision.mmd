@@ -1,0 +1,14 @@
+%% Swift — PayFlow iOS SDK API Decision
+%% Filename: 15-sdk-decision.mmd
+%% Concept: Choosing between an Objective-C-compatible class API and a Swift-first async API with a thin Objective-C shim.
+flowchart TB
+    Start["PayFlow iOS SDK<br/>public API"] --> A
+    Start --> B
+    subgraph A["Option A — @objc classes + callbacks"]
+        A1["works from Obj-C"] --> A2["no enums with payloads<br/>no async, no Sendable"]
+    end
+    subgraph B["Option B — Swift-first + @objc shim"]
+        B1["async, enums, value types"] --> B2["small shim for<br/>Obj-C and RN hosts"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

@@ -1,0 +1,8 @@
+%% Swift Concurrency — Isolation Domains
+%% Filename: 09-isolation-domains.mmd
+%% Concept: Each actor, the main actor and custom global actors are separate isolation domains; crossing between them requires await and Sendable values.
+flowchart TB
+    M["@MainActor<br/>view models, UI"] -->|"await · Sendable"| DB["@DatabaseActor<br/>LessonStore"]
+    M -->|"await · Sendable"| W["actor instance<br/>Wallet"]
+    N["nonisolated code<br/>cooperative pool"] -->|"await MainActor.run"| M
+    W -->|"await"| N

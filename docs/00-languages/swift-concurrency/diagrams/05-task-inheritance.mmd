@@ -1,0 +1,10 @@
+%% Swift Concurrency — What a New Task Inherits
+%% Filename: 05-task-inheritance.mmd
+%% Concept: Task {} copies the creator's actor, priority and task-local values; Task.detached starts empty.
+flowchart TB
+    Ctx["creating context<br/>@MainActor · medium · requestID"] --> T["Task { }"]
+    Ctx --> D["Task.detached { }"]
+    T --> T2["same actor<br/>same priority<br/>same task locals"]
+    D --> D2["no actor<br/>given or default priority<br/>no task locals"]
+    T2 ~~~ X["neither is cancelled<br/>with its creator"]
+    D2 ~~~ X

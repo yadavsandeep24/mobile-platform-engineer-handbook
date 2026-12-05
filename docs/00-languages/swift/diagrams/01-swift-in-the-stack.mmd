@@ -1,0 +1,10 @@
+%% Swift — Swift in the Mobile Stack
+%% Filename: 01-swift-in-the-stack.mmd
+%% Concept: Swift sits between app code and Apple's frameworks and can call Objective-C and C directly.
+flowchart TB
+    A["EduVerse / PayFlow app code<br/>Swift"] --> F["Apple frameworks<br/>SwiftUI · UIKit · Foundation"]
+    A --> O["Objective-C code<br/>legacy SDKs"]
+    A --> C["C libraries<br/>crypto · sqlite"]
+    F --> R["Swift runtime + ARC<br/>no VM, no GC"]
+    O --> R
+    R --> M["native ARM64 machine code<br/>on iPhone / iPad / Mac"]

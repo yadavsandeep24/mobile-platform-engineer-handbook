@@ -1,0 +1,14 @@
+%% Swift — Loading a Lesson List Step by Step
+%% Filename: 13-step-by-step.mmd
+%% Concept: What happens on the main actor, the cooperative pool and in ARC when a SwiftUI screen loads lessons.
+sequenceDiagram
+    participant V as LessonListView
+    participant M as Model @MainActor
+    participant S as LessonService
+    V->>M: .task → load(42)
+    M->>M: state = .loading
+    M->>S: await lessons(42)
+    Note over M: main thread free
+    S-->>M: [LessonSummary]
+    M->>M: state = .loaded
+    M-->>V: Observation re-renders

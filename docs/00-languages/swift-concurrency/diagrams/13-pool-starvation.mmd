@@ -1,0 +1,9 @@
+%% Swift Concurrency — Blocking the Cooperative Pool
+%% Filename: 13-pool-starvation.mmd
+%% Concept: The pool has about one thread per core; a blocking call holds a thread, so other tasks can't run.
+flowchart TB
+    J["16 jobs · 8 threads"] --> S["await Task.sleep<br/>threads freed while waiting"]
+    J --> B["blocking call<br/>threads held"]
+    S --> S2["all 16 wait together<br/>≈ 1 round"]
+    B --> B2["8 run, 8 queue<br/>≈ 2 rounds"]
+    B2 --> X["UI hops and actors<br/>wait too"]

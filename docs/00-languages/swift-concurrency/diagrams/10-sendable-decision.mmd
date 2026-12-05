@@ -1,0 +1,11 @@
+%% Swift Concurrency — Making a Type Safe to Share
+%% Filename: 10-sendable-decision.mmd
+%% Concept: A decision path for types that must cross isolation domains under Swift 6.
+flowchart TB
+    Q["type must cross<br/>actors or tasks"] --> V{"can it be<br/>a value type?"}
+    V -->|"yes"| S["struct / enum<br/>Sendable fields → Sendable"]
+    V -->|"no"| M{"mutable state?"}
+    M -->|"no"| F["final class<br/>let Sendable fields"]
+    M -->|"yes"| A{"async access OK?"}
+    A -->|"yes"| AC["actor"]
+    A -->|"no"| L["lock inside +<br/>@unchecked Sendable"]

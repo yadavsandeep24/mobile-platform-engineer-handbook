@@ -1,0 +1,12 @@
+%% Swift Concurrency — Continuation Bridge
+%% Filename: 12-continuation-bridge.mmd
+%% Concept: A continuation suspends an async caller until a legacy callback resumes it exactly once.
+flowchart TB
+    A["await sdk.authorize()"] --> W["withCheckedThrowingContinuation"]
+    W --> L["legacy authorize(completion:)"]
+    L --> R{"callback"}
+    R -->|"code"| RS["resume(returning:)"]
+    R -->|"error"| RT["resume(throwing:)"]
+    RS --> Back["caller resumes"]
+    RT --> Back
+    R -.->|"never / twice"| Bug["leak warning / crash"]

@@ -1,0 +1,13 @@
+%% Swift Concurrency — Callbacks vs Structured Concurrency
+%% Filename: 01-callbacks-vs-structured.mmd
+%% Concept: Callback code nests and loses errors and cancellation; structured code reads top to bottom and children finish before the parent.
+flowchart TB
+    subgraph CB["callbacks + GCD"]
+        C1["fetchUser { … }"] --> C2["fetchCourses { … }"]
+        C2 --> C3["completion on ?? thread<br/>called 0, 1 or 2 times"]
+    end
+    subgraph SC["async/await"]
+        S1["let user = try await fetchUser()"] --> S2["let courses = try await …"]
+        S2 --> S3["return · errors throw<br/>cancellation propagates"]
+    end
+    CB ~~~ SC

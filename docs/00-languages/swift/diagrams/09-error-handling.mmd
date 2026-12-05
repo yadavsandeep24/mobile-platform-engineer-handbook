@@ -1,0 +1,11 @@
+%% Swift — Error Handling Paths
+%% Filename: 09-error-handling.mmd
+%% Concept: The ways Swift code can react to a throwing call.
+flowchart TB
+    T["try debit(…)"] --> K["keep the error"]
+    T --> Dr["drop the error"]
+    K --> DC["do / catch<br/>by pattern"]
+    K --> RE["Result<br/>as a value"]
+    K --> RT["rethrow<br/>caller throws"]
+    Dr --> TQ["try?<br/>becomes nil"]
+    Dr --> TB["try!<br/>crash"]
