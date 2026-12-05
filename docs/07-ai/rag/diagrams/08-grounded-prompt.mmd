@@ -1,0 +1,9 @@
+%% Retrieval-Augmented Generation — Grounded Prompt
+%% Filename: 08-grounded-prompt.mmd
+%% Concept: The prompt tells the model to answer only from numbered sources, cite them, and admit when the answer isn't there.
+
+flowchart TB
+    S["rules: answer only from sources,<br/>cite [n], else say not found"] --> P["prompt"]
+    C["sources [1]…[5]<br/>marked as data"] --> P
+    Q["question"] --> P
+    P --> M["model"]

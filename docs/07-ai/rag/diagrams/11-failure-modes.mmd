@@ -1,0 +1,11 @@
+%% Retrieval-Augmented Generation — RAG Failure Modes
+%% Filename: 11-failure-modes.mmd
+%% Concept: Most bad answers trace to retrieval, context, or generation — each needs a different fix.
+
+flowchart TB
+    B["bad answer"] --> R["retrieval missed<br/>the right chunk"]
+    B --> C["context: chunk cut,<br/>too long, stale"]
+    B --> G["generation ignored<br/>or misread sources"]
+    R --> R1["fix: hybrid, chunking,<br/>filters, re-index"]
+    C --> C1["fix: structure-aware chunks,<br/>budget, freshness"]
+    G --> G1["fix: prompt, citations<br/>check, model"]

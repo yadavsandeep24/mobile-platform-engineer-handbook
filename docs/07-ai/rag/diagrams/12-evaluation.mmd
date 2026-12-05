@@ -1,0 +1,9 @@
+%% Retrieval-Augmented Generation — RAG Evaluation
+%% Filename: 12-evaluation.mmd
+%% Concept: RAG is evaluated in two halves: did retrieval find the evidence, and is the answer faithful to it?
+
+flowchart TB
+    E["golden questions<br/>+ expected sources"] --> R["retrieval<br/>recall@k, context precision"]
+    E --> G["generation<br/>faithfulness, relevance,<br/>citation accuracy"]
+    R --> D["dashboard per<br/>subject and language"]
+    G --> D

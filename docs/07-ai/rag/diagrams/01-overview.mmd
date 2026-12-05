@@ -1,0 +1,9 @@
+%% Retrieval-Augmented Generation — RAG Overview
+%% Filename: 01-overview.mmd
+%% Concept: RAG retrieves relevant passages first, then asks the model to answer from them with citations.
+
+flowchart TB
+    Q["student question"] --> R["retrieve relevant<br/>lesson passages"]
+    R --> P["prompt = rules +<br/>numbered passages + question"]
+    P --> M["language model"]
+    M --> A["answer with citations [1] [2]"]

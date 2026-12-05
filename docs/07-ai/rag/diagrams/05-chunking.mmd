@@ -1,0 +1,9 @@
+%% Retrieval-Augmented Generation — Chunking Strategies
+%% Filename: 05-chunking.mmd
+%% Concept: Chunks can be cut by fixed size, by document structure, or by meaning.
+
+flowchart TB
+    D["document"] --> F["fixed size<br/>simple, cuts mid-thought"]
+    D --> S["structure-aware<br/>headings, paragraphs"]
+    D --> M["semantic<br/>split where topic shifts"]
+    S --> B["usual default:<br/>structure + size cap"]

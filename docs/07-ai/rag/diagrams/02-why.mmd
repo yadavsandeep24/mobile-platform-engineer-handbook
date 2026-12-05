@@ -1,0 +1,13 @@
+%% Retrieval-Augmented Generation — Why RAG
+%% Filename: 02-why.mmd
+%% Concept: A model alone lacks fresh, private, and verifiable knowledge; retrieval supplies it at question time.
+
+flowchart TB
+    L["model alone"] --> S["stale: training cut-off"]
+    L --> P["no private data:<br/>your lessons, policies"]
+    S ~~~ H["hallucinates when unsure"]
+    P ~~~ C["cannot cite sources"]
+    L --> H
+    L --> C
+    H --> R["RAG: fetch the facts<br/>at question time"]
+    C --> R

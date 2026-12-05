@@ -1,0 +1,15 @@
+%% Retrieval-Augmented Generation — Fine-Tune vs RAG Decision
+%% Filename: 13-decision.mmd
+%% Concept: Compares teaching the model the lessons by fine-tuning with retrieving lesson passages at question time.
+
+flowchart TB
+    Start["tutor must answer from<br/>EduVerse's changing lessons"] --> A
+    Start --> B
+    subgraph A["Option A — fine-tune on lessons"]
+        A1["retrain per content change"] --> A2["no citations<br/>facts still blurred"]
+    end
+    subgraph B["Option B — RAG"]
+        B1["retrieve at question time"] --> B2["fresh, cited,<br/>permission-aware"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

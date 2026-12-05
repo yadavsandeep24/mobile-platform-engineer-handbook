@@ -1,0 +1,9 @@
+%% Retrieval-Augmented Generation — Indexing Pipeline
+%% Filename: 03-indexing.mmd
+%% Concept: Documents are cleaned, chunked, embedded, and indexed with metadata before any question arrives.
+
+flowchart TB
+    D["lessons, PDFs, transcripts"] --> C["clean and extract text"]
+    C --> K["chunk by structure<br/>with overlap"]
+    K --> E["embed chunks"]
+    E --> I["index: vectors + BM25<br/>+ metadata + ACL"]

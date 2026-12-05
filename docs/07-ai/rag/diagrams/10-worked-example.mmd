@@ -1,0 +1,9 @@
+%% Retrieval-Augmented Generation — Worked Example
+%% Filename: 10-worked-example.mmd
+%% Concept: One tutor question flows through retrieval, assembly, generation, and citation checks.
+
+flowchart TB
+    Q["'What does chlorophyll do?'"] --> R["retrieve 50 → re-rank 5"]
+    R --> A["context ≈ 2,000 tokens<br/>prompt ≈ 2,315 + 400 reserved"]
+    A --> G["answer cites [1] [2]"]
+    G --> V["validator: all citations valid,<br/>every sentence cited"]
