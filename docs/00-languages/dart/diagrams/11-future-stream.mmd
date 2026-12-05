@@ -1,0 +1,11 @@
+%% Dart — Future vs Stream
+%% Filename: 11-future-stream.mmd
+%% Concept: A Future delivers one value or error later; a Stream delivers many values over time until done.
+flowchart TB
+    F["Future · one value later"] --> FU["uncompleted"]
+    FU --> FV["completes with value"]
+    FU --> FE["completes with error"]
+    S["Stream · many values over time"] --> SL["listen"]
+    SL --> SD["data, data, data …"]
+    SD --> SE["error events possible"]
+    SD --> SC["done · or cancel()"]

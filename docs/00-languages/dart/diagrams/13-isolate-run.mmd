@@ -1,0 +1,11 @@
+%% Dart — Isolate.run
+%% Filename: 13-isolate-run.mmd
+%% Concept: Isolate.run copies the closure and its captures into a new isolate, runs it, and returns the result.
+sequenceDiagram
+    participant M as Main isolate
+    participant W as New isolate
+    M->>W: spawn + copy closure and captures
+    Note over M: keeps rendering frames
+    W->>W: run CPU-heavy work
+    W-->>M: result via Isolate.exit
+    Note over W: isolate shuts down

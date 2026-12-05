@@ -1,0 +1,11 @@
+%% Dart — JIT vs AOT
+%% Filename: 03-jit-vs-aot.mmd
+%% Concept: Debug builds run kernel code on a JIT VM for hot reload; release builds ship ahead-of-time compiled machine code.
+flowchart TB
+    Src["lib/*.dart"] --> K["kernel binary .dill"]
+    K --> Dbg["Debug: JIT VM on device"]
+    K --> Rel["Release: gen_snapshot AOT"]
+    Dbg --> D1["compiles hot methods at run time"]
+    D1 --> D2["hot reload · asserts on<br/>slower start, bigger memory"]
+    Rel --> R1["ARM machine code in app binary"]
+    R1 --> R2["fast start · tree-shaken<br/>no runtime code generation"]

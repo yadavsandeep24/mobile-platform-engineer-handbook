@@ -1,0 +1,11 @@
+%% Dart — Platform Channels vs FFI
+%% Filename: 12-channels-vs-ffi.mmd
+%% Concept: Platform channels send encoded asynchronous messages to Kotlin or Swift; FFI calls C functions directly and synchronously.
+flowchart TB
+    D["Dart code"] --> MC["MethodChannel<br/>invokeMethod"]
+    D --> FFI["dart:ffi<br/>lookupFunction"]
+    MC --> Enc["encode args<br/>StandardMessageCodec"]
+    Enc --> Plat["Kotlin / Swift handler<br/>platform main thread"]
+    Plat --> Back["reply encoded<br/>Future completes"]
+    FFI --> C["C function in .so / binary"]
+    C --> Ret["returns directly<br/>same thread, no codec"]

@@ -1,0 +1,13 @@
+%% Dart — Isolate Anatomy
+%% Filename: 05-isolate-anatomy.mmd
+%% Concept: Each isolate owns a heap, a thread of execution and an event loop; isolates talk only through messages.
+flowchart TB
+    subgraph Main["Main isolate · UI"]
+        H1["own heap"] ~~~ L1["event loop"]
+        L1 ~~~ Q1["microtask + event queues"]
+    end
+    subgraph Worker["Worker isolate"]
+        H2["own heap"] ~~~ L2["event loop"]
+    end
+    Main -->|"message: copied"| Worker
+    Worker -->|"result: copied or moved<br/>via Isolate.exit"| Main

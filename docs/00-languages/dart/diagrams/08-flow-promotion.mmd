@@ -1,0 +1,9 @@
+%% Dart — Flow Analysis
+%% Filename: 08-flow-promotion.mmd
+%% Concept: The compiler tracks null checks along each path and promotes a nullable local to its non-nullable type.
+flowchart TB
+    A["final email = s.email<br/>type: String?"] --> C{"email == null?"}
+    C -->|"yes"| R["return 0"]
+    C -->|"no"| P["email promoted to String"]
+    P --> U["email.length compiles"]
+    F["s.email.length directly"] --> E["compile error:<br/>property may be null"]

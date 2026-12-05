@@ -1,0 +1,14 @@
+%% Dart — Design Decision: Channel or FFI
+%% Filename: 14-ffi-decision.mmd
+%% Concept: For a high-frequency call into a C library, FFI avoids the per-call message hop that a platform channel adds.
+flowchart TB
+    Start["tokenize on every keystroke<br/>C library on both platforms"] --> A
+    Start --> B
+    subgraph A["Option A — platform channel"]
+        A1["Dart → Kotlin/Swift → JNI/C"] --> A2["async hop + codec<br/>per call, two glue layers"]
+    end
+    subgraph B["Option B — dart:ffi"]
+        B1["Dart → C directly"] --> B2["synchronous call<br/>one binding, manual memory"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B<br/>channels stay for OS APIs"]

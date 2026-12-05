@@ -1,0 +1,11 @@
+%% Dart — The Event Loop
+%% Filename: 06-event-loop.mmd
+%% Concept: After synchronous code, the loop drains every microtask before taking the next event.
+flowchart TB
+    Start["run main synchronously"] --> MQ{"microtask<br/>queue empty?"}
+    MQ -->|"no"| RunM["run next microtask"]
+    RunM --> MQ
+    MQ -->|"yes"| EQ{"event<br/>queue empty?"}
+    EQ -->|"no"| RunE["run next event<br/>timer · I/O · tap · frame"]
+    RunE --> MQ
+    EQ -->|"yes"| Idle["wait or exit"]
