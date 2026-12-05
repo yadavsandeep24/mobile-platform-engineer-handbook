@@ -1,0 +1,10 @@
+%% JavaScript — Garbage Collection by Reachability
+%% Filename: 11-gc-reachability.mmd
+%% Concept: The collector keeps everything reachable from roots and frees the rest; a forgotten listener or closure keeps large objects reachable, which is a leak.
+flowchart TB
+    R["roots<br/>globals · stack · module scope"] --> A["screen state"]
+    A --> B["cached lesson list"]
+    R --> L["listener registered on emitter<br/>never removed"]
+    L --> BIG["closure → 5 MB transcript"]
+    U["old quiz object<br/>no references"] -.-> G["freed on next GC"]
+    BIG -.-> K["kept forever: a leak"]

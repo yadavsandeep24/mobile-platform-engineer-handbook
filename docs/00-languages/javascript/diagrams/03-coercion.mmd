@@ -1,0 +1,11 @@
+%% JavaScript — How == Coerces
+%% Filename: 03-coercion.mmd
+%% Concept: === compares type and value with no conversion; == converts operands following fixed rules, which produces surprising results.
+flowchart TB
+    Q["a == b"] --> S{"same type?"}
+    S -->|"yes"| E["compare like ==="]
+    S -->|"no"| N{"null vs undefined?"}
+    N -->|"yes"| T["true"]
+    N -->|"no"| C["convert: boolean → number<br/>string → number<br/>object → primitive"]
+    C --> R["compare again"]
+    Q2["a === b"] --> X["different type → false<br/>no conversion ever"]

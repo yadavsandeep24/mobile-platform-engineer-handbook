@@ -1,0 +1,14 @@
+%% JavaScript — Design Decision: Representing Money
+%% Filename: 13-money-decision.mmd
+%% Concept: Floating-point numbers cannot represent most decimal fractions exactly, so payment code stores integer minor units instead of decimal amounts.
+flowchart TB
+    Start["PayFlow SDK<br/>amounts in JavaScript"] --> A
+    Start --> B
+    subgraph A["Option A — decimal number"]
+        A1["499.99 as a double"] --> A2["0.1 + 0.2 ≠ 0.3<br/>rounding drift"]
+    end
+    subgraph B["Option B — integer minor units"]
+        B1["49999 paise · safe integer"] --> B2["exact add · compare<br/>format only for display"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

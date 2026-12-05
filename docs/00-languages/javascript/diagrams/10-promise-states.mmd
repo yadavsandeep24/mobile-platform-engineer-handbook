@@ -1,0 +1,8 @@
+%% JavaScript — Promise States
+%% Filename: 10-promise-states.mmd
+%% Concept: A promise starts pending and settles exactly once, either fulfilled with a value or rejected with a reason; await resumes the function as a microtask.
+flowchart TB
+    P["pending"] -->|"resolve(value)"| F["fulfilled<br/>.then · await gets value"]
+    P -->|"reject(error)<br/>or throw"| R["rejected<br/>.catch · try/catch around await"]
+    F ~~~ X["settled once<br/>later resolve/reject ignored"]
+    R ~~~ X

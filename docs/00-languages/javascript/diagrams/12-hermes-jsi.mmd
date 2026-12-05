@@ -1,0 +1,14 @@
+%% JavaScript — Hermes and JSI in React Native
+%% Filename: 12-hermes-jsi.mmd
+%% Concept: JavaScript objects live in the Hermes heap; native objects live in the native heap; JSI lets JS hold references to C++ host objects and call them directly.
+flowchart TB
+    subgraph JS["JS thread · Hermes heap"]
+        C["components · state<br/>closures · promises"]
+    end
+    subgraph NA["native · Kotlin / Swift / C++ heap"]
+        HO["host objects<br/>TurboModules · views"]
+    end
+    JS --> JSI["JSI<br/>direct C++ calls · no JSON"]
+    JSI --> NA
+    JS ~~~ NA
+    GC["Hermes GC frees JS objects<br/>native side freed by ARC / JVM GC / C++"] ~~~ JSI

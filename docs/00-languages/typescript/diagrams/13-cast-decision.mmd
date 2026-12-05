@@ -1,0 +1,14 @@
+%% TypeScript — Design Decision: Casting vs Validating API Responses
+%% Filename: 13-cast-decision.mmd
+%% Concept: Casting response JSON trusts the server blindly; validating at the boundary catches contract drift where it happens.
+flowchart TB
+    Start["PayFlow API response<br/>JSON from the network"] --> A
+    Start --> B
+    subgraph A["Option A — cast with as"]
+        A1["zero runtime cost"] --> A2["drift → NaN or crash<br/>far from the cause"]
+    end
+    subgraph B["Option B — validate with a schema"]
+        B1["small parse cost"] --> B2["typed data or clear error<br/>at the boundary"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

@@ -1,0 +1,13 @@
+%% JavaScript — How this Is Decided
+%% Filename: 06-this-binding.mmd
+%% Concept: For normal functions, this is decided by how the function is called; arrow functions have no this of their own and use the surrounding one.
+flowchart TB
+    Q["what is this?"] --> A{"arrow function?"}
+    A -->|"yes"| A1["this of the enclosing scope"]
+    A -->|"no"| N{"called with new?"}
+    N -->|"yes"| N1["the new object"]
+    N -->|"no"| B{"call · apply · bind?"}
+    B -->|"yes"| B1["the given object"]
+    B -->|"no"| M{"obj.method()?"}
+    M -->|"yes"| M1["obj"]
+    M -->|"no"| U["undefined in strict mode<br/>global object otherwise"]

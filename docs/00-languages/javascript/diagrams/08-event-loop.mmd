@@ -1,0 +1,10 @@
+%% JavaScript — The Event Loop
+%% Filename: 08-event-loop.mmd
+%% Concept: One call stack runs code to completion; after each macrotask the loop drains every microtask before taking the next macrotask.
+flowchart TB
+    ST["call stack<br/>runs one task to completion"] --> EMP{"stack empty?"}
+    EMP -->|"yes"| MI["drain ALL microtasks<br/>promise callbacks · queueMicrotask"]
+    MI --> MA["take ONE macrotask<br/>timer · I/O · message"]
+    MA --> ST
+    API["host APIs<br/>timers · network · native"] -->|"callback when ready"| Q["macrotask queue"]
+    Q --> MA

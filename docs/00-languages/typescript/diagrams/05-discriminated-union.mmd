@@ -1,0 +1,13 @@
+%% TypeScript — A Discriminated Union with an Exhaustive Switch
+%% Filename: 05-discriminated-union.mmd
+%% Concept: A shared literal field tells the compiler which member it has; a never check makes forgetting a new case a compile error.
+flowchart TB
+    P["PaymentState"] --> I["status: 'idle'"]
+    P --> L["status: 'processing'<br/>attempt"]
+    I ~~~ S["status: 'succeeded'<br/>receiptId"]
+    L ~~~ F["status: 'failed'<br/>error · retryable"]
+    P --> S
+    P --> F
+    S --> W["switch on state.status"]
+    F --> W
+    W --> D["default: const x: never = state<br/>new member → compile error"]

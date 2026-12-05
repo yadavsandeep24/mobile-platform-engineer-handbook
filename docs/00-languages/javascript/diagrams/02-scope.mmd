@@ -1,0 +1,9 @@
+%% JavaScript — var vs let/const Scope
+%% Filename: 02-scope.mmd
+%% Concept: var is scoped to the whole function and hoisted as undefined; let and const are scoped to the nearest block and unusable before their declaration (the temporal dead zone).
+flowchart TB
+    F["function checkout()"] --> V["var total<br/>visible in whole function<br/>hoisted as undefined"]
+    F --> B["block { ... }"]
+    B --> L["let / const fee<br/>visible only in this block"]
+    L --> T["before the declaration line:<br/>temporal dead zone<br/>ReferenceError"]
+    V ~~~ T

@@ -1,0 +1,10 @@
+%% JavaScript — Where JavaScript Runs in a Mobile App
+%% Filename: 01-where-js-runs.mmd
+%% Concept: In React Native, JavaScript source is bundled, compiled to Hermes bytecode at build time, and run on a JS thread that reaches native code through JSI.
+flowchart TB
+    S["JS / TS source files"] --> M["Metro bundler + Babel<br/>one bundle"]
+    M --> H["Hermes compiler<br/>bytecode at build time"]
+    H --> R["Hermes runtime<br/>inside the app process"]
+    R --> J["JS thread<br/>call stack · heap · event loop"]
+    J --> I["JSI · C++"]
+    I --> N["native modules + views<br/>Kotlin · Swift"]

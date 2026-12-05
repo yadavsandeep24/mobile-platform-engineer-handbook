@@ -1,0 +1,9 @@
+%% JavaScript — A Closure Keeps Its Environment Alive
+%% Filename: 05-closure.mmd
+%% Concept: A function created inside another keeps a reference to the outer variables, so they survive after the outer function returns.
+flowchart TB
+    C["makeCounter() runs"] --> E["environment record<br/>count = 0"]
+    C --> F["returns inner function"]
+    F -->|"captures"| E
+    F --> R["outer call is finished<br/>its stack frame is gone"]
+    R --> K["count still alive on the heap<br/>because the function references it"]

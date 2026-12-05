@@ -1,0 +1,13 @@
+%% JavaScript — ES Modules vs CommonJS
+%% Filename: 07-modules.mmd
+%% Concept: ES modules are static (imports known before running, live bindings, tree-shakable); CommonJS require is a runtime function call that returns a copied exports object.
+flowchart TB
+    subgraph E["ES modules · import / export"]
+        E1["static · parsed before running"] --> E2["live bindings"]
+        E2 --> E3["tree-shaking · top-level await"]
+    end
+    subgraph C["CommonJS · require / module.exports"]
+        C1["runtime function call"] --> C2["copy of exports value"]
+        C2 --> C3["synchronous · dynamic paths"]
+    end
+    E ~~~ C

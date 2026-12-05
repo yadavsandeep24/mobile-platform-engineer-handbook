@@ -1,0 +1,9 @@
+%% TypeScript — From TypeScript to Running JavaScript
+%% Filename: 01-pipeline.mmd
+%% Concept: Type checking and code generation are separate; in React Native, Babel strips types without checking them, so tsc runs as its own step and no types reach the device.
+flowchart TB
+    S[".ts / .tsx source"] --> C["tsc --noEmit<br/>type check only · CI + editor"]
+    S --> B["Metro + Babel<br/>strip types · no checking"]
+    C --> E["errors block the merge"]
+    B --> J["plain JavaScript bundle"]
+    J --> H["Hermes runs it<br/>zero types at runtime"]

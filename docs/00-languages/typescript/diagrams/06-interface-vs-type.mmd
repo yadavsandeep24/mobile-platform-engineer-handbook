@@ -1,0 +1,13 @@
+%% TypeScript — Interface vs Type Alias
+%% Filename: 06-interface-vs-type.mmd
+%% Concept: Interfaces describe object shapes and can be extended or merged; type aliases can name any type, including unions, tuples and mapped types.
+flowchart TB
+    subgraph IF["interface"]
+        I1["object shapes"] --> I2["extends · declaration merging"]
+        I2 --> I3["good for public APIs<br/>and library augmentation"]
+    end
+    subgraph TA["type alias"]
+        T1["any type"] --> T2["unions · tuples · mapped<br/>conditional types"]
+        T2 --> T3["good for state, results<br/>and composition"]
+    end
+    IF ~~~ TA
