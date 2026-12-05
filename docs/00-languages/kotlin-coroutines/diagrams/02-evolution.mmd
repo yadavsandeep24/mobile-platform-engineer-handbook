@@ -1,0 +1,7 @@
+%% Kotlin Coroutines — From Threads to Coroutines
+%% Filename: 02-evolution.mmd
+%% Concept: Each generation of async code on Android fixed one problem and introduced another, until coroutines made async code sequential and structured.
+flowchart TB
+    T["Threads + Handler<br/>simple, but expensive,<br/>no cancellation"] --> CB["Callbacks<br/>nesting, lost errors,<br/>manual lifecycle"]
+    CB --> RX["RxJava<br/>composable streams,<br/>steep learning curve"]
+    RX --> CO["Coroutines + Flow<br/>sequential code,<br/>structured cancellation"]

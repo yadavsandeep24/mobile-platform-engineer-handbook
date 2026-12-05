@@ -1,0 +1,10 @@
+%% Kotlin Coroutines — Job Lifecycle
+%% Filename: 06-job-lifecycle.mmd
+%% Concept: A Job moves from active through completing to completed, or through cancelling to cancelled, and waits for its children in both paths.
+flowchart TB
+    N["New<br/>lazy start only"] -->|"start"| A["Active"]
+    A -->|"body finished"| CG["Completing<br/>waits for children"]
+    CG --> CD["Completed"]
+    A -->|"cancel or failure"| CL["Cancelling<br/>children cancelled,<br/>finally blocks run"]
+    CG -->|"child fails"| CL
+    CL --> CN["Cancelled"]

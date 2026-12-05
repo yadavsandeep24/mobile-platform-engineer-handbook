@@ -1,0 +1,9 @@
+%% Kotlin Coroutines — repeatOnLifecycle
+%% Filename: 14-repeat-on-lifecycle.mmd
+%% Concept: Collection starts each time the UI reaches STARTED and is cancelled each time it drops below, so background screens do no work.
+flowchart TB
+    C["onCreate<br/>lifecycleScope.launch"] --> R["repeatOnLifecycle STARTED"]
+    R --> S1["onStart → collect flow"]
+    S1 --> ST["onStop → collection cancelled"]
+    ST --> S2["onStart again → collect again"]
+    S2 --> D["onDestroy → whole block ends"]

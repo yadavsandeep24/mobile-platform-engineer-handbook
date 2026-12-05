@@ -1,0 +1,8 @@
+%% Kotlin Coroutines — Tracing a Supervised Home Screen
+%% Filename: 12-home-trace.mmd
+%% Concept: Four async children run under supervisorScope in virtual time; a failure and a timeout degrade single widgets instead of the whole screen.
+flowchart TB
+    T0["t=0 · supervisorScope<br/>starts 4 async children"] --> T1["t=100 · profile = Asha"]
+    T1 --> T2["t=200 · announcements throws<br/>siblings keep running<br/>fallback text shown"]
+    T2 --> T3["t=250 · recommendations timeout<br/>withTimeoutOrNull → null"]
+    T3 --> T4["t=300 · timetable done<br/>scope returns the home model"]

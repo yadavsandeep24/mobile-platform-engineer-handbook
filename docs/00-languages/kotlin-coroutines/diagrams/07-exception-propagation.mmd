@@ -1,0 +1,10 @@
+%% Kotlin Coroutines — Exception Propagation
+%% Filename: 07-exception-propagation.mmd
+%% Concept: With a regular Job a failure cancels the parent and siblings; with a SupervisorJob it stays local; async holds its exception until await.
+flowchart TB
+    F["child throws"] --> Q{"parent's Job?"}
+    Q -->|"Job"| R["parent cancelled<br/>siblings cancelled<br/>handler or caller sees it"]
+    Q -->|"SupervisorJob"| S["only this child fails<br/>siblings keep running"]
+    S --> K{"builder?"}
+    K -->|"launch"| L["CoroutineExceptionHandler<br/>or thread's uncaught handler"]
+    K -->|"async"| AW["stored in Deferred<br/>thrown at await"]

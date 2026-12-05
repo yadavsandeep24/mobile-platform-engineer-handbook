@@ -1,0 +1,9 @@
+%% Kotlin Coroutines — Channels: Fan-Out
+%% Filename: 11-channels.mmd
+%% Concept: A channel hands each element to exactly one receiver, so several workers can share a queue; closing it ends their loops.
+flowchart TB
+    P["produce<br/>send receipts 1..9"] --> CH["Channel<br/>capacity 4"]
+    CH --> W1["worker 1<br/>for id in channel"]
+    CH --> W2["worker 2"]
+    CH --> W3["worker 3"]
+    P -.->|"producer ends: close"| CH
