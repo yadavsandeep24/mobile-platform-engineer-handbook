@@ -1,0 +1,8 @@
+%% Swift — Method Dispatch
+%% Filename: 07-method-dispatch.mmd
+%% Concept: How Swift decides which implementation runs, from cheapest to most dynamic.
+flowchart TB
+    Call["obj.method()"] --> St["static dispatch<br/>structs, final, specialised generics<br/>inlinable"]
+    St -->|"more dynamic"| VT["vtable dispatch<br/>overridable class methods"]
+    VT -->|"more dynamic"| WT["witness table<br/>calls through any Protocol"]
+    WT -->|"most dynamic"| MS["objc_msgSend<br/>@objc dynamic, NSObject<br/>runtime lookup, swizzlable"]

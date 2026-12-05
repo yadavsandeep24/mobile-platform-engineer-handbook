@@ -1,0 +1,9 @@
+%% Swift — Copy-on-Write
+%% Filename: 06-copy-on-write.mmd
+%% Concept: Collections share one buffer until a copy is mutated; only then is the buffer duplicated.
+flowchart TB
+    S1["var offline = lessons"] --> Sh["both point at one buffer<br/>refcount 2 · O(1)"]
+    Sh --> W["offline.append(…)"]
+    W --> U{"buffer uniquely<br/>referenced?"}
+    U -->|"no"| C["copy buffer · O(n)<br/>then write"]
+    U -->|"yes"| I["write in place · O(1)"]

@@ -1,0 +1,15 @@
+%% Swift — Retain Cycle and the weak Fix
+%% Filename: 10-retain-cycle.mmd
+%% Concept: A closure that strongly captures self while self owns the closure keeps both alive forever; [weak self] breaks the loop.
+flowchart TB
+    subgraph Leak["strong capture — leak"]
+        S["QuizScreen"] -->|"strong"| T["QuizTimer"]
+        T -->|"strong"| C["onTick closure"]
+        C -->|"strong self"| S
+    end
+    subgraph Fix["[weak self] — freed"]
+        S2["SafeQuizScreen"] -->|"strong"| T2["QuizTimer"]
+        T2 -->|"strong"| C2["onTick closure"]
+        C2 -.->|"weak"| S2
+    end
+    Leak ~~~ Fix

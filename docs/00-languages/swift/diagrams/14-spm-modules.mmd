@@ -1,0 +1,9 @@
+%% Swift — Swift Package Modules
+%% Filename: 14-spm-modules.mmd
+%% Concept: A package splits an SDK into targets; products expose them; access levels control what crosses each boundary.
+flowchart TB
+    App["EduVerse / merchant app"] --> UI["PayFlowUI<br/>product + target"]
+    App --> Core["PayFlowCore<br/>product + target"]
+    UI --> Core
+    Tests["PayFlowCoreTests"] -.->|"@testable"| Core
+    Core --> Acc["public · package · internal · private"]

@@ -1,0 +1,13 @@
+%% Swift — Value vs Reference Types
+%% Filename: 05-value-vs-reference.mmd
+%% Concept: Assigning a struct copies the value; assigning a class instance copies a reference to one shared object.
+flowchart TB
+    subgraph V["struct QuizScore — value"]
+        a["a · points 10"]
+        b["b · points 99"]
+    end
+    subgraph R["class QuizSession — reference"]
+        s1["s1"] --> obj["heap object<br/>points 99"]
+        s2["s2"] --> obj
+    end
+    V ~~~ R

@@ -1,0 +1,8 @@
+%% Swift — Memory Layout of Swift Types
+%% Filename: 12-memory-layout.mmd
+%% Concept: Structs live inline, classes are pointers to heap objects with a header, and existentials use a fixed-size container.
+flowchart TB
+    P["struct Point · 16 B<br/>x · y inline"] ~~~ O["Int? · 9 B<br/>8 B value + 1 B tag"]
+    B["class Box variable · 8 B<br/>pointer"] --> H["heap object · 24 B<br/>metadata · refcount · value"]
+    E["any Shape · 40 B<br/>3-word buffer · type · witness table"] ~~~ B
+    P ~~~ B

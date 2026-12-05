@@ -1,0 +1,9 @@
+%% Swift — some vs any
+%% Filename: 08-some-vs-any.mmd
+%% Concept: An opaque type is one fixed concrete type the compiler knows; an existential is a box that can hold any conforming type.
+flowchart TB
+    P["protocol PaymentMethod"] --> S["some PaymentMethod<br/>one hidden concrete type"]
+    P --> A["any PaymentMethod<br/>existential box"]
+    S --> S2["static dispatch<br/>no box, specialisable"]
+    A --> A2["witness-table dispatch<br/>may heap-allocate large values"]
+    A2 --> A3["needed for mixed arrays<br/>[any PaymentMethod]"]

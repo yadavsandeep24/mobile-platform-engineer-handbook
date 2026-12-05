@@ -1,0 +1,9 @@
+%% Swift — Compilation Pipeline
+%% Filename: 03-compile-pipeline.mmd
+%% Concept: swiftc compiles ahead of time through SIL and LLVM, inserting and optimising ARC operations along the way.
+flowchart TB
+    Src[".swift source"] --> P["parse + type check<br/>inference, optionals"]
+    P --> SIL["SIL · Swift Intermediate Language<br/>ARC inserted, generics specialised"]
+    SIL --> Opt["SIL optimiser<br/>remove redundant retain/release"]
+    Opt --> LL["LLVM IR"]
+    LL --> Bin["ARM64 machine code<br/>linked into the app binary"]

@@ -1,0 +1,14 @@
+%% Swift — Actor Isolation
+%% Filename: 11-actor-isolation.mmd
+%% Concept: Calls into an actor from outside are awaited and run one at a time; MainActor work runs on the main thread.
+sequenceDiagram
+    participant UI as MainActor UI
+    participant T as Task
+    participant A as DownloadTracker actor
+    UI->>T: start load
+    T->>T: await fetchLesson
+    T->>A: await markFinished(1)
+    Note over A: one caller at a time
+    A-->>T: done
+    T->>UI: update state
+    Note over UI: UI updates on main thread

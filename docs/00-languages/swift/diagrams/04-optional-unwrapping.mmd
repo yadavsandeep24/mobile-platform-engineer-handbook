@@ -1,0 +1,12 @@
+%% Swift — Unwrapping Optionals
+%% Filename: 04-optional-unwrapping.mmd
+%% Concept: Choosing the right way to get a value out of an Optional.
+flowchart TB
+    Q["value: T?"] --> N{"need it only<br/>in one branch?"}
+    N -->|"yes"| IL["if let value { … }"]
+    N -->|"no"| G{"must exit<br/>when nil?"}
+    G -->|"yes"| GL["guard let value else { return }"]
+    G -->|"no"| D{"have a default?"}
+    D -->|"yes"| NC["value ?? default"]
+    D -->|"no"| CH["value?.member<br/>optional chaining"]
+    Q -.->|"avoid"| F["value!<br/>crash if nil"]
