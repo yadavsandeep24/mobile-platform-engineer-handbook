@@ -1,0 +1,10 @@
+%% Java — Source to Running App
+%% Filename: 01-source-to-art.mmd
+%% Concept: Java source becomes JVM bytecode, which Android converts to DEX and runs on ART, while a desktop JVM runs the bytecode directly.
+flowchart TB
+    S["Payment.java<br/>source code"] --> J["javac<br/>compiler"]
+    J --> C["Payment.class<br/>JVM bytecode"]
+    C --> JVM["Desktop / server<br/>HotSpot JVM runs .class"]
+    C --> D["D8 / R8<br/>dex compiler + shrinker"]
+    D --> X["classes.dex<br/>Dalvik bytecode"]
+    X --> A["ART on the phone<br/>interpreter + JIT + AOT"]

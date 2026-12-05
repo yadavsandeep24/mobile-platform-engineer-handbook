@@ -1,0 +1,14 @@
+%% Java — Design Decision: Language for a New SDK Module
+%% Filename: 15-sdk-language-decision.mmd
+%% Concept: Writing a new SDK module in Kotlin with a deliberately Java-friendly API serves both Java and Kotlin merchants.
+flowchart TB
+    Start["new PayFlow Android<br/>SDK module"] --> A
+    Start --> B
+    subgraph A["Option A — stay in Java"]
+        A1["no Kotlin stdlib dependency"] --> A2["more boilerplate, no null safety<br/>no coroutines for Kotlin callers"]
+    end
+    subgraph B["Option B — Kotlin, Java-friendly API"]
+        B1["null safety, coroutines"] --> B2["@JvmOverloads, @JvmStatic,<br/>callback adapters for Java"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

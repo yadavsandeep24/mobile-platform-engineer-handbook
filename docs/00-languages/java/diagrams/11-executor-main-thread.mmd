@@ -1,0 +1,12 @@
+%% Java — Executors and the Main Thread
+%% Filename: 11-executor-main-thread.mmd
+%% Concept: Blocking work runs on a pool thread and the result is posted back to the Android main thread to update the UI.
+sequenceDiagram
+    participant UI as Main thread
+    participant W as Pool thread
+    participant API as PayFlow API
+    UI->>W: executor.submit(task)
+    W->>API: blocking HTTP call
+    API-->>W: status JSON
+    W->>UI: handler.post(update)
+    UI->>UI: render status

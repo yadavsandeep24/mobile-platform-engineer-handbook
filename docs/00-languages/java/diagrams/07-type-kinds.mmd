@@ -1,0 +1,16 @@
+%% Java — Kinds of Types
+%% Filename: 07-type-kinds.mmd
+%% Concept: Java offers classes, interfaces, enums, records and sealed hierarchies, each suited to a different modelling job.
+flowchart TB
+    subgraph B["modelling behaviour"]
+        direction LR
+        C["class<br/>state + behaviour"]
+        I["interface<br/>contract, default methods"]
+    end
+    subgraph D["modelling data and states"]
+        direction LR
+        E["enum<br/>fixed constants"]
+        R["record<br/>immutable data"]
+        S["sealed interface<br/>closed set: Approved,<br/>Declined, Pending"]
+    end
+    B ~~~ D

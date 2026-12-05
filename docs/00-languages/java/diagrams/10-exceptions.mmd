@@ -1,0 +1,11 @@
+%% Java — The Exception Hierarchy
+%% Filename: 10-exceptions.mmd
+%% Concept: Checked exceptions must be declared or caught; unchecked RuntimeExceptions and Errors need not be.
+flowchart TB
+    T["Throwable"] --> E["Exception<br/>checked: must catch or declare"]
+    T --> ER["Error<br/>OutOfMemoryError, StackOverflowError<br/>do not catch"]
+    E --> IO["IOException<br/>network, files"]
+    E --> RT["RuntimeException<br/>unchecked: bugs"]
+    RT --> NPE["NullPointerException"]
+    RT --> IAE["IllegalArgumentException"]
+    RT --> ISE["IllegalStateException"]

@@ -1,0 +1,15 @@
+%% Java — How ART Runs Your Code
+%% Filename: 03-art-execution.mmd
+%% Concept: ART mixes interpretation, JIT and profile-guided AOT compilation so hot code becomes native machine code over time.
+sequenceDiagram
+    participant I as Installer
+    participant A as ART
+    participant D as dex2oat
+    I->>D: DEX + baseline profile
+    D-->>I: native startup code
+    I->>A: launch app
+    A->>A: interpret cold code
+    A->>A: JIT hot code,<br/>record profile
+    Note over A,D: later, idle + charging
+    A->>D: hot-method profile
+    D-->>A: AOT code for next launch

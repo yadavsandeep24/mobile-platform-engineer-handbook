@@ -1,0 +1,11 @@
+%% Java — Java and Kotlin Interop
+%% Filename: 14-java-kotlin-interop.mmd
+%% Concept: Kotlin sees unannotated Java types as platform types, while annotations and Jvm* modifiers shape how each side sees the other.
+flowchart TB
+    J["Java method<br/>String getId()"] --> Q{"annotated?"}
+    Q -->|"no"| P["Kotlin sees String!<br/>platform type"]
+    Q -->|"@Nullable"| N["Kotlin sees<br/>String?"]
+    Q -->|"@NonNull"| NN["Kotlin sees<br/>String"]
+    N ~~~ K
+    K["Kotlin companion fun<br/>with default params"] --> JS["@JvmStatic<br/>Java: Config.live()"]
+    K --> JO["@JvmOverloads<br/>Java gets overloads"]

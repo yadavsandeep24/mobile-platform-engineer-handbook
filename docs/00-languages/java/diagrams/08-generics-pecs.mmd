@@ -1,0 +1,9 @@
+%% Java — Generics, Wildcards and PECS
+%% Filename: 08-generics-pecs.mmd
+%% Concept: Use extends for sources you read from and super for sinks you write to; generic types are erased at runtime.
+flowchart TB
+    G["List of T"] --> P["List of ? extends Payment<br/>Producer: read Payments<br/>cannot add"]
+    G --> CS["List of ? super CardPayment<br/>Consumer: add CardPayments<br/>reads give Object"]
+    G --> E["at runtime: just List<br/>type arguments erased"]
+    P --> R1["copyAll(src: ? extends T,<br/>dst: ? super T)"]
+    CS --> R1

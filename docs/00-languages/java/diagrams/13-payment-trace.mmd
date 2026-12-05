@@ -1,0 +1,11 @@
+%% Java — Tracing the PayFlow Pipeline
+%% Filename: 13-payment-trace.mmd
+%% Concept: A record is validated, routed through a switch expression and mapped to a sealed result, each step producing a new immutable value.
+flowchart TB
+    R["new PaymentRequest<br/>record, compact constructor validates"] --> RT["route(method)<br/>switch expression"]
+    RT --> AU["authorize()<br/>returns sealed Result"]
+    AU --> A1["Approved"]
+    AU --> A2["Declined"]
+    A1 --> M["describe(result)<br/>pattern-matching switch"]
+    A2 --> M
+    M --> O["receipt text<br/>printed"]

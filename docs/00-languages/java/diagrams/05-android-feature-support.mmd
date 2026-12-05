@@ -1,0 +1,9 @@
+%% Java — Which Java Features Work on Android
+%% Filename: 05-android-feature-support.mmd
+%% Concept: Syntax features are mostly rewritten at build time, but library APIs exist only if the device's API level ships them or desugaring backports them.
+flowchart TB
+    F["a modern Java feature"] --> Q{"syntax only?"}
+    Q -->|"yes: var, text blocks,<br/>switch expressions"| S["compiled away by javac/D8<br/>works on all API levels*"]
+    Q -->|"needs runtime classes"| L{"backported by<br/>D8 desugaring?"}
+    L -->|"yes: lambdas, many<br/>java.time / stream APIs"| B["works with<br/>core library desugaring"]
+    L -->|"no: e.g. virtual threads"| N["needs device API level support<br/>or is unavailable"]
