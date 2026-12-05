@@ -1,0 +1,10 @@
+%% Jetpack Compose — Lazy Lists, Keys and contentType
+%% Filename: 12-lazy-keys.mmd
+%% Concept: A LazyColumn composes only visible items; stable keys keep each item's state attached to the right data.
+flowchart TB
+    D["1,000 quiz questions in memory"] --> LC["LazyColumn<br/>composes about 8 visible items"]
+    LC --> K1["key = question.id<br/>state follows the item"]
+    LC --> K2["no key = index<br/>insert at top shifts state"]
+    LC --> CT["contentType = Mcq · Essay<br/>reuse only like-for-like"]
+    K1 --> OK["selected answer stays<br/>on the right question"]
+    K2 --> BAD["Q1 answer appears on Q2"]

@@ -1,0 +1,12 @@
+%% Jetpack Compose — From a State Write to a New Frame
+%% Filename: 04-recomposition-loop.mmd
+%% Concept: A state write invalidates only the scopes that read it; the next frame recomposes them, then lays out and draws.
+flowchart TB
+    E["tap: answer.value = B"] --> W["snapshot records the write"]
+    W --> AP["apply · notify observers"]
+    AP --> I["invalidate scopes<br/>that read answer"]
+    I --> F["Choreographer frame<br/>Recomposer wakes"]
+    F --> RC["rerun invalidated scopes<br/>skip unchanged children"]
+    RC --> AC["apply changes to<br/>the LayoutNode tree"]
+    AC --> L["layout: measure · place"]
+    L --> D["draw: record display list"]

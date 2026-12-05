@@ -1,0 +1,8 @@
+%% Jetpack Compose — How Long Does Each Kind of State Live?
+%% Filename: 06-state-lifetimes.mmd
+%% Concept: Each state holder survives a different set of events, from one recomposition up to process death.
+flowchart TB
+    L1["plain local val<br/>lost on every recomposition"] --> L2["remember<br/>survives recomposition<br/>lost when it leaves composition<br/>or on rotation"]
+    L2 --> L3["rememberSaveable<br/>also survives rotation<br/>and process death · Bundle"]
+    L3 --> L4["ViewModel<br/>survives rotation<br/>not process death by itself"]
+    L4 --> L5["SavedStateHandle · disk · server<br/>survives process death<br/>and app restarts"]

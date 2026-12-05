@@ -1,0 +1,15 @@
+%% Jetpack Compose — Side-Effect APIs and Their Lifecycles
+%% Filename: 08-effect-lifecycle.mmd
+%% Concept: Each effect API is tied to entering composition, a key change, every recomposition, or a user event.
+flowchart TB
+    EN["composable enters composition"] --> LE["LaunchedEffect key<br/>starts a coroutine"]
+    EN --> DE["DisposableEffect key<br/>runs setup"]
+    LE ~~~ KC
+    DE ~~~ KC
+    KC["key changes"] --> RS["cancel or dispose old<br/>start new"]
+    RS ~~~ LV
+    LV["composable leaves composition"] --> CL["coroutine cancelled<br/>onDispose runs"]
+    CL ~~~ RCP
+    RCP["every successful recomposition"] --> SE["SideEffect<br/>publish state to other code"]
+    SE ~~~ EV
+    EV["user event · onClick"] --> SC["rememberCoroutineScope<br/>launch from the callback"]

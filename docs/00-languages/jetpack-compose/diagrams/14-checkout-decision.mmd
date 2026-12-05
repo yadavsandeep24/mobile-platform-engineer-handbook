@@ -1,0 +1,14 @@
+%% Jetpack Compose — Design Decision: Where Should Checkout State Live?
+%% Filename: 14-checkout-decision.mmd
+%% Concept: Comparing composable-local state with a ViewModel-owned UiState for a payment screen.
+flowchart TB
+    Start["PayFlow checkout<br/>amount · coupon · pay status"] --> A
+    Start --> B
+    subgraph A["Option A — remember in composables"]
+        A1["state spread across<br/>many composables"] --> A2["lost on rotation · double pay<br/>hard to test"]
+    end
+    subgraph B["Option B — ViewModel UiState"]
+        B1["one StateFlow · stateless UI"] --> B2["survives rotation · one source<br/>unit-testable"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B<br/>keep only UI-element state local"]

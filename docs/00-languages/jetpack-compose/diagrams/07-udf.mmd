@@ -1,0 +1,9 @@
+%% Jetpack Compose — Unidirectional Data Flow with a ViewModel
+%% Filename: 07-udf.mmd
+%% Concept: State flows down from the ViewModel to stateless composables; events flow up as function calls.
+flowchart TB
+    R["repository<br/>network · Room"] --> VM["CheckoutViewModel<br/>MutableStateFlow"]
+    VM -->|"StateFlow of UiState"| CS["collectAsStateWithLifecycle"]
+    CS --> SCR["CheckoutRoute · stateful"]
+    SCR -->|"state down"| UI["CheckoutScreen<br/>stateless · previewable"]
+    UI -->|"onPay · onCoupon<br/>events up"| VM

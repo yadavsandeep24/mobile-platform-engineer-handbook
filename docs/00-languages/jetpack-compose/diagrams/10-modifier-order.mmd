@@ -1,0 +1,15 @@
+%% Jetpack Compose — Modifier Order Changes the Result
+%% Filename: 10-modifier-order.mmd
+%% Concept: Modifiers wrap each other from left to right, so the same modifiers in a different order produce a different UI.
+flowchart TB
+    subgraph A["padding then background"]
+        A1["padding 16dp · outer"] --> A2["background green · inner"]
+        A2 --> A3["Text"]
+        A3 --> A4["green fills only<br/>inside the padding"]
+    end
+    subgraph B["background then padding"]
+        B1["background green · outer"] --> B2["padding 16dp · inner"]
+        B2 --> B3["Text"]
+        B3 --> B4["green fills the<br/>padding too"]
+    end
+    A4 ~~~ B1
