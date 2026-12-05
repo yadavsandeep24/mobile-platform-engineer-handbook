@@ -1,0 +1,11 @@
+%% Embeddings — Embedding Record
+%% Filename: 08-vector-record.mmd
+%% Concept: A stored embedding carries its source, model, content hash, and vector.
+
+flowchart TB
+    R["embedding row"] --> I["chunkId"]
+    R --> M["modelId + version"]
+    I ~~~ H["contentHash<br/>re-embed only on change"]
+    M ~~~ V["vector<br/>float32 × dims"]
+    R --> H
+    R --> V

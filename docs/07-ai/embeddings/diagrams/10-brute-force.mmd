@@ -1,0 +1,9 @@
+%% Embeddings — Brute-Force Top-k
+%% Filename: 10-brute-force.mmd
+%% Concept: Exact search scores every vector, then keeps the best k in a min-heap.
+
+flowchart TB
+    Q["query vector"] --> S["score all n vectors<br/>O(n · d)"]
+    S --> H["min-heap of size k<br/>O(n log k)"]
+    H --> R["top k results"]
+    S ~~~ L["fine for thousands<br/>ANN index for millions"]

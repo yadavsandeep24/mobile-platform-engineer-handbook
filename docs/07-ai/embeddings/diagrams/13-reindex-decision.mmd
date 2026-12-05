@@ -1,0 +1,15 @@
+%% Embeddings — Model Upgrade Decision
+%% Filename: 13-reindex-decision.mmd
+%% Concept: Compares mixing old and new embeddings with building a versioned index and switching over.
+
+flowchart TB
+    Start["better embedding<br/>model available"] --> A
+    Start --> B
+    subgraph A["Option A — embed new content only"]
+        A1["old and new vectors<br/>in one index"] --> A2["scores not comparable<br/>silent ranking bugs"]
+    end
+    subgraph B["Option B — versioned re-index"]
+        B1["backfill v2 index<br/>alongside v1"] --> B2["evaluate, switch,<br/>keep v1 for rollback"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

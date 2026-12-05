@@ -1,0 +1,9 @@
+%% Embeddings — Worked Example
+%% Filename: 09-worked-example.mmd
+%% Concept: Cosine scores rank three lessons for the query 'how do plants make food'.
+
+flowchart TB
+    Q["query q"] --> A["photosynthesis<br/>cos = 0.978"]
+    Q --> B["plant cells<br/>cos = 0.672"]
+    Q --> C["refund policy<br/>cos = 0.173"]
+    A --> R["rank: photosynthesis,<br/>plant cells, refund policy"]

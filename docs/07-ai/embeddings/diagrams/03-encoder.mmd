@@ -1,0 +1,10 @@
+%% Embeddings — How a Text Becomes a Vector
+%% Filename: 03-encoder.mmd
+%% Concept: Tokens pass through a transformer encoder; outputs are pooled into one fixed-length vector and normalised.
+
+flowchart TB
+    T["text"] --> K["tokens"]
+    K --> E["transformer encoder<br/>one vector per token"]
+    E --> P["pooling<br/>mean or special token"]
+    P --> V["fixed-length vector<br/>e.g. 384 or 768 dims"]
+    V --> N["normalise to length 1"]

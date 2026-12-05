@@ -1,0 +1,9 @@
+%% Embeddings — Contrastive Training
+%% Filename: 04-contrastive.mmd
+%% Concept: Training pulls matching pairs together and pushes non-matching texts apart.
+
+flowchart TB
+    A["question:<br/>'how do plants eat'"] --> P["matching passage<br/>'photosynthesis...'"]
+    A --> X["non-matching passage<br/>'refund policy...'"]
+    P --> U["pull closer"]
+    X --> D["push apart"]

@@ -1,0 +1,11 @@
+%% Embeddings — Meaning as Geometry
+%% Filename: 01-meaning-space.mmd
+%% Concept: An embedding model maps texts to points so that similar meanings land close together.
+
+flowchart TB
+    Q["'how do plants make food'"] --> M["embedding model"]
+    D1["'photosynthesis converts light'"] --> M
+    D2["'refund policy for fees'"] --> M
+    M --> S["vector space"]
+    S --> N["query and photosynthesis:<br/>close together"]
+    S --> F["refund policy:<br/>far away"]

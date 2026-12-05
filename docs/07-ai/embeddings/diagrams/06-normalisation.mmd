@@ -1,0 +1,8 @@
+%% Embeddings — Why Normalise
+%% Filename: 06-normalisation.mmd
+%% Concept: Normalising vectors to length 1 makes cosine a plain dot product and removes length effects.
+
+flowchart TB
+    V["raw vector<br/>length 0.95"] --> N["divide by length"]
+    N --> U["unit vector<br/>length 1"]
+    U --> D["cosine = dot product<br/>cheaper at query time"]
