@@ -1,0 +1,8 @@
+%% Semantic Search — Reciprocal Rank Fusion
+%% Filename: 07-rrf.mmd
+%% Concept: RRF adds 1 / (k + rank) from each list, so items ranked well in both lists rise to the top.
+
+flowchart TB
+    L["BM25 ranks<br/>d3, d4, d1"] --> F["score = Σ 1 / (60 + rank)"]
+    D["dense ranks<br/>d1, d3, d4, d2"] --> F
+    F --> R["fused: d3, d1, d4, d2"]

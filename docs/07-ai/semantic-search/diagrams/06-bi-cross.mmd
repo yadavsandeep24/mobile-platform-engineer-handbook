@@ -1,0 +1,12 @@
+%% Semantic Search — Bi-Encoder vs Cross-Encoder
+%% Filename: 06-bi-cross.mmd
+%% Concept: Bi-encoders embed query and document separately and fast; cross-encoders read them together, slower but more accurate.
+
+flowchart TB
+    subgraph BI["bi-encoder · retrieval"]
+        Q1["query → vector"] --> C1["compare with<br/>precomputed doc vectors"]
+    end
+    subgraph CE["cross-encoder · re-ranking"]
+        Q2["query + doc together"] --> C2["one relevance score<br/>per pair"]
+    end
+    BI ~~~ CE

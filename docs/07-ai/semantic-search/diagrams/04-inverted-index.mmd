@@ -1,0 +1,9 @@
+%% Semantic Search — Inverted Index
+%% Filename: 04-inverted-index.mmd
+%% Concept: An inverted index maps each term to the documents that contain it.
+
+flowchart TB
+    T1["'light'"] --> P1["d1 · d4"]
+    T2["'plants'"] --> P2["d3"]
+    T3["'energy'"] --> P3["d1 ×2"]
+    P1 ~~~ N["query reads only the<br/>posting lists of its terms"]

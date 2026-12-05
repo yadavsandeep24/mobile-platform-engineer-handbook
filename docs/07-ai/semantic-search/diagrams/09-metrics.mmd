@@ -1,0 +1,9 @@
+%% Semantic Search — Search Metrics
+%% Filename: 09-metrics.mmd
+%% Concept: Offline metrics use labelled judgments; online metrics come from user behaviour.
+
+flowchart TB
+    M["search quality"] --> O["offline<br/>labelled queries"]
+    M --> N["online<br/>user behaviour"]
+    O --> O1["precision@k · recall@k<br/>MRR · nDCG"]
+    N --> N1["CTR · zero results<br/>reformulation · time to click"]

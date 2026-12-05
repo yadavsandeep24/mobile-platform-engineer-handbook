@@ -1,0 +1,8 @@
+%% Semantic Search — nDCG
+%% Filename: 11-ndcg.mmd
+%% Concept: nDCG discounts gains by position and divides by the ideal ordering's score.
+
+flowchart TB
+    G["gain = 2^grade − 1"] --> D["discount = log₂(rank + 1)"]
+    D --> S["DCG = Σ gain ÷ discount"]
+    S --> N["nDCG = DCG ÷ ideal DCG<br/>example: 7.42 ÷ 8.89 = 0.834"]

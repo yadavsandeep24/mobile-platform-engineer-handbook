@@ -1,0 +1,8 @@
+%% Semantic Search — Retrieval Funnel
+%% Filename: 08-funnel.mmd
+%% Concept: Each stage narrows candidates so expensive models only see a few.
+
+flowchart TB
+    A["5 M chunks"] --> B["~200 candidates<br/>BM25 + ANN, ms"]
+    B --> C["~50 after fusion<br/>and filters"]
+    C --> D["top 10 after<br/>cross-encoder re-rank"]
