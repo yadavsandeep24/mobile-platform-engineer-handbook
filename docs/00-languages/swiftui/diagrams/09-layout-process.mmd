@@ -1,0 +1,13 @@
+%% SwiftUI — Propose, Measure, Place
+%% Filename: 09-layout-process.mmd
+%% Concept: Parents propose a size, children choose their own size, and parents place children.
+sequenceDiagram
+    participant P as Parent HStack
+    participant A as Text total
+    participant S as Spacer
+    P->>A: propose 300 × nil
+    A-->>P: I need 80 × 20
+    P->>S: propose remaining 220
+    S-->>P: I take 220
+    P->>A: place at x 0
+    P->>S: place at x 80

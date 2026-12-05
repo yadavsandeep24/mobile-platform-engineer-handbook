@@ -1,0 +1,13 @@
+%% SwiftUI — UIKit Interop
+%% Filename: 13-uikit-interop.mmd
+%% Concept: UIViewRepresentable puts a UIKit view inside SwiftUI; UIHostingController puts SwiftUI inside UIKit.
+flowchart TB
+    subgraph S1["UIKit inside SwiftUI"]
+        A1["SwiftUI body"] --> A2["UIViewRepresentable<br/>makeUIView · updateUIView"]
+        A2 --> A3["Coordinator<br/>delegate callbacks"]
+    end
+    subgraph S2["SwiftUI inside UIKit"]
+        B1["UIViewController"] --> B2["UIHostingController<br/>rootView: CheckoutView"]
+        B2 --> B3["SwiftUI graph"]
+    end
+    S1 ~~~ S2

@@ -1,0 +1,9 @@
+%% SwiftUI — Eager vs Lazy Containers
+%% Filename: 10-lazy-containers.mmd
+%% Concept: VStack builds every child up front; List and LazyVStack build rows only as they come near the screen.
+flowchart TB
+    D["10,000 transactions"] --> V["VStack in ScrollView<br/>creates all 10,000 rows"]
+    D --> L["List / LazyVStack<br/>creates visible rows + buffer"]
+    V --> V2["slow first frame<br/>high memory"]
+    L --> L2["fast first frame<br/>rows made on scroll"]
+    L2 --> K["needs stable ids<br/>to reuse state correctly"]

@@ -1,0 +1,10 @@
+%% SwiftUI — The .task Lifecycle
+%% Filename: 12-task-lifecycle.mmd
+%% Concept: .task starts async work when a view appears and cancels it automatically when the view goes away or its id changes.
+flowchart TB
+    A["view appears"] --> S["task starts<br/>on the main actor"]
+    S --> W["await network"]
+    W -->|"returns"| U["update @State"]
+    W -->|"id changed"| C1["cancel · restart<br/>with new id"]
+    W -->|"view removed"| C2["cancel<br/>CancellationError"]
+    C1 --> S

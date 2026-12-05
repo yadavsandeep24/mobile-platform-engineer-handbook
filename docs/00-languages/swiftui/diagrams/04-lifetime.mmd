@@ -1,0 +1,9 @@
+%% SwiftUI — Value Lifetime vs Identity Lifetime
+%% Filename: 04-lifetime.mmd
+%% Concept: The struct is recreated on every parent update, but @State lives as long as the view's identity.
+flowchart TB
+    A["identity appears<br/>onAppear · .task starts<br/>@State allocated"] --> U1["parent update<br/>new struct value"]
+    U1 --> U2["parent update<br/>new struct value"]
+    U2 --> U3["parent update<br/>new struct value"]
+    U3 --> E["identity disappears<br/>onDisappear · .task cancelled<br/>@State freed"]
+    K["@State survives<br/>every update in between"] ~~~ U2
