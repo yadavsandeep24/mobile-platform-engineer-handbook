@@ -185,7 +185,7 @@ flowchart TB
     Code --> Churn["Allocation churn<br/>total bytes allocated over time"]
     Peak --> PR["Too high → OutOfMemoryError,<br/>low-memory kills"]
     Churn --> CR["Too high → GC work,<br/>battery, dropped frames"]
-    Peak -.- Big["Space complexity describes peak"]
+    PR --> Big["Space complexity<br/>describes peak"]
 ```
 
 ### Counting Rules

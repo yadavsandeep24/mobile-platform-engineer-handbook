@@ -1,12 +1,13 @@
 %% Memory Organization and Data Structures
 %% Filename: 19-memory-organization-data-structures.mmd
 %% Concept: How memory layout drives data structure choice
-
 flowchart TB
     Org{"How is data<br/>organized in memory?"}
-
     Org -->|"contiguous"| Array["Array<br/>O(1) by index"]
     Org -->|"hash → bucket"| HashMap["HashMap<br/>O(1) average lookup"]
-    Org -->|"linked nodes"| LinkedList["Linked list<br/>O(1) insert at a known node"]
-    Org -->|"sorted hierarchy"| Tree["Balanced tree<br/>O(log n) search"]
-    Org -->|"no organization"| Linear["Unsorted list<br/>O(n) search"]
+    Array ~~~ LinkedList["Linked list<br/>O(1) insert at a known node"]
+    HashMap ~~~ Tree["Balanced tree<br/>O(log n) search"]
+    Org -->|"linked nodes"| LinkedList
+    Org -->|"sorted hierarchy"| Tree
+    LinkedList ~~~ Linear["Unsorted list<br/>O(n) search"]
+    Org -->|"no organization"| Linear

@@ -1,21 +1,10 @@
 %% CPU Reading from Memory
 %% Filename: 06-cpu-read-memory.mmd
 %% Concept: Hardware path of a load — TLB/MMU translation, cache lookup, then RAM
-
-sequenceDiagram
-    participant CPU as CPU core
-    participant MMU as MMU + TLB
-    participant Cache as Cache
-    participant RAM as RAM
-    participant OS as OS
-
-    CPU->>MMU: load virtual addr X
-    MMU->>Cache: physical addr
-    alt cache hit
-        Cache-->>CPU: value (~1 ns)
-    else cache miss
-        Cache->>RAM: fetch 64-byte line
-        RAM-->>Cache: line
-        Cache-->>CPU: value (~100 ns)
-    end
-    Note over MMU,OS: OS runs only on a page fault
+flowchart TB
+    CPU["CPU core: load virtual address X"] --> MMU["MMU + TLB<br/>translate to physical address"]
+    MMU --> C{"in cache?"}
+    C -->|"hit"| H["value returned<br/>~1 ns"]
+    C -->|"miss"| R["fetch 64-byte line from RAM"]
+    R --> M["value returned<br/>~100 ns"]
+    MMU -.->|"only on a page fault"| OS["OS steps in"]

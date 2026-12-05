@@ -1,27 +1,11 @@
 %% In-Memory Session Cache
 %% Filename: 17-in-memory-session-cache.mmd
 %% Concept: PayFlow SDK and EduVerse keep active data in RAM
-
 flowchart TB
-    subgraph EduVerse["EduVerse — Active Session RAM"]
-        E1["Student profile"]
-        E2["Course progress"]
-        E3["Assignments"]
-        E4["Timetable"]
-    end
-
-    subgraph PayFlow["PayFlow SDK — Active Session RAM"]
-        P1["Merchant config"]
-        P2["Payment methods"]
-        P3["Routing rules"]
-        P4["UPI settings"]
-    end
-
-    Network["Network / Storage"] -->|"fetch once at session start"| EduVerse
-    Network -->|"fetch once at SDK init"| PayFlow
-
-    EduVerse --> UI1["Fast screen navigation"]
-    PayFlow --> UI2["Fast checkout"]
-
-    Note["Avoid repeated network calls while session is active"]
-    PayFlow -.-> Note
+    Network["Network / Storage"]
+    Network -->|"fetch once at session start"| E["EduVerse session RAM<br/>student profile · course progress<br/>assignments · timetable"]
+    Network -->|"fetch once at SDK init"| P["PayFlow SDK session RAM<br/>merchant config · payment methods<br/>routing rules · UPI settings"]
+    E --> UI1["Fast screen navigation"]
+    P --> UI2["Fast checkout"]
+    UI1 ~~~ Note["Avoid repeated network calls<br/>while the session is active"]
+    UI2 -.- Note

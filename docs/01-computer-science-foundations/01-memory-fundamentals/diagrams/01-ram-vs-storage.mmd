@@ -1,26 +1,20 @@
 %% RAM vs Storage
 %% Filename: 01-ram-vs-storage.mmd
 %% Concept: RAM is the fast, temporary workspace; storage is slow and permanent; the CPU only works from RAM
-
 flowchart TB
     App["Running application"]
-
     subgraph RAM["RAM — temporary, fast"]
         direction TB
-        R1["Active app state"]
-        R2["UI data & objects"]
-        R3["Session cache"]
-        R4["Lost on power-off"]
+        R1["Active app state"] ~~~ R2["UI data & objects"]
+        R3["Session cache"] ~~~ R4["Lost on power-off"]
+        R1 ~~~ R3
     end
-
     subgraph Storage["Storage — permanent, slow"]
         direction TB
-        S1["Database files"]
-        S2["App binaries"]
-        S3["User documents"]
-        S4["Survives power-off"]
+        S1["Database files"] ~~~ S2["App binaries"]
+        S3["User documents"] ~~~ S4["Survives power-off"]
+        S1 ~~~ S3
     end
-
     App -->|"reads / writes"| RAM
     App -->|"loads · saves"| Storage
     Storage -->|"load first"| RAM

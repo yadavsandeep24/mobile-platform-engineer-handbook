@@ -53,23 +53,18 @@ Understanding memory is the first step toward understanding Computer Science. Ev
 ```mermaid
 flowchart TB
     App["Running application"]
-
     subgraph RAM["RAM — temporary, fast"]
         direction TB
-        R1["Active app state"]
-        R2["UI data & objects"]
-        R3["Session cache"]
-        R4["Lost on power-off"]
+        R1["Active app state"] ~~~ R2["UI data & objects"]
+        R3["Session cache"] ~~~ R4["Lost on power-off"]
+        R1 ~~~ R3
     end
-
     subgraph Storage["Storage — permanent, slow"]
         direction TB
-        S1["Database files"]
-        S2["App binaries"]
-        S3["User documents"]
-        S4["Survives power-off"]
+        S1["Database files"] ~~~ S2["App binaries"]
+        S3["User documents"] ~~~ S4["Survives power-off"]
+        S1 ~~~ S3
     end
-
     App -->|"reads / writes"| RAM
     App -->|"loads · saves"| Storage
     Storage -->|"load first"| RAM
@@ -150,20 +145,18 @@ This concept is known as **Random Access** — named in contrast to *sequential*
 
 <!-- diagram: diagrams/02-why-memory-addresses.mmd -->
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph Without["Without addresses"]
         direction TB
         W1["Search every location"] --> W2["Inspect each value"]
         W2 --> W3["Find required data"]
         W3 --> WNote["Time grows with memory size"]
     end
-
     subgraph With["With addresses"]
         direction TB
         A1["Know target address"] --> A2["Read data at address"]
-        A2 --> ANote["Same time, whatever the memory size"]
+        A2 --> ANote["Same time, whatever<br/>the memory size"]
     end
-
     Without -.->|"addresses fix this"| With
 ```
 
@@ -300,23 +293,13 @@ The operating system is **not** involved in this normal path. It steps in only o
 
 <!-- diagram: diagrams/06-cpu-read-memory.mmd -->
 ```mermaid
-sequenceDiagram
-    participant CPU as CPU core
-    participant MMU as MMU + TLB
-    participant Cache as Cache
-    participant RAM as RAM
-    participant OS as OS
-
-    CPU->>MMU: load virtual addr X
-    MMU->>Cache: physical addr
-    alt cache hit
-        Cache-->>CPU: value (~1 ns)
-    else cache miss
-        Cache->>RAM: fetch 64-byte line
-        RAM-->>Cache: line
-        Cache-->>CPU: value (~100 ns)
-    end
-    Note over MMU,OS: OS runs only on a page fault
+flowchart TB
+    CPU["CPU core: load virtual address X"] --> MMU["MMU + TLB<br/>translate to physical address"]
+    MMU --> C{"in cache?"}
+    C -->|"hit"| H["value returned<br/>~1 ns"]
+    C -->|"miss"| R["fetch 64-byte line from RAM"]
+    R --> M["value returned<br/>~100 ns"]
+    MMU -.->|"only on a page fault"| OS["OS steps in"]
 ```
 
 > **Simplified model:** Cache levels, line sizes, and coherence between cores are covered in [Ch. 02 – CPU Cache](../02-cpu-cache/README.md).
@@ -587,12 +570,14 @@ If EduVerse stores one million students and every login searches every record, t
 ```mermaid
 flowchart TB
     Org{"How is data<br/>organized in memory?"}
-
     Org -->|"contiguous"| Array["Array<br/>O(1) by index"]
     Org -->|"hash → bucket"| HashMap["HashMap<br/>O(1) average lookup"]
-    Org -->|"linked nodes"| LinkedList["Linked list<br/>O(1) insert at a known node"]
-    Org -->|"sorted hierarchy"| Tree["Balanced tree<br/>O(log n) search"]
-    Org -->|"no organization"| Linear["Unsorted list<br/>O(n) search"]
+    Array ~~~ LinkedList["Linked list<br/>O(1) insert at a known node"]
+    HashMap ~~~ Tree["Balanced tree<br/>O(log n) search"]
+    Org -->|"linked nodes"| LinkedList
+    Org -->|"sorted hierarchy"| Tree
+    LinkedList ~~~ Linear["Unsorted list<br/>O(n) search"]
+    Org -->|"no organization"| Linear
 ```
 
 ---
@@ -674,14 +659,13 @@ When a process is killed, **all in-memory state is lost**. The user comes back t
 ```mermaid
 flowchart TD
     Normal["Plenty of free RAM"] --> Pressure["Free RAM drops<br/>other apps · camera · large images"]
-    Pressure --> Warn["OS warns the app<br/>Android onTrimMemory · iOS didReceiveMemoryWarning"]
+    Pressure --> Warn["OS warns the app<br/>Android onTrimMemory<br/>iOS didReceiveMemoryWarning"]
     Warn --> Release{"App releases caches?"}
     Release -->|Yes| Normal
     Release -->|No| Kill["OS kills a process<br/>Android lmkd · iOS jetsam"]
     Kill --> Death["Process death<br/>all in-memory state lost"]
-    Death --> Restore["Next launch must restore<br/>from SavedStateHandle · disk · server"]
-
-    Heap["Separate hard limit: per-app heap cap<br/>exceeding it → OutOfMemoryError"]
+    Death --> Restore["Next launch restores from<br/>SavedStateHandle · disk · server"]
+    Heap["Separate hard limit:<br/>per-app heap cap<br/>exceeding it → OutOfMemoryError"]
     Pressure -.-> Heap
 ```
 
@@ -915,19 +899,17 @@ final class ProfileViewModel {
 
 <!-- diagram: diagrams/24-retain-cycle.mmd -->
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph Leak["Leak — strong capture"]
-        VM1["ProfileViewModel"] -->|"strong: onUpdate closure"| C1["Closure"]
+        VM1["ProfileViewModel"] -->|"strong: onUpdate"| C1["Closure"]
         C1 -->|"strong: captures self"| VM1
     end
-
     subgraph Fixed["Fixed — weak capture"]
-        VM2["ProfileViewModel"] -->|"strong: onUpdate closure"| C2["Closure"]
+        VM2["ProfileViewModel"] -->|"strong: onUpdate"| C2["Closure"]
         C2 -.->|"weak self"| VM2
     end
-
-    Note["ARC frees an object only when its strong count reaches 0"]
-    Leak -.-> Note
+    Leak ~~~ Fixed
+    Fixed --> Note["ARC frees an object only when<br/>its strong count reaches 0"]
 ```
 
 If an iOS app exceeds its memory limit, **jetsam** terminates it with no crash log in the usual sense — it shows up as a jetsam event. `os_proc_available_memory()` (iOS 13+) tells the app how much headroom remains.
@@ -1015,28 +997,13 @@ When a merchant initializes **PayFlow**, the SDK downloads merchant configuratio
 <!-- diagram: diagrams/17-in-memory-session-cache.mmd -->
 ```mermaid
 flowchart TB
-    subgraph EduVerse["EduVerse — Active Session RAM"]
-        E1["Student profile"]
-        E2["Course progress"]
-        E3["Assignments"]
-        E4["Timetable"]
-    end
-
-    subgraph PayFlow["PayFlow SDK — Active Session RAM"]
-        P1["Merchant config"]
-        P2["Payment methods"]
-        P3["Routing rules"]
-        P4["UPI settings"]
-    end
-
-    Network["Network / Storage"] -->|"fetch once at session start"| EduVerse
-    Network -->|"fetch once at SDK init"| PayFlow
-
-    EduVerse --> UI1["Fast screen navigation"]
-    PayFlow --> UI2["Fast checkout"]
-
-    Note["Avoid repeated network calls while session is active"]
-    PayFlow -.-> Note
+    Network["Network / Storage"]
+    Network -->|"fetch once at session start"| E["EduVerse session RAM<br/>student profile · course progress<br/>assignments · timetable"]
+    Network -->|"fetch once at SDK init"| P["PayFlow SDK session RAM<br/>merchant config · payment methods<br/>routing rules · UPI settings"]
+    E --> UI1["Fast screen navigation"]
+    P --> UI2["Fast checkout"]
+    UI1 ~~~ Note["Avoid repeated network calls<br/>while the session is active"]
+    UI2 -.- Note
 ```
 
 The cache needs rules: a TTL so routing changes reach clients, a size cap, and a clear owner that releases it when the SDK is torn down. Because an SDK runs inside *someone else's app*, its memory use counts against the host app's limits.

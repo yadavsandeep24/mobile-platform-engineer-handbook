@@ -1,17 +1,14 @@
 %% Retain Cycle
 %% Filename: 24-retain-cycle.mmd
 %% Concept: Two strong references keep each other alive under ARC; weak breaks the cycle
-
-flowchart LR
+flowchart TB
     subgraph Leak["Leak — strong capture"]
-        VM1["ProfileViewModel"] -->|"strong: onUpdate closure"| C1["Closure"]
+        VM1["ProfileViewModel"] -->|"strong: onUpdate"| C1["Closure"]
         C1 -->|"strong: captures self"| VM1
     end
-
     subgraph Fixed["Fixed — weak capture"]
-        VM2["ProfileViewModel"] -->|"strong: onUpdate closure"| C2["Closure"]
+        VM2["ProfileViewModel"] -->|"strong: onUpdate"| C2["Closure"]
         C2 -.->|"weak self"| VM2
     end
-
-    Note["ARC frees an object only when its strong count reaches 0"]
-    Leak -.-> Note
+    Leak ~~~ Fixed
+    Fixed --> Note["ARC frees an object only when<br/>its strong count reaches 0"]

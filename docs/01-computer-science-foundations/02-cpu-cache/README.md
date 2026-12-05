@@ -197,26 +197,15 @@ When the CPU needs a value:
 
 <!-- diagram: diagrams/04-cache-lookup.mmd -->
 ```mermaid
-sequenceDiagram
-    participant CPU as CPU
-    participant L1 as L1
-    participant L2 as L2
-    participant Far as L3 / RAM
-
-    CPU->>L1: load A
-    alt L1 hit
-        L1-->>CPU: ~4 cycles
-    else L1 miss
-        L1->>L2: line?
-        alt L2 hit
-            L2-->>L1: line
-        else L2 miss
-            L2->>Far: line?
-            Far-->>L2: 64-byte line
-            L2-->>L1: line
-        end
-        L1-->>CPU: value
-    end
+flowchart TB
+    CPU["CPU: load A"] --> L1{"in L1?"}
+    L1 -->|"hit"| V1["value · ~4 cycles"]
+    L1 -->|"miss"| L2{"in L2?"}
+    L2 -->|"hit"| F2["copy line into L1"]
+    L2 -->|"miss"| L3["fetch 64-byte line<br/>from L3 / RAM"]
+    L3 --> F3["fill L2, then L1"]
+    F2 --> V2["value returned"]
+    F3 --> V2
 ```
 
 ### The Hardware Prefetcher
