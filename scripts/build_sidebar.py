@@ -28,6 +28,8 @@ WORDS = {
 # Reading order for volumes whose chapter folders aren't numbered.
 # Folders not listed here follow, alphabetically.
 CHAPTER_ORDER = {
+    "04-mobile-platform": ["android", "ios", "flutter", "react-native", "kotlin-multiplatform", "rendering",
+                           "navigation", "performance", "offline-first", "sdk-engineering"],
     "08-system-design": ["scalability", "reliability", "caching", "observability", "offline-sync",
                          "notification-system", "analytics", "payment-system", "video-streaming"],
     "09-interview": ["coding", "mobile-platform", "system-design", "sdk-design", "behavioral", "staff-engineer"],
