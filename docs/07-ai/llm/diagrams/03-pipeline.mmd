@@ -1,0 +1,10 @@
+%% Large Language Models — Inference Pipeline
+%% Filename: 03-pipeline.mmd
+%% Concept: Text becomes token IDs, vectors flow through layers, and the model outputs a probability for every possible next token.
+
+flowchart TB
+    T["text<br/>'Plants make'"] --> K["tokenizer<br/>token IDs"]
+    K --> E["embedding lookup<br/>one vector per token"]
+    E --> L["N transformer layers<br/>attention + feed-forward"]
+    L --> O["logits<br/>a score per vocabulary token"]
+    O --> S["softmax + sampling<br/>pick 'food'"]

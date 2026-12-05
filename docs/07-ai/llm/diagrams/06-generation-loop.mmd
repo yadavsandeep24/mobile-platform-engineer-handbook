@@ -1,0 +1,11 @@
+%% Large Language Models — Generation Loop
+%% Filename: 06-generation-loop.mmd
+%% Concept: The model generates autoregressively: each new token is appended and fed back until a stop condition.
+
+flowchart TB
+    P["prompt tokens"] --> F["run the model"]
+    F --> N["sample next token"]
+    N --> C{"stop token or<br/>max tokens?"}
+    C -->|"no"| A["append token<br/>stream it to the app"]
+    A --> F
+    C -->|"yes"| D["finish"]

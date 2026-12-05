@@ -1,0 +1,12 @@
+%% Large Language Models — Model Gateway
+%% Filename: 12-gateway.mmd
+%% Concept: A backend gateway centralises keys, routing, limits, safety, caching, and logging for every model call.
+
+flowchart TB
+    App["mobile apps"] --> G["model gateway"]
+    G --> A["auth · per-user limits"]
+    G --> C["prompt templates · safety"]
+    A ~~~ R["route: small or large model<br/>fallback provider"]
+    C ~~~ O["usage, latency, cost logs"]
+    G --> R
+    G --> O

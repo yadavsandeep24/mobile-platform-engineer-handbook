@@ -1,0 +1,10 @@
+%% Large Language Models — Tokenization
+%% Filename: 04-tokenization.mmd
+%% Concept: A tokenizer splits text into subword pieces from a fixed vocabulary; the split shown is illustrative.
+
+flowchart TB
+    W["'Photosynthesis is fun'"] --> A["'Photo'"]
+    W --> B["'synthesis'"]
+    W --> C["' is'"]
+    W --> D["' fun'"]
+    A ~~~ N["illustrative split<br/>real tokenizers differ"]

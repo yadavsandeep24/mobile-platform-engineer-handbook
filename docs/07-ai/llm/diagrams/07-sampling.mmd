@@ -1,0 +1,10 @@
+%% Large Language Models — Sampling Controls
+%% Filename: 07-sampling.mmd
+%% Concept: Temperature reshapes the distribution; top-k and top-p cut off unlikely tokens before sampling.
+
+flowchart TB
+    L["logits"] --> T["divide by temperature<br/>low = sharper, high = flatter"]
+    T --> S["softmax → probabilities"]
+    S --> K["top-k: keep k best<br/>top-p: keep smallest set ≥ p"]
+    K --> R["renormalise and sample"]
+    T ~~~ G["temperature 0 ≈<br/>always pick the top token"]

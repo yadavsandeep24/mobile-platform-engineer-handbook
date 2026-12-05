@@ -1,0 +1,15 @@
+%% Large Language Models — Key Placement Decision
+%% Filename: 13-key-decision.mmd
+%% Concept: Compares calling a model with an embedded key versus through a backend gateway.
+
+flowchart TB
+    Start["AI tutor needs<br/>a hosted model"] --> A
+    Start --> B
+    subgraph A["Option A — call the model from the app"]
+        A1["API key ships in the app"] --> A2["key extracted · no limits<br/>prompts frozen per release"]
+    end
+    subgraph B["Option B — backend gateway"]
+        B1["app calls EduVerse backend"] --> B2["key stays server-side<br/>limits · routing · logs"]
+    end
+    A ~~~ B
+    B --> Pick["Choose B"]

@@ -1,0 +1,9 @@
+%% Large Language Models — Messages to Tokens
+%% Filename: 10-message-rendering.mmd
+%% Concept: Chat messages with roles are rendered by a template into one flat token sequence.
+
+flowchart TB
+    M1["system: You are a tutor"] --> R["chat template<br/>adds role markers"]
+    M2["user: What is a cell?"] --> R
+    M3["assistant: A cell is ..."] --> R
+    R --> F["one token sequence<br/>the model continues it"]
