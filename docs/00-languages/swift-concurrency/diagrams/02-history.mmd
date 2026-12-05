@@ -1,0 +1,9 @@
+%% Swift Concurrency — Concurrency on Apple Platforms
+%% Filename: 02-history.mmd
+%% Concept: How Apple's concurrency tools evolved from threads to compile-time data-race safety.
+flowchart TB
+    T["NSThread, locks<br/>manual threads"] --> G["2009 · GCD<br/>queues + blocks"]
+    G --> C["2019 · Combine<br/>reactive streams"]
+    C --> A["2021 · Swift 5.5<br/>async/await, actors, Sendable"]
+    A --> N["2023 · Swift 5.9<br/>makeStream, discarding groups"]
+    N --> S["2024 · Swift 6<br/>data-race safety mode"]

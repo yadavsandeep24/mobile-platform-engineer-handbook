@@ -1,0 +1,13 @@
+%% Swift Concurrency — Suspension on the Cooperative Pool
+%% Filename: 03-suspension.mmd
+%% Concept: At an await the task's frame is parked on the heap and its thread runs other work; the task may resume on a different thread.
+sequenceDiagram
+    participant T1 as Thread 1
+    participant T2 as Thread 2
+    participant N as Network
+    T1->>T1: Task A runs
+    T1->>N: await fetch
+    Note over T1: A suspended, frame on heap
+    T1->>T1: Task B runs
+    N-->>T2: response ready
+    T2->>T2: Task A resumes

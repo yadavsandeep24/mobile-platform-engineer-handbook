@@ -1,0 +1,13 @@
+%% Swift Concurrency — Task Group Failure Handling
+%% Filename: 07-group-failure.mmd
+%% Concept: In a throwing task group, the first error cancels the remaining children, and the group waits for them before rethrowing.
+sequenceDiagram
+    participant P as Parent
+    participant G as grades
+    participant V as videos
+    P->>G: addTask
+    P->>V: addTask
+    G-->>P: throws serverDown
+    P->>V: cancel
+    V-->>P: CancellationError
+    Note over P: rethrows serverDown

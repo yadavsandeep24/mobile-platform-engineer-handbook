@@ -1,0 +1,13 @@
+%% Swift Concurrency — Actor Reentrancy Bug
+%% Filename: 08-reentrancy.mmd
+%% Concept: Two calls interleave inside an actor at a suspension point, so both pass a balance check that only one should pass.
+sequenceDiagram
+    participant A as pay 400 · A
+    participant W as Wallet actor
+    participant B as pay 400 · B
+    A->>W: balance 500 ≥ 400 ✓
+    A->>W: await fraudCheck
+    B->>W: balance 500 ≥ 400 ✓
+    B->>W: await fraudCheck
+    A->>W: balance = 100
+    B->>W: balance = -300

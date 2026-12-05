@@ -1,0 +1,10 @@
+%% Swift Concurrency — Cancellation Propagation
+%% Filename: 06-cancellation.mmd
+%% Concept: Cancelling a task flags it and all of its structured children; code must check the flag or call a cancellation-aware API.
+flowchart TB
+    C["task.cancel()"] --> F["isCancelled = true<br/>on task + children"]
+    C -.->|"not propagated"| U["unstructured Task { }<br/>keeps running"]
+    F --> R{"how does<br/>code react?"}
+    R -->|"I/O"| S["Task.sleep, URLSession<br/>throw at once"]
+    R -->|"legacy API"| H["cancel handler<br/>onCancel runs now"]
+    R -->|"CPU loop"| L["checkCancellation()<br/>each iteration"]

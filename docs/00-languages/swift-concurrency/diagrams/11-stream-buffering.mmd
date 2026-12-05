@@ -1,0 +1,9 @@
+%% Swift Concurrency — AsyncStream Buffering Policies
+%% Filename: 11-stream-buffering.mmd
+%% Concept: When a producer yields faster than the consumer reads, the buffering policy decides which values are kept.
+flowchart TB
+    P["producer yields<br/>8310 · 8312 · 8309 · 8315"] --> U["unbounded<br/>keeps all four"]
+    P --> N["bufferingNewest 2<br/>keeps 8309 · 8315"]
+    P --> O["bufferingOldest 2<br/>keeps 8310 · 8312"]
+    U --> UR["memory grows<br/>if the reader stalls"]
+    N --> NR["latest state<br/>prices, location"]

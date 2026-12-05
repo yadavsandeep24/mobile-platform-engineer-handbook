@@ -1,0 +1,11 @@
+%% Swift Concurrency — Polling with a Deadline
+%% Filename: 14-status-poller.mmd
+%% Concept: A task group races a polling loop against a timeout; whichever child finishes first wins and the other is cancelled.
+flowchart TB
+    F["finalStatus(of:)"] --> G["throwing task group"]
+    G --> P["child 1: poll<br/>pending → sleep → poll"]
+    G --> T["child 2: sleep timeout<br/>then throw timedOut"]
+    P --> W{"first to finish"}
+    T --> W
+    W --> C["cancelAll()<br/>loser stops"]
+    F -.->|"caller cancelled"| C
